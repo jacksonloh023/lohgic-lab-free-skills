@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Lecture Master | Free Lite</title>
+<style>
+:root{--ink:#123e34;--body:#294940;--green:#196450;--mint:#bceccd;--soft:#e6f4eb;--paper:#f8f7f1;--line:#d5e0d9;--orange:#ff9255;--gold:#ffdf9b;--ash:#586d66}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--body);font:16px/1.5 "Segoe UI",Arial,sans-serif;margin:0}
+.wrap{width:min(1080px,92%);margin:auto}
+header{background:#fffef9;border-bottom:1px solid var(--line)}
+header .wrap,footer,.row,.mark,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header .wrap{min-height:82px;justify-content:space-between;padding:12px 0}
+.mark{letter-spacing:-.6px;font-weight:700;font-size:21px;color:var(--ink);gap:10px}
+.mark svg{width:37px;height:37px}
+.badge,.pill{font-size:12px;line-height:1.4;letter-spacing:.2px;padding:5px 10px;font-weight:650;border-radius:40px;background:var(--soft);color:var(--ink);display:inline-block}
+.badge{background:#bceccd;text-transform:uppercase;letter-spacing:1px;font-size:11px}
+nav{gap:4px}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;display:inline-flex;max-width:100%;align-items:center;justify-content:center;border:1px solid #b3c8bc;background:#fff;color:var(--ink);font-weight:600;letter-spacing:-.15px;line-height:1.25;border-radius:12px;padding:12px 17px;min-height:45px;gap:9px}
+button:disabled{cursor:default;opacity:.48}
+button:not(:disabled):hover{background:var(--soft);border-color:var(--green)}
+button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #df7332;outline-offset:3px}
+button.main{background:var(--ink);color:#fff;border-color:var(--ink)}
+button.main:hover:not(:disabled){background:#205846}
+button.accent{background:var(--orange);border-color:var(--orange);color:#202d20}
+button.accent:hover:not(:disabled){background:#ffaa72}
+nav button,.link{background:transparent;border-color:transparent;font-size:14px;padding:8px 13px}
+.link{text-decoration:underline;text-underline-offset:4px}
+nav button[aria-current=page]{background:var(--soft)}
+main{padding:34px 0;min-height:540px;overflow-wrap:anywhere}
+h1,h2,h3,p{margin:0}
+h1,h2{font-weight:400;letter-spacing:-1.3px;line-height:1.12;font-family:Georgia,serif;color:var(--ink);text-wrap:balance}
+h1{font-size:clamp(34px,4vw,50px)}
+h2{font-size:clamp(26px,3vw,33px);letter-spacing:-.75px}
+h3{font-size:19px;line-height:1.25;letter-spacing:-.35px;color:var(--ink)}
+p{max-width:76ch}
+a{color:var(--green)}
+small,.small{font-size:14px;color:var(--ash);line-height:1.45}
+.eyebrow{font-size:12px;letter-spacing:1.8px;text-transform:uppercase;color:var(--green);font-weight:700}
+.hero{background:var(--ink);color:#f3fff6;border-radius:25px;padding:36px 42px;display:grid;grid-template-columns:minmax(0,1.65fr) minmax(205px,1fr);gap:22px;align-items:center;position:relative}
+.hero h1{color:#fffef6;margin:13px 0;font-size:clamp(36px,4.2vw,58px);max-width:19ch;line-height:1.04}
+.hero p{color:#d5e8df;max-width:52ch}
+.hero .eyebrow{color:var(--mint)}
+.hero svg{width:100%;max-height:246px;display:block}
+.hero .row{margin-top:23px}
+.hero .link{color:#fff}
+.hero .link:hover{color:var(--ink)}
+.stack{display:flex;flex-direction:column;gap:16px}
+.section{margin-top:29px}
+.grid,.two,.tri{display:grid;gap:20px;align-items:start}
+.grid{grid-template-columns:minmax(0,1.95fr) minmax(245px,1fr)}
+.two{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.tri{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.card{background:white;border:1px solid var(--line);border-radius:19px;padding:25px}
+.tint{background:var(--soft);border-color:#d1e6d8}
+.dark{background:var(--ink);color:#e7f8ed;border:none}
+.dark h2,.dark h3,.dark .small{color:#f9fff8}
+.dark .eyebrow{color:var(--mint)}
+.warm{background:#fff0df;border-color:#f6dab9;color:#783d16}
+.between,footer{justify-content:space-between}
+.rule{border-top:1px solid var(--line);padding-top:16px}
+.numeral{font:400 30px/1 Georgia,serif;color:var(--green)}
+.list{padding-left:21px;margin:0}
+.list li{padding:0 0 10px}
+.note{font:400 20px/1.35 Georgia,serif;color:var(--ink)}
+.quiz{padding:31px;gap:22px}
+.quiz h2{font-size:clamp(25px,2.6vw,32px);line-height:1.22}
+.choices{display:grid;gap:10px}
+.choice{padding:12px 16px;justify-content:flex-start;text-align:left;font-weight:450;line-height:1.45;width:100%;border-color:#cddbd3}
+.letter{border-radius:8px;flex:none;display:grid;place-items:center;width:32px;height:32px;font-size:14px;font-weight:650;background:#edf2ee;color:var(--ink)}
+button[aria-pressed=true]{background:var(--soft);border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+button[aria-pressed=true] .letter{color:#fff;background:var(--ink)}
+.conf[aria-pressed=true]::before{content:"✓"}
+.end{margin-left:auto}
+.progress{height:7px;background:#d4e1d8;border-radius:9px;overflow:hidden;flex:1;min-width:70px}
+.progress i{height:100%;background:var(--green);display:block}
+.topline{margin-bottom:20px}
+.quote{padding:17px 20px;background:var(--soft);border-radius:14px}
+.quote p{font:400 19px/1.35 Georgia,serif;margin-top:7px;color:var(--ink)}
+.score{font:400 54px/1 Georgia,serif;letter-spacing:-2px}
+summary{cursor:pointer;color:var(--ink);font-weight:600;padding:4px 0}
+details[open] summary{margin-bottom:9px}
+footer{color:var(--ash);letter-spacing:.2px;font-size:13px;margin-top:6px;border-top:1px solid var(--line);padding:18px 0 28px}
+footer b{font-size:11px;letter-spacing:1.6px}
+input:not([type=checkbox]),textarea,select{background:white;color:var(--ink);border:1px solid #a3b9aa;border-radius:10px;padding:11px;max-width:100%;min-width:0}
+textarea{width:100%;min-height:80px;resize:vertical}
+label{display:block;font-weight:600;font-size:15px}
+input[type=checkbox]{accent-color:var(--green);height:20px;width:20px;margin:0 4px 0 0;flex:none}
+#notice:not(:empty){background:#fff1db;color:#71390e;border:1px solid #e0b280;padding:13px 17px;margin:14px 0;border-radius:13px}
+#notice:focus,main:focus{outline:none}
+.spacer{margin-top:auto}
+.indent{padding-left:14px;border-left:3px solid var(--orange)}
+.fine{font-size:13px;letter-spacing:.2px}
+[hidden]{display:none!important}
+@media(max-width:850px){.wrap{width:94%}header .wrap{justify-content:center}.grid{grid-template-columns:1fr}.hero{padding:27px}.tri{grid-template-columns:1fr}.quiz{padding:23px}.hero svg{max-height:208px}}
+@media(max-width:640px){.two,.hero{grid-template-columns:1fr}.hero svg{display:none}.hero{padding:25px 21px}main{padding:20px 0}.card{padding:19px}.mark{font-size:18px;gap:7px}.mark svg{width:32px;height:32px}nav{gap:0;justify-content:center}nav button{font-size:13px;padding:7px 9px}.row{gap:9px}.end{margin-left:0}.confidence .main{width:100%}.confidence .conf{flex:1}.confidence .row{width:100%}.grid,.two,.tri{gap:15px}.choice{padding:10px}.mark .badge{font-size:10px;letter-spacing:.3px}footer{gap:6px}.quiz{gap:17px}}
+@page{size:A4;margin:15mm}
+@media print{body{background:white;color:#112d22;font-size:11pt}header,footer,button,nav,.noprint,#notice{display:none!important}.wrap{width:100%}main{padding:0}.card{border-color:#90a89b;padding:14px;break-inside:avoid}.dark,.dark *{background:white!important;color:#123e34!important}.stack{gap:10px}.section{margin-top:14px}.grid{display:block}.grid>div+div{margin-top:12px}h1{font-size:26pt}h2{font-size:18pt}h3{font-size:13pt}.row{gap:6px}.small{font-size:10pt}}
+</style></head>
+<body>
+<header><div class="wrap"><div class="mark"><svg viewBox="0 0 42 42" aria-hidden="true"><rect width="42" height="42" rx="12" fill="#123e34"/><path d="M8 12Q15 11 21 15Q27 11 34 12V29Q27 28 21 32Q15 28 8 29Z M21 15V32" fill="none" stroke="#fffef6" stroke-width="2" stroke-linejoin="round"/><path d="M13 18L17 22L26 10" stroke="#bceccd" stroke-width="3" stroke-linecap="round" fill="none"/></svg>AI Lecture Master <span class="badge">Free Lite</span></div><nav id="nav" aria-label="Study tools"></nav></div></header>
+<div class="wrap"><div id="notice" role="alert" tabindex="-1"></div>
+<main id="app" tabindex="-1"></main>
+<footer><b>LOHGIC LAB</b><span>AI Lecture Master &nbsp; / &nbsp; Free Lite &nbsp; / &nbsp; 1.0.0</span><span>Works offline</span></footer></div>
+<script>
+"use strict";
+const seed=[{"title":"Demand at the campus café","summary":"Did buyers respond to a new price, or would they buy a different amount even at the old price? Use that distinction to read a demand curve.","notes":[{"ref":"Slide 12","text":"On a downward-sloping demand curve, a change in the product’s own price moves buyers along the curve. All else equal, a lower price raises quantity demanded and a higher price reduces it."},{"ref":"Slide 13","text":"All else equal, more buyers shift market demand right because they want more at each price. Fewer buyers shift market demand left."},{"ref":"Slide 14","text":"Substitutes are alternatives. All else equal, when one becomes dearer, demand for the other shifts right. When one becomes cheaper, demand for the other shifts left."}],"questions":[{"topic":"Demand and quantity demanded","ref":"Slide 12","quote":"On a downward-sloping demand curve, a change in the product’s own price moves buyers along the curve. All else equal, a lower price raises quantity demanded and a higher price reduces it.","ask":"The café cuts the price of a latte from $5 to $4. Everything else stays the same. What changes?","options":["Demand for lattes shifts right.","Quantity demanded rises along the same curve.","Demand for lattes shifts left."],"key":1,"why":"The café changed the latte’s own price. Customers want more at $4, but their willingness to buy at $5 has not changed.","retry":{"ask":"A sandwich now costs $7 instead of $6. With everything else unchanged, what happens on the demand graph?","options":["Quantity demanded falls along the same curve.","The demand curve shifts left.","Quantity demanded rises along the same curve."],"key":0,"why":"The higher sandwich price moves buyers to a point with a smaller quantity on the original curve."}},{"topic":"Number of buyers","ref":"Slide 13","quote":"All else equal, more buyers shift market demand right because they want more at each price. Fewer buyers shift market demand left.","ask":"A new residence hall brings more latte buyers to campus. At every price, students now want more lattes. What happens to market demand?","options":["Buyers move along the original curve.","The demand curve shifts left.","The demand curve shifts right."],"key":2,"why":"Even at the old price, the extra buyers want more lattes in total. The entire curve moves right.","retry":{"ask":"During the break, half the campus tea buyers go home. Each remaining buyer wants just as much tea as before at each price. What changes?","options":["Market demand stays the same.","Market demand shifts left.","Market demand shifts right."],"key":1,"why":"Individual buying habits stayed the same, but fewer people are buying. Add their orders together and the total is smaller at each price."}},{"topic":"Substitute goods","ref":"Slide 14","quote":"Substitutes are alternatives. All else equal, when one becomes dearer, demand for the other shifts right. When one becomes cheaper, demand for the other shifts left.","ask":"Students treat tea and coffee as substitutes. The price of tea rises while the coffee price stays fixed. All else equal, what happens to demand for coffee?","options":["It shifts right.","It shifts left.","Buyers move along the coffee demand curve."],"key":0,"why":"Tea is now dearer, so some students switch to coffee. Coffee attracts more buyers at its unchanged price.","retry":{"ask":"Fruit pots and yoghurt are substitutes. Fruit pots go on sale. No other prices or conditions change. Which graph describes yoghurt demand?","options":["The yoghurt demand curve shifts right.","Buyers move down the same yoghurt demand curve.","The yoghurt demand curve shifts left."],"key":2,"why":"Cheaper fruit pots draw some buyers away from yoghurt. The yoghurt price itself did not change."}}]}];
+const art=`<svg viewBox="0 0 336 244" aria-hidden="true">
+<g transform="rotate(-9 177 116)"><rect x="50" y="28" width="216" height="177" rx="11" fill="#83b99c"/><rect x="57" y="18" width="216" height="177" rx="11" fill="#bceccd"/></g>
+<g transform="rotate(7 175 123)"><rect x="79" y="27" width="210" height="187" rx="10" fill="#fffdf2"/><g stroke="#d1e0dc" stroke-width="1"><path d="M98 85H267M98 110H267M98 135H267M98 160H267M98 185H267"/></g><path d="M101 49H186M101 62H157" stroke="#184a3e" stroke-width="6" stroke-linecap="round"/><path d="M119 82V183H250" stroke="#1d5849" stroke-width="3" fill="none"/><path d="M133 93L234 167" stroke="#ff9255" stroke-width="5" stroke-linecap="round"/><circle cx="160" cy="113" r="6" fill="#123e34"/><circle cx="212" cy="151" r="6" fill="#123e34"/></g>
+<circle cx="278" cy="58" r="33" fill="#ff9255"/><path d="M264 58L275 69L293 46" fill="none" stroke="#123e34" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="rotate(30 62 157)"><rect x="53" y="75" width="18" height="120" rx="3" fill="#ff9255"/><path d="M62 89V194" stroke="#ffbc70" stroke-width="5"/><path d="M53 195L62 215L71 195" fill="#ffefd7"/><path d="M59 208L62 215L65 208" fill="#17332d"/><path d="M53 88H71" stroke="#eee7d1" stroke-width="6"/></g></svg>`;
+const $=s=>document.querySelector(s), app=$('#app');
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const btn=(id,name,cls='',extra='')=>`<button type="button" class="${cls}" data-do="${id}" ${extra}>${name}</button>`;
+const label=x=>`<div class="eyebrow">${esc(x)}</div>`;
+const ABC="ABC";
+function msg(t){$('#notice').textContent=t;if(t)$('#notice').focus()}
+let decks=seed.slice(), selected=[0], page='home',round=[],history=[],pos=0,choice=null,sure=null,retryIndex=-1,checked=false,reason='',completed=false;
+const isRetry=()=>retryIndex!==-1;
+function part([d,q]){return decks[d].questions[q]}
+function grade(r){const good=r.a===part(r.id).key;return good?(r.s?3:2):(r.s?0:1)}
+function needsWork(r){return r.retry?!r.retry.ok:grade(r)<3}
+const levels=['Confident mistake','Uncertain mistake','Correct guess','Confident and correct'];
+const tips=['Review first','Practise next','Confirm with a retry','Keep fresh'];
+function ranked(){return history.map((r,i)=>i).sort((a,b)=>grade(history[a])-grade(history[b])||a-b)}
+function fresh(){choice=sure=null;checked=false;reason=''}
+function start(ids){
+ if(!ids.length)return msg('Select a lecture first.');
+ round=ids;history=[];pos=0;completed=false;retryIndex=-1;fresh();go('quiz')
+}
+function notes(d){
+ return decks[d].notes.map(n=>`<div class="stack card"><div>${label(n.ref)}</div><p class="note">${esc(n.text)}</p></div>`).join('')
+}
+function quiz(){
+ const retry=isRetry(),id=retry?history[retryIndex].id:round[pos], d=decks[id[0]],q=part(id),x=retry?q.retry:q;
+ const good=choice===x.key, lvl=checked&& !retry?grade(history[pos]):0;
+ const title=retry?'Fresh example':`Question ${pos+1} of ${round.length}`;
+ let main=`<div class="row between topline"><span class="eyebrow">${retry?'Targeted retry':'Confidence check'}</span>${btn('leave','Pause practice','link')}</div><div class="grid"><section class="card quiz stack">
+ <div class="row"><b class="small">${title}</b><div class="progress"><i style="width:${retry?100:100*(pos+1)/round.length}%"></i></div></div>
+ <h2>${esc(x.ask)}</h2>`;
+ if(!checked){
+ main+=`<div class="choices" role="group" aria-label="Choose an answer">${x.options.map((v,i)=>btn('pick'+i,`<span class="letter">${ABC[i]}</span>${esc(v)}`,'choice',`aria-pressed="${choice===i}"`)).join('')}</div>`;
+ if(retry)main+=`<label for="why">What made you choose that answer?</label><textarea id="why" maxlength="600" placeholder="Explain the principle in your own words.">${esc(reason)}</textarea><div class="row">${btn('mark','Compare reasoning →','main','disabled')}</div>`;
+ else main+=`<div class="confidence stack rule"><b>How confident are you?</b><div class="row">${btn('yes','I’m sure','conf',`aria-pressed="${sure===true}"`)}${btn('no','I’m guessing','conf',`aria-pressed="${sure===false}"`)}${btn('mark','Check answer →','main end','disabled')}</div></div>`
+ } else {
+ main+=`<div><span class="pill ${good?'':'warm'}">${retry?(good?'Correct choice':'Try this principle again'):levels[lvl]}</span></div><p>You chose <b>${ABC[choice]}</b> &nbsp; ${esc(x.options[choice])}</p>${good?'':`<p>Correct answer <b>${ABC[x.key]}</b> &nbsp; ${esc(x.options[x.key])}</p>`}<p>${esc(x.why)}</p><div class="quote">${label(q.ref)}<p>“${esc(q.quote)}”</p></div>`;
+ if(retry){
+ main+=`<p class="indent">${esc(reason)}</p>`+(good?`<b>Does your reasoning match the explanation?</b><div class="row">${btn('rechecked','Yes, mark rechecked','main')}${btn('again','I still need practice')}</div>`:`<div>${btn('again','Keep for review →','main')}</div>`)
+ }else main+=`<div>${btn('next',pos+1===round.length?'See my results →':'Next question →','main')}</div>`
+ }
+ return main+`</section><div class="stack"><aside class="card dark stack">${label('Lecture')}<h2>${esc(d.title)}</h2><p class="small">${retry?'A new example checks the same idea. Your first score stays unchanged.':'Choose an answer, then say how sure you are. A correct guess still goes on your review list.'}</p></aside><aside class="card stack">${label(checked?'Feedback':'Study tip')}<h3>${retry?'Explain the deciding detail':checked?tips[lvl]:'Take a moment'}</h3><p class="small">${retry?'After the answer appears, compare it with your own reasoning.':checked?esc(q.topic):'Think of a reason for your answer before checking it. The reference appears after you commit.'}</p></aside></div></div>`
+}
+function sync(){
+ if(page!=='quiz'||checked)return;
+ document.querySelectorAll('.choice').forEach((b,i)=>b.setAttribute('aria-pressed',choice===i));
+ if(!isRetry())document.querySelectorAll('.conf').forEach((b,i)=>b.setAttribute('aria-pressed',sure===(i===0)));
+ $('[data-do=mark]').disabled=choice===null||(isRetry()?!reason.trim():sure===null)
+}
+function result(){
+ if(!completed)return `<div class="card stack"><h2>${round.length?'Finish your first attempt':'No answers yet'}</h2><p>Your review list appears after the last question.</p><div>${btn(round.length?'continue':'home',round.length?'Resume practice':'Choose a lecture','main')}</div></div>`;
+ let order=ranked(),good=history.filter(r=>grade(r)>1).length,waiting=history.filter(needsWork).length;
+ const rows=order.map((i,k)=>{
+ const r=history[i], g=grade(r),q=part(r.id), ret=r.retry;
+ const can=k===0;
+ return `<article class="card stack"><div class="row between"><span class="pill ${g<2?'warm':''}">${levels[g]}</span><span class="small">Question ${i+1}</span></div><h3>${esc(q.topic)}</h3><p class="small">${esc(decks[r.id[0]].title)} &nbsp; / &nbsp; ${esc(q.ref)}</p><p>${esc(q.why)}</p>
+ <details><summary>Review the evidence</summary><div class="stack"><p>${esc(q.ask)}</p><p>You chose ${ABC[r.a]}. ${esc(q.options[r.a])}</p><p>Correct answer ${ABC[q.key]}. ${esc(q.options[q.key])}</p><p class="indent">“${esc(q.quote)}”</p>${ret?`<p><b>Retry</b> &nbsp; ${esc(q.retry.ask)}</p><p>Your choice &nbsp; ${esc(q.retry.options[ret.a])}</p><p>Your reasoning &nbsp; ${esc(ret.reason)}</p><p>${esc(q.retry.why)}</p>`:''}</div></details>
+ ${ret?`<b>${ret.ok?'✓ Rechecked with self-assessment':'Still needs practice'}</b>`:can?`<div>${btn('retry'+i,g===3?'Try an extension →':'Retry this concept →',k===0?'main':'')}</div>`:''}</article>`
+ }).join('');
+ return `<div class="row between topline"><h1>What to revisit</h1>${btn('home','Back to study')}</div><div class="grid"><div class="stack">${rows}</div><aside class="stack"><div class="card dark stack">${label('First attempt')}<div class="score">${good} / ${history.length}</div><p>${waiting?waiting+' '+(waiting===1?'topic needs':'topics need')+' another look.':'No open mistakes or guesses.'} Your original score stays separate from retries.</p></div>
+ <div class="card stack"><h3>One fresh retry</h3><p>Revisit the first item, then explain your choice. Your written reason is for self-assessment.</p>${btn('print','Print results')}</div>
+ </aside></div>`
+}
+function perform(key){
+ if(key.startsWith('pick')){choice=Number(key.slice(4));return sync()}
+ if(key==='yes'||key==='no'){sure=key==='yes';return sync()}
+ if(key==='mark'){
+ if(choice===null||checked||(isRetry()?!reason.trim():sure===null))return;
+ if(!isRetry())history.push({id:round[pos],a:choice,s:sure});
+ checked=true;return go('quiz')
+ }
+ if(key==='next'){pos++;fresh();completed=pos===round.length;return go(completed?'result':'quiz')}
+ if(key.startsWith('retry')){retryIndex=Number(key.slice(5));fresh();return go('quiz')}
+ if(key==='again'||key==='rechecked'){history[retryIndex].retry={a:choice,reason,ok:key==='rechecked'&&choice===part(history[retryIndex].id).retry.key};retryIndex=-1;fresh();return go('result')}
+ if(key==='continue')return go('quiz');
+ if(key==='leave')return go('home');
+ if(key==='print')return window.print();
+ return editionAction(key)
+}
+function go(next){
+ page=next;msg('');
+ $('#nav').innerHTML=nav.map(([k,n])=>btn(k,n,'',k===page?'aria-current="page"':'')).join('');
+ app.innerHTML=views[page]();sync();app.focus({preventScroll:true});window.scrollTo(0,0)
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-do]');if(!b||b.disabled)return;const key=b.dataset.do;if(Object.hasOwn(views,key))go(key);else perform(key)});
+document.addEventListener('input',e=>{if(e.target.id==='why'){reason=e.target.value;sync()}});
+const resume=()=>round.length&&(!completed||isRetry())?`<div class="row between card tint topline"><b>Your question is on hold.</b>${btn('continue','Resume practice →','main')}</div>`:'';
+const nav=[['home','Mini-lecture'],['result','My results'],['help','How to use']];
+const views={home,quiz,result,help};
+function home(){
+ return resume()+`<div class="hero"><div>${label('Economics 101   /   Mini-lecture')}<h1>Demand at the campus café</h1><p>Read the three slides below or try a cold start. Answer three questions, rate your confidence and revisit one idea in a new setting.</p><div class="row">${btn(round.length&&!completed?'continue':'begin',round.length&&!completed?'Resume check →':completed?'Practise again →':'Start confidence check →','accent')}${btn('help','How it works','link')}</div></div>${art}</div><div class="row between section topline"><h2>Your lecture notes</h2><span class="small">Original teaching example</span></div><div class="tri">${notes(0)}</div>`
+}
+function help(){
+ return `<div class="stack"><h1>Start with a question</h1><div class="two"><div class="card stack">${label('Free Lite')}<h2>Three questions, one retry</h2><p>Read the included notes and take the check. Mark each choice “sure” or “guessing”. Look for feedback with the exact slide. Finish the round to see your review order.</p><p>Try the highest-priority concept in a new setting. Compare your reasoning with the explanation. The browser grades the choice and you assess the reason.</p><div>${btn('home','Open mini-lecture →','main')}</div></div>
+ <div class="card stack"><h2>Use a compatible assistant</h2><p>Install the extracted skill folder using your assistant’s skill importer, or paste the contents of <b>Study-in-chat.txt</b> into a new chat. Ask for the café check. The file contains the key, so use the browser for a blind attempt.</p><p>This edition uses the included lecture only. Pro lets you build practice sets from permitted notes with your own AI assistant, mix lectures and save review logs.</p><p class="small">This page works offline. Your results clear when you reload or close it. Print your results first if you want to keep them.</p></div></div></div>`
+}
+function editionAction(key){
+ if(key==='begin'&&(!completed||confirm('Start again and replace the current results?')))start(seed[0].questions.map((q,i)=>[0,i]))
+}
+go('home')
+</script></body></html>

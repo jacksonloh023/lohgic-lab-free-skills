@@ -1,0 +1,19 @@
+ListCheck AI | Status	=IF(B2+B3=0,"No records",IF(OR(B16<>0,B17<>0,B4<>B5),"Check totals",IF(B18>0,"Provisional","Review complete")))
+Registration rows	=COUNTIF(LC_Result[Side],"R")
+Check-in rows	=COUNTIF(LC_Result[Side],"A")
+Matched registrations	=COUNTIFS(LC_Result[Side],"R",LC_Result[Status],"Matched")
+Matched check-ins	=COUNTIFS(LC_Result[Side],"A",LC_Result[Status],"Matched")
+Missing attendance	=COUNTIFS(LC_Result[Side],"R",LC_Result[Status],"Missing")
+Walk-ins	=COUNTIFS(LC_Result[Side],"A",LC_Result[Status],"Walk-in")
+Pending registration rows	=COUNTIFS(LC_Result[Side],"R",LC_Result[Status],"Pending")
+Pending check-in rows	=COUNTIFS(LC_Result[Side],"A",LC_Result[Status],"Pending")
+Extra registrations	=COUNTIFS(LC_Result[Side],"R",LC_Result[Status],"Extra")
+Extra check-ins	=COUNTIFS(LC_Result[Side],"A",LC_Result[Status],"Extra")
+Counted registrations	=B2-B10
+Confirmed people present	=B4+B7
+Registered attendance rate	=IF(OR(B12<=0,B4<>B5,B16<>0,B17<>0),"",B4/B12)
+Rows with issues	=COUNTIF(LC_Result[Issue],"?*")
+Registration gap (expect 0)	=B2-SUM(B4,B6,B8,B10)
+Check-in gap (expect 0)	=B3-SUM(B5,B7,B9,B11)
+Pending source rows	=B8+B9
+Counted check-ins	=B3-B11

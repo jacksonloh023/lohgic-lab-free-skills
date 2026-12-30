@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sound Desk"
+  short_description: "Mix music, voice and timed effects for short videos"
+  default_prompt: "Use $sound-desk to mix my recording with background music and sound effects while keeping the spoken words clear."

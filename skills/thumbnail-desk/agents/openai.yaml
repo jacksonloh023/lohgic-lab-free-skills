@@ -1,0 +1,4 @@
+interface:
+  display_name: "Thumbnail Desk"
+  short_description: "Design three covers from video frames and captions"
+  default_prompt: "Use $thumbnail-desk to choose a frame, suggest three truthful headlines and design a cover for my video."

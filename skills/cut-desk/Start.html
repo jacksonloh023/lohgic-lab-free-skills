@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; media-src blob: data:; base-uri 'none'; form-action 'none'">
+<title>Cut Desk · LOHGIC LAB</title><style>*{box-sizing:border-box}
+#toast{pointer-events:none}
+:root{font:15px/1.45 "Segoe UI",Arial,sans-serif;color:#f5f6fa;background:#11151d;--muted:#a9b2c6;--panel:#1c222d;--line:#343c4b;--lime:#c2f86b;--lav:#b0a3ff;color-scheme:dark}
+body,h1,h2,h3,p{margin:0}body:has(dialog[open]){overflow:hidden}
+button,select,input,textarea,a{font:inherit;color:inherit;min-width:0}
+button,a,input:not([type=range],[type=checkbox],[type=color]),select,textarea{border:1px solid #414959;background:#2b3240;border-radius:9px;padding:9px 13px;min-height:39px}
+select,input:not([type=range],[type=checkbox],[type=color]),textarea{width:100%;font-size:14px;background:#131821;color:#f1f3f8;font-weight:500}
+button,a{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:620;cursor:pointer;text-decoration:none;line-height:1.35}
+button:hover,a:hover{background:#40495a}button:disabled{opacity:.48;cursor:default}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--lav);outline-offset:2px}
+svg{flex:none;width:18px;height:18px;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.85}
+.row,.brand{display:flex;align-items:center;gap:11px}.grow{flex:1}
+.wrap{width:min(1296px,94%);margin:auto}
+header{background:#191e28;border-bottom:1px solid var(--line)}header>.row{height:75px}
+.brand{font-weight:740;font-size:24px;letter-spacing:-1px}#logo{width:40px;height:40px;stroke:none}
+.brandby{margin-left:8px;border-left:1px solid #404957;padding:4px 18px;color:#9aa4b9;font-size:11.5px;letter-spacing:2px;font-weight:700}
+.plain,.link,.close,#help,.controls button{border-color:transparent;background:transparent;color:var(--muted)}
+.plain:hover,.link:hover,.close:hover,.controls button:hover{color:#fff;background:#303847}
+#help{border:1px solid #414959;width:29px;height:29px;min-height:0;padding:0;border-radius:50%;margin-right:10px}
+.main{background:var(--lime);color:#14200d;border-color:var(--lime);font-weight:700}.main:hover{background:#d6ff97}
+#export{gap:0;padding:11px 19px}#export svg{margin-right:8px}#export span{margin-left:4px}#open{padding:11px 17px}
+.title{height:65px;font-size:14px;color:var(--muted)}.title strong{font-size:17px;letter-spacing:-.3px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:50vw}
+.light{height:8px;width:8px;border-radius:50%;background:var(--lime);flex:none}
+.pill,.badge,#ratioBadge{padding:4px 9px;background:#303948;color:#e0e6f2;border-radius:6px;font-size:12px;font-weight:600}
+.badge{background:#344529;color:var(--lime);font-size:14px}.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(358px,32%);gap:18px;align-items:stretch}
+.viewer,aside,.timeline{background:var(--panel);border:1px solid #313846;border-radius:16px;min-width:0;overflow:hidden}
+.viewer{display:flex;flex-direction:column}.viewerHead{padding:0 20px;height:50px;font-size:13px;color:var(--muted)}
+.heading{color:#eff2fa;font-size:15px;font-weight:630;letter-spacing:-.15px}
+#screen{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 50%,#262b37,#10141c 85%);position:relative;flex:1;min-height:436px;overflow:hidden}
+#out{position:absolute;max-width:100%;max-height:100%;box-shadow:0 0 0 1px #ffffff15,0 8px 30px #0004;touch-action:none;cursor:grab}
+#out:active{cursor:grabbing}.transport{height:62px;padding:0 20px;justify-content:space-between;font-size:14px;font-variant-numeric:tabular-nums}.controls{gap:9px}
+#here,#remain{flex:1;color:#f4f6f8;font-family:Consolas,monospace}#remain{text-align:right;color:var(--muted)}
+.controls button{width:34px;padding:4px;color:white}#play{background:#e6ebf3;color:#171e28;border-radius:50%;width:38px;height:38px;min-height:0;padding:0 0 0 2px;font-size:16px}
+#tabs{gap:0;border-bottom:1px solid var(--line)}#tabs button{flex:1;min-height:51px;border-radius:0;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--muted);padding:7px}
+#tabs button[aria-pressed=true]{color:var(--lime);border-color:var(--lime);background:#c2f86b09}
+aside>section{padding:21px 22px 16px}h2{font-size:21px;letter-spacing:-.55px}h3{font-size:16px;letter-spacing:-.2px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 12px}label{color:#c6cede;font-weight:550;font-size:13.5px;display:block}
+label:not(.row) input:not([type=color],[type=checkbox]),label:not(.row) select{margin-top:7px}label button{margin-top:4px;padding:4px 0;background:none;border:0;font-size:13px;color:#b7c1d5;min-height:28px}
+.fields input:not([type=range],[type=checkbox]){font-family:Consolas,monospace;font-size:16px;color:white;padding:10px}
+.soft{color:var(--lime);border-color:#526642;background:#2b3528}#apply{flex:1}
+hr{height:1px;border:0;background:var(--line);margin:19px 0}.orange{color:#ff8365}.purple{color:var(--lav)}
+p{color:var(--muted);font-size:14px;line-height:1.45;margin:8px 0 14px}.wide{width:100%;margin-top:12px;padding:11px 14px}#range{flex:1;min-width:0;font-family:Consolas,monospace}#range::placeholder{color:#8f98ae}
+.subLink{color:var(--muted);margin-top:11px;font-size:13px}.link{padding:6px 0;color:var(--lav);font-size:13.5px;min-height:28px}
+#ratios{margin-bottom:16px}#ratios button,.choices button,.styles button{flex:1;padding:8px 3px}
+#ratios button{flex-direction:column;gap:3px;height:105px}
+#ratios i{display:block;height:30px;width:18px;border:2px solid currentColor;border-radius:3px;margin-bottom:6px}
+#ratios button:nth-child(2) i{width:26px;height:26px;margin:2px 0 8px}
+#ratios button:nth-child(3) i{width:36px;height:20px;margin:5px 0 11px}
+#ratios small{font-weight:400;color:#bcc5d5}
+#ratios button[aria-pressed=true],.choices button[aria-pressed=true],.styles button[aria-pressed=true]{background:#303c2b;border-color:var(--lime);color:var(--lime)}
+.choices{margin:9px 0 14px;gap:6px}output{float:right;color:white;font-variant-numeric:tabular-nums}
+input[type=range]{display:block;width:100%;height:5px;margin:10px 0 18px;accent-color:var(--lime);cursor:pointer}input[type=checkbox]{width:16px;height:16px;accent-color:var(--lime)}
+.fileRow{margin-top:13px;padding:9px 11px;background:#151a24;border-radius:9px;font-size:13px}.fileRow button{min-height:30px;padding:4px 10px}
+.palette{margin:13px 0 15px;gap:25px}input[type=color]{width:46px;height:27px;padding:0;border-radius:6px;border:0;cursor:pointer;background:transparent}.styles{margin:15px 0 8px}.styles button:nth-child(3){text-shadow:0 1px 3px #000}
+#subs .fields{margin-top:12px}#subs select{padding:8px}
+.timeline{margin-top:17px;padding:15px 21px 13px}
+#ticks{margin:10px 0 7px;color:#a6afc2;display:flex;justify-content:space-between;font:12px Consolas,monospace}
+#strip{height:60px;position:relative;cursor:crosshair;touch-action:none;isolation:isolate;overflow:hidden;border-radius:7px}
+#thumbs{width:100%;height:100%;display:block}
+#band{position:absolute;top:0;bottom:0;border-block:3px solid var(--lime);box-shadow:0 0 0 2000px #10131ec4;pointer-events:none}
+#band button{position:absolute;top:-2px;bottom:-2px;border:0;border-radius:3px;background:var(--lime);width:12px;padding:0;min-width:0;cursor:ew-resize;pointer-events:auto;touch-action:none}
+#left{left:0}#right{right:0}#band button:after{content:'';width:2px;height:18px;border-radius:3px;background:#3d5329}
+#playhead{position:absolute;inset-block:0;border-left:2px solid white;box-shadow:0 0 4px #0006;pointer-events:none}#playhead:before{content:'';position:absolute;left:-6px;top:0;border:5px solid transparent;border-top:8px solid white}
+#cueLane{position:relative;height:12px;margin-top:7px;background:#29303f;border-radius:3px;overflow:hidden}
+#cueLane span{position:absolute;inset-block:0;background:#a899ff;border-radius:3px;border-right:1px solid var(--panel)}#rangeDisplay{color:var(--lime);font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}#sourceLength{color:var(--muted);font-size:13px}
+footer{font-size:13px;padding:13px 5px 23px;color:#9ca6ba}
+dialog{padding:26px;border:1px solid #424b5c;border-radius:18px;background:#202632;color:white;max-height:92dvh;width:min(94vw,640px);box-shadow:0 22px 70px #0008}dialog::backdrop{background:#050910ad;backdrop-filter:blur(4px)}
+h1{font-size:24px;letter-spacing:-.6px}dialog h3{margin-top:17px}
+.close{font-size:25px;padding:0 10px}#target{width:74px}
+.choice{margin-top:10px;width:100%;padding:15px;text-align:left;justify-content:start;gap:14px}
+.choice>span:first-child{border-radius:8px;color:#161b25;font-weight:750;background:#ff8365;padding:9px}
+.choice:nth-child(2)>span:first-child{background:#ffce74}.choice:nth-child(3)>span:first-child{background:#86decf}
+.choice strong{font-size:16px;display:block;margin-bottom:5px;overflow-wrap:anywhere}.choice small{display:block;font-size:13px;color:#c7cfe0}.choice[aria-pressed=true]{border-color:var(--lime)}.choice:after{content:"→";font-size:20px;margin-left:auto}
+#srcLabel{overflow-wrap:anywhere}.error{color:#ffae9d}.error:empty{display:none}textarea{height:40vh;resize:vertical;font:14px/1.5 Consolas,monospace}
+#save{width:min(94vw,715px)}#exportBody{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:25px;margin-top:20px}
+#result,#poster{width:100%;height:390px;object-fit:contain;background:#121722;border-radius:10px}
+#format{font-size:18px;display:block;margin:16px 0 8px}#summary{white-space:pre-line;color:#d7e0f0;line-height:1.9}#notice{margin-bottom:6px}progress{width:100%;accent-color:var(--lime)}
+#toast{position:fixed;z-index:10;bottom:23px;left:50%;transform:translateX(-50%);width:max-content;max-width:94vw;background:#f7f8fb;color:#1a2130;padding:13px 20px;border-radius:11px;box-shadow:0 4px 12px #0004}
+[hidden]{display:none!important}
+@media(max-width:950px){.brandby,#privacy{display:none}.workspace{grid-template-columns:minmax(0,1fr) 335px;gap:12px}aside>section{padding:16px}.transport{padding:0 10px;gap:4px}.controls{gap:4px}#remain,#here{font-size:12px}}
+@media(max-width:760px){.workspace{grid-template-columns:minmax(0,1fr)}.wrap{width:94%}header>.row{height:66px;gap:7px}.brand{font-size:19px;gap:7px}#logo{width:33px;height:33px}#export span,#demo,#meta,footer span:last-child{display:none}#export,#open{padding:9px 11px;font-size:13px}#help{margin-right:2px}#screen{min-height:0;height:46dvh;flex:none}#out{max-height:46dvh}.viewerHead{padding:0 14px;height:42px}.transport{height:51px}.title{height:56px}.title strong{font-size:15px}.timeline{padding:12px;margin-top:11px}#ticks span:nth-child(even),#sourceLength{display:none}.timeline .row{flex-wrap:wrap;gap:5px}.viewer,aside,.timeline{border-radius:12px}#strip{height:48px}dialog{padding:17px}#exportBody{grid-template-columns:1fr;gap:14px}#poster,#result{height:31dvh}#finder .row{flex-wrap:wrap}#finder .grow{display:none}#finder .close{margin-left:auto}#finder button{font-size:13px}.choice{gap:10px;padding:10px}.choice strong{font-size:14px}#rangeDisplay{font-size:12px}#range{font-size:13px}}
+@media(max-width:460px){#open svg,#export svg{display:none}header>.row{gap:4px}#open,#export{padding:8px;font-size:12px}.brand{font-size:16px;gap:4px}#logo{width:28px;height:28px}.controls{gap:0}.controls button{width:27px}#play{width:32px;height:32px}#here,#remain{font-size:11px}.fields{gap:7px}.fields input:not([type=range],[type=checkbox]){font-size:14px;padding:7px}#tabs button{font-size:13px;gap:5px}#tabs svg{width:15px}aside>section{padding:13px}.subLink{gap:3px}.link{font-size:13px}.subLink span{font-size:12px}button{font-size:13px}.heading{font-size:14px}.title strong{max-width:64vw}#rangeApply{padding:6px}#help{min-width:24px;width:24px;height:24px}#fitNote{font-size:13px}}
+</style></head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="openI" viewBox="0 0 24 24"><path d="M3 19V5h7l3 3h8v11zM3 12h18"/></symbol>
+<symbol id="saveI" viewBox="0 0 24 24"><path d="M4 15v5h16v-5M12 15V3m-5 5 5-5 5 5"/></symbol>
+<symbol id="cutI" viewBox="0 0 24 24"><circle cx="5.5" cy="6" r="3.2"/><circle cx="5.5" cy="18" r="3.2"/><path d="M8 8l13 12M8 16 21 4"/></symbol>
+<symbol id="frameI" viewBox="0 0 24 24"><path d="M6 3v15h15M3 6h15v15"/></symbol>
+<symbol id="ccI" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 10q-4-3-4 2t4 2M18 10q-4-3-4 2t4 2"/></symbol>
+<symbol id="finderI" viewBox="0 0 24 24"><path d="M3 8V3h5m8 0h5v5M8 21H3v-5m18 0v5h-5"/><path d="M10 8v8l6-4Z" fill="currentColor"/></symbol>
+<symbol id="rewI" viewBox="0 0 24 24"><path d="M5 5v14M19 5 9 12l10 7Z"/></symbol>
+<symbol id="endI" viewBox="0 0 24 24"><path d="M19 5v14M5 5l10 7-10 7Z"/></symbol>
+<symbol id="tuneI" viewBox="0 0 24 24"><path d="M2 7h20M2 17h20M8 4v6m8 4v6"/></symbol>
+</svg>
+<header><div class="wrap row">
+<div class="brand"><svg id="logo" viewBox="0 0 80 80"><rect width="80" height="80" rx="21" fill="#c2f86b"/><path fill="#141821" d="M17 17H39L26 41H17ZM46 17H63L50 41H33ZM17 48H44L36 63H17ZM51 48H63V63H43Z"/></svg>Cut Desk</div>
+<span class="brandby">LOHGIC LAB</span><span class="grow"></span>
+<button class="plain" id="demo">Load example</button><button id="help" aria-label="Help">?</button>
+<input id="sourceFile" type="file" hidden accept="video/*,.mp4,.webm,.mov">
+<button id="open"><svg><use href="#openI"/></svg>Open video</button>
+<button class="main" id="export"><svg><use href="#saveI"/></svg>Export<span> video</span></button>
+</div></header>
+<main class="wrap">
+<div class="row title"><span class="light"></span><strong id="name">Café workshop</strong><span class="pill" id="demoTag">Example</span><span id="meta"></span><span class="grow"></span><span id="privacy">Local files · Works offline</span></div>
+<div class="workspace">
+<div class="viewer">
+<div class="row viewerHead"><span class="heading">Preview</span><span class="grow"></span><span id="ratioBadge">9:16</span><span id="pixelBadge"></span></div>
+<div id="screen"><canvas id="out" aria-label="Video preview. Drag to reposition the crop."></canvas></div>
+<video id="vid" hidden playsinline preload="auto"></video>
+<div class="row transport"><span id="here"></span><div class="row controls">
+<button title="Go to clip start" id="rew"><svg><use href="#rewI"/></svg></button><button id="play" aria-label="Play selection">▶</button><button title="Go to last frame" id="end"><svg><use href="#endI"/></svg></button></div>
+<span id="remain"></span></div></div>
+<aside>
+<div id="tabs" class="row"><button data-view="trim" aria-pressed="true"><svg><use href="#cutI"/></svg>Trim</button><button data-view="frame"><svg><use href="#frameI"/></svg>Frame</button><button data-view="subs"><svg><use href="#ccI"/></svg>Captions</button></div>
+<section id="trim">
+<div class="row"><h2>Trim video</h2><span class="grow"></span><span class="badge" id="length"></span></div>
+<div class="fields"><label>Start<input id="startTime" autocomplete="off" spellcheck="false" aria-label="Start time"><button id="markIn">Set start here</button></label>
+<label>End<input id="endTime" autocomplete="off" spellcheck="false" aria-label="End time"><button id="markOut">Set end here</button></label></div>
+<div class="row"><button id="apply" class="soft">Apply times</button><button id="reset" class="plain">Full video</button></div>
+<hr>
+<div class="row"><svg class="orange"><use href="#finderI"/></svg><h3>Clip Finder</h3></div>
+<p>Paste a source range or load the full subtitles to find highlights.</p>
+<div class="row"><input id="range" aria-label="Clip Finder source range" placeholder="00:10.0 → 00:39.5"><button id="rangeApply">Use range</button></div>
+<button class="wide" id="pick"><svg><use href="#finderI"/></svg>Find highlights</button>
+<div class="row subLink"><span id="captionState"></span><span class="grow"></span><button class="link" id="toSubs">Edit captions →</button></div>
+</section>
+<section id="frame" hidden>
+<div class="row"><h2>Frame your shot</h2><span class="grow"></span><button id="center" class="plain">Reset</button></div>
+<p>Choose the shape of the finished video.</p>
+<div id="ratios" class="row"><button data-ratio="9:16" aria-pressed="true"><i></i>9:16<small>Vertical</small></button><button data-ratio="1:1"><i></i>1:1<small>Square</small></button><button data-ratio="16:9"><i></i>16:9<small>Wide</small></button></div>
+<h3>Fit</h3><div class="row choices" id="fits"><button data-fit="cover" aria-pressed="true">Crop</button><button data-fit="blur">Blur edges</button><button data-fit="bars">Black bars</button></div>
+<div id="position">
+<label>Zoom <output id="zoomVal"></output><input id="zoom" type="range" min="100" max="250" value="100"></label>
+<label>Horizontal <output id="xVal"></output><input id="x" type="range" min="0" max="100" value="50"></label>
+<label>Vertical <output id="yVal"></output><input id="y" type="range" min="0" max="100" value="50"></label>
+</div><p id="fitNote"></p>
+</section>
+<section id="subs" hidden>
+<div class="row"><h2>Captions</h2><span class="grow"></span><label class="row"><input type="checkbox" id="burn" checked>Show on video</label></div>
+<div class="row fileRow"><svg class="purple"><use href="#ccI"/></svg><span id="trackState"></span><span class="grow"></span><button id="editText">Edit</button></div>
+<button id="import" class="wide">Import from Shorts Desk</button>
+<div class="row styles" id="styles"><button data-style="classic">Classic</button><button data-style="punch" aria-pressed="true">Pop</button><button data-style="clean">Outline</button></div>
+<div class="fields"><label>Typeface<select id="font"><option value="Arial">Sans bold</option><option value="Georgia">Serif</option><option value="Consolas">Mono</option><option value="Impact">Condensed</option></select></label><label>Background<select id="plate"><option value="box">Solid</option><option value="glass">Translucent</option><option value="none">None</option></select></label></div>
+<div class="row palette"><label class="row">Text <input id="color" type="color" value="#171820"></label><label class="row">Box <input id="bg" type="color" value="#c2f86b"></label></div>
+<label>Size <output id="sizeVal"></output><input type="range" id="size" min="3" max="11" step=".5" value="7"></label>
+<label>Position <output id="posVal"></output><input type="range" id="pos" min="8" max="92" value="80"></label>
+<div class="row"><button id="srt" class="link">Save SRT</button><button class="link" id="vtt">Save VTT</button><span class="grow"></span><button id="remove" class="plain">Remove</button></div>
+</section>
+</aside>
+</div>
+<section class="timeline"><div class="row"><span class="heading">Source timeline</span><span class="grow"></span><span id="rangeDisplay"></span><span id="sourceLength"></span></div>
+<div id="ticks"></div>
+<div id="strip"><canvas id="thumbs" height="64" width="1200"></canvas><div id="band"><button id="left" aria-label="Adjust start time"></button><button id="right" aria-label="Adjust end time"></button></div>
+<div id="playhead"></div></div>
+<div id="cueLane"></div></section>
+<footer class="row"><span>Drag the handles to trim. Click the timeline to seek.</span><span class="grow"></span><span>Space &nbsp; Play / pause</span></footer>
+</main>
+<dialog id="finder" aria-labelledby="pickHead"><div class="row"><svg class="orange"><use href="#finderI"/></svg><h1 id="pickHead">Clip Finder</h1><span class="grow"></span><button class="close" aria-label="Close">×</button></div>
+<p>Use the original SRT or VTT for this recording. Pick a highlight to set both the cut and its captions.</p>
+<div class="row"><button id="findFile">Load subtitles</button><span class="grow"></span><label class="row">Target <input type="number" id="target" min="1" max="600" value="30"> sec</label><button id="refresh">Find clips</button></div>
+<p id="srcLabel"></p><div id="picks"></div><p class="error" id="findError" role="alert"></p>
+</dialog>
+<dialog id="importer" aria-labelledby="importHead"><div class="row"><h1 id="importHead">Import captions</h1><span class="grow"></span><button class="close" aria-label="Close">×</button></div>
+<p>Use a Shorts Desk or Clip Finder subtitle file, or a timed HTML file from Save handoff. Set the cut first.</p>
+<label>Caption timing<select id="timing"><option value="clip">Clip time · starts at this cut</option><option value="source">Source time · full recording</option></select></label>
+<p id="timingInfo"></p><button class="main wide" id="chooseSubs">Choose SRT, VTT or handoff HTML</button><p class="error" id="subError" role="alert"></p>
+</dialog>
+<dialog id="editor" aria-labelledby="editHead"><div class="row"><h1 id="editHead">Edit captions</h1><span class="grow"></span><button class="close" aria-label="Close">×</button></div>
+<p>Use SRT or WebVTT timing from the start of this cut. Saving replaces the caption track with the lines below.</p>
+<textarea id="raw" aria-label="Subtitle text" spellcheck="false"></textarea>
+<p id="editError" class="error" role="alert"></p><button id="commit" class="main wide">Save captions</button>
+</dialog>
+<input id="subtitleFile" type="file" hidden>
+<dialog id="save" aria-labelledby="saveHead">
+<div class="row"><h1 id="saveHead">Export video</h1><span class="grow"></span><button id="dismiss" class="close" aria-label="Close">×</button></div>
+<div id="exportBody"><canvas id="poster"></canvas><video id="result" controls playsinline hidden></video>
+<div class="specs">
+<label id="qualityLabel">Resolution<select id="quality"><option value="1080">Full HD · 1080</option><option value="720">HD · 720</option><option value="480">Compact · 480</option></select></label>
+<strong id="format"></strong><div id="summary"></div><p id="notice" aria-live="polite"></p><progress hidden id="progress" max="1" value="0"></progress>
+<button class="main wide" id="render">Start export</button><button class="wide" id="cancel" hidden>Cancel export</button>
+<a class="main wide" hidden id="download">Download</a></div></div>
+</dialog>
+<dialog id="guide" aria-labelledby="guideTitle"><div class="row"><h1 id="guideTitle">Using Cut Desk</h1><span class="grow"></span><button class="close" aria-label="Close">×</button></div>
+<h3>1. Pick the source and trim</h3><p>Open a local video. Set the start and end using seconds or mm:ss.sss. Drag the handles for a rough cut. Use Apply times for exact input. The clock shows source time.</p>
+<h3>2. Work with Clip Finder</h3><p>Paste the source range from a timed pick, or choose Find highlights and load your full SRT or VTT. Picking a highlight also loads its source captions. Untimed scripts need a manually chosen range.</p>
+<h3>3. Frame and caption</h3><p>Choose a shape, then crop, blur or add bars. Import Shorts Desk captions in clip time. For a saved Clip Finder handoff, set the original start first. Later trim changes keep the captions synced to the source. Check each line before export.</p>
+<h3>4. Export</h3><p>Use a recent desktop Chrome or Edge browser. Keep the tab visible while the clip plays through. Recording happens in real time, so timing can vary slightly. Use shorter cuts or a lower resolution on slower devices. Only the first audio track is used. The built-in animated example is silent.</p>
+<p>Download your files before closing. Opening a different video resets the cut and subtitles. No media leaves this browser.</p></dialog>
+<div id="toast" hidden role="status"></div>
+<script>const exampleVtt="WEBVTT\n\n00:00:00.000 --> 00:00:03.800\nWelcome to the workshop. Today we're taking photos in a café.\n\n00:00:04.000 --> 00:00:07.300\nAll you need is your phone and a coffee cup.\n\n00:00:10.000 --> 00:00:13.700\nWhy do your coffee photos look flat?\n\n00:00:13.800 --> 00:00:18.400\nIf the light comes from behind you, the shadows disappear.\n\n00:00:18.600 --> 00:00:23.300\nMove the cup next to a window and turn off the ceiling lights.\n\n00:00:23.500 --> 00:00:27.800\nNow put the window to your left and take the shot again.\n\n00:00:28.000 --> 00:00:33.000\nLook at the foam. Shadows along the bubbles bring out its texture.\n\n00:00:33.200 --> 00:00:39.500\nCompare the two photos side by side and keep the one where you can see those details.\n\n00:00:40.100 --> 00:00:44.400\nI'll move the tray out of the way for this next shot.\n\n00:00:47.000 --> 00:00:50.500\nHere's a trick for sharper overhead shots.\n\n00:00:50.700 --> 00:00:55.700\nTurn on the grid in your camera settings and place the cup on a table.\n\n00:00:56.000 --> 00:00:59.800\nHold your phone above the cup with both hands.\n\n00:01:00.000 --> 00:01:05.300\nLine up a grid line with the table edge to keep the frame straight.\n\n00:01:05.500 --> 00:01:10.400\nThen set a short timer so tapping the shutter won't shake the phone.\n\n00:01:10.600 --> 00:01:16.600\nZoom in on the lettering after the shot. You should see crisp edges around each letter.\n\n00:01:17.200 --> 00:01:21.700\nWe've got a minute left, so let's take one question from the room.\n\n00:01:24.000 --> 00:01:27.700\nHow do you photograph steam from a hot drink?\n\n00:01:28.000 --> 00:01:32.700\nStart with a dark background so the steam stands out.\n\n00:01:33.000 --> 00:01:37.100\nSet the cup between your camera and a bright window.\n\n00:01:37.400 --> 00:01:42.200\nMove a little to the side until the light catches the steam.\n\n00:01:42.400 --> 00:01:47.600\nTap the rim to focus and take a burst as the steam curls upwards.\n\n00:01:48.000 --> 00:01:53.300\nPick a frame where the curl stands clear of the cup and the background.\n\n00:01:55.600 --> 00:01:59.700\nThanks for joining the workshop. I'll see you at the next session.\n";
+const clockData="AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEAAAc2bW9vdgAAAGxtdmhkAAAAAAAAAAAAAAAAAAAD6AAB1MAAAQAAAQAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAABmF0cmFrAAAAXHRraGQAAAADAAAAAAAAAAAAAAABAAAAAAAB1MAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAKAAAABaAAAAAAAkZWR0cwAAABxlbHN0AAAAAAAAAAEAAdTAAAAAAAABAAAAAAXZbWRpYQAAACBtZGhkAAAAAAAAAAAAAAAAAABAAAAeAABVxAAAAAAALWhkbHIAAAAAAAAAAHZpZGUAAAAAAAAAAAAAAABWaWRlb0hhbmRsZXIAAAAFhG1pbmYAAAAUdm1oZAAAAAEAAAAAAAAAAAAAACRkaW5mAAAAHGRyZWYAAAAAAAAAAQAAAAx1cmwgAAAAAQAABURzdGJsAAAAwHN0c2QAAAAAAAAAAQAAALBhdmMxAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAKAAWgBIAAAASAAAAAAAAAABFExhdmM2My4xLjEwMSBsaWJ4MjY0AAAAAAAAAAAAAAAAGP//AAAANmF2Y0MBZAAK/+EAGWdkAAqssgUb8mAiAAADAAIAAAMACB4kTJABAAZo68PLIsD9+PgAAAAAEHBhc3AAAAABAAAAAQAAABRidHJ0AAAAAAAAAYsAAAAAAAAAGHN0dHMAAAAAAAAAAQAAAPAAACAAAAAAYHN0c3MAAAAAAAAAFAAAAAEAAAANAAAAGQAAACUAAAAxAAAAPQAAAEkAAABVAAAAYQAAAG0AAAB5AAAAhQAAAJEAAACdAAAAqQAAALUAAADBAAAAzQAAANkAAADlAAAAHHN0c2MAAAAAAAAAAQAAAAEAAADwAAAAAQAAA9RzdHN6AAAAAAAAAAAAAADwAAACmAAAABAAAAATAAAAFAAAABQAAAAUAAAAFAAAABQAAAAUAAAAFAAAABQAAAAUAAAAMwAAABAAAAATAAAAFAAAABQAAAAUAAAAFAAAABQAAAAUAAAAFAAAABQAAAAUAAAAMwAAABAAAAATAAAAFAAAABQAAAAUAAAAFAAAABQAAAAUAAAAFAAAABQAAAAUAAAAMwAAABAAAAATAAAAFAAAABQAAAAUAAAAFAAAABQAAAAUAAAAFAAAABQAAAAUAAAAMwAAABAAAAATAAAAFAAAABQAAAAUAAAAFAAAABQAAAAUAAAAFAAAABQAAAAUAAAAMwAAABAAAAATAAAAFAAAABQAAAAUAAAAFAAAABQAAAAUAAAAFAAAABQAAAAUAAAAMwAAABAAAAATAAAAFAAAABQAAAAUAAAAFAAAABQAAAAUAAAAFAAAABQAAAAUAAAAMwAAABAAAAATAAAAFAAAABQAAAAUAAAAFAAAABQAAAAUAAAAFAAAABQAAAAUAAAAMwAAABAAAAATAAAAFAAAABQAAAAUAAAAFAAAABQAAAAUAAAAFAAAABQAAAAUAAAAMwAAABAAAAATAAAAFAAAABQAAAAUAAAAFAAAABQAAAAUAAAAFAAAABQAAAAUAAAAMwAAABAAAAATAAAAFAAAABQAAAAUAAAAFAAAABQAAAAUAAAAFAAAABQAAAAUAAAAMwAAABAAAAATAAAAFAAAABQAAAAUAAAAFAAAABQAAAAUAAAAFAAAABQAAAAUAAAAMwAAABAAAAATAAAAFAAAABQAAAAUAAAAFAAAABQAAAAUAAAAFAAAABQAAAAUAAAAMwAAABAAAAATAAAAFAAAABQAAAAUAAAAFAAAABQAAAAUAAAAFAAAABQAAAAUAAAAMwAAABAAAAATAAAAFAAAABQAAAAUAAAAFAAAABQAAAAUAAAAFAAAABQAAAAUAAAAMwAAABAAAAATAAAAFAAAABQAAAAUAAAAFAAAABQAAAAUAAAAFAAAABQAAAAUAAAAMwAAABAAAAATAAAAFAAAABQAAAAUAAAAFAAAABQAAAAUAAAAFAAAABQAAAAUAAAAMwAAABAAAAATAAAAFAAAABQAAAAUAAAAFAAAABQAAAAUAAAAFAAAABQAAAAUAAAAMwAAABAAAAATAAAAFAAAABQAAAAUAAAAFAAAABQAAAAUAAAAFAAAABQAAAAUAAAAMwAAABAAAAATAAAAFAAAABQAAAAUAAAAFAAAABQAAAAUAAAAFAAAABQAAAAUAAAAFHN0Y28AAAAAAAAAAQAAB2YAAABhdWR0YQAAAFltZXRhAAAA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";
+(() => {
+  'use strict';
+  const clean = text => String(text ?? '').replace(/\r\n?/g, '\n');
+  // A word is one space-delimited spoken unit. For unspaced CJK text,
+  // count individual Han, kana and Hangul characters as an approximation.
+  const words = /[\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}\p{sc=Hangul}]\p{M}*|[^\s\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}\p{sc=Hangul}]+/gu;
+  function* units(text) {
+    for (const match of text.matchAll(words)) {
+      if (/[\p{L}\p{N}]/u.test(match[0])) yield match;
+    }
+  }
+
+  function count(text) {
+    let n = 0;
+    for (const _ of units(clean(text))) n++;
+    return n;
+  }
+
+  function make(text, seconds, wordsPerCue = 5) {
+    const src = clean(text).trim();
+    const tokens = [...units(src)];
+    if (!tokens.length) return [];
+    const total = Math.round(Number(seconds) * 1000);
+    const size = Number(wordsPerCue);
+    if (!Number.isSafeInteger(total) || total < 1) throw Error('Enter a positive duration in seconds.');
+    if (!Number.isSafeInteger(size) || size < 1) throw Error('Use a whole number of words per caption.');
+
+    // Slice at source offsets so punctuation and unspaced scripts survive.
+    const stops = tokens.map((word, i) => {
+      const end = word.index + word[0].length;
+      const next = tokens[i + 1]?.index ?? src.length;
+      const gap = src.slice(end, next);
+      const open = gap.search(/[“‘「『（【]/u);
+      const cut = open < 0 || !tokens[i + 1] ? next : end + open;
+      const tail = src.slice(word.index, cut).trim();
+      const strong = /[.!?…。！？][”’"'»」』)）\]]*$/.test(tail) || gap.includes('\n');
+      const soft = /[,;:、，；：—][”’"'»」』)）\]]*$/.test(tail);
+      return { cut, strong, soft };
+    });
+    const parts = [];
+    let from = 0, first = 0, weight = 0;
+    const carry = /^(?:the|a|an|my|your|their|its|our|his|her|these|those|and|or|but|to|of|in|into|on|with|for|at|from|by|if|when|than|as|this|that)$/i;
+    function beforeLink(i,n) {
+      if (size<4 || n<Math.floor(size/2) || n>=size || i+1>=tokens.length || !carry.test(tokens[i+1][0])) return false;
+      // Move a trailing connector and its article into the following phrase.
+      const limit=i+size-n;
+      if (limit>=tokens.length-1) return false;
+      for (let j=i+1;j<=limit;j++) {
+        if (stops[j].strong || stops[j].soft) return false;
+        if (!carry.test(tokens[j][0]) && !((j===limit) && stops[j+1]?.strong)) return false;
+      }
+      return true;
+    }
+    stops.forEach(({ cut, strong, soft }, i) => {
+      const n = i + 1 - first;
+      const last = i === stops.length - 1;
+      // If the next word would sit alone, move one word into that cue.
+      const balance = size >= 3 && n === size - 1 && (i + 3 === stops.length || stops[i + 2]?.strong) && !stops[i + 1]?.strong && !carry.test(tokens[i][0]);
+      if (!last && !strong && !(soft && n >= size / 2) && n < size && !balance && !beforeLink(i,n)) return;
+      weight += n + (strong ? 0.55 : soft ? 0.25 : 0);
+      parts.push({ text: src.slice(from, cut).trim().replace(/\s+/g, ' '), weight });
+      from = cut;
+      first = i + 1;
+    });
+    if (total < parts.length) throw Error('Allow at least one millisecond per caption.');
+    let end = 0;
+    return parts.map((part, i) => {
+      const start = end;
+      const latest = total - (parts.length - 1 - i);
+      end = Math.min(latest, Math.max(start + 1, Math.round(total * (part.weight / weight))));
+      return { start, end, text: part.text };
+    });
+  }
+
+  const pad = (n, length = 2) => String(n).padStart(length, '0');
+  function format(ms) {
+    if (!Number.isSafeInteger(ms) || ms < 0) return '';
+    return pad(Math.floor(ms / 3600000)) + ':' + pad(Math.floor(ms / 60000) % 60) + ':' +
+      pad(Math.floor(ms / 1000) % 60) + '.' + pad(ms % 1000, 3);
+  }
+
+  function toMs(time) {
+    const m = /^(?:(\d{2,}):)?([0-5]\d):([0-5]\d)[.,](\d{3})$/.exec(String(time).trim());
+    if (!m) return NaN;
+    const ms = Number(m[1] || 0) * 3600000 + Number(m[2]) * 60000 + Number(m[3]) * 1000 + Number(m[4]);
+    return Number.isSafeInteger(ms) ? ms : NaN;
+  }
+
+  function validate(cues) {
+    if (!Array.isArray(cues) || !cues.length) return [{ index: 0, message: 'Add at least one caption.' }];
+    const issues = [];
+    let latestEnd = 0;
+    for (let index = 0; index < cues.length; index++) {
+      const add = message => issues.push({ index, message });
+      const { start, end, text } = cues[index] ?? {};
+      if (typeof text !== 'string' || !text.trim()) add('Enter some caption text.');
+      else if (text.includes('\0') || /\n[ \t]*\n/.test(clean(text).trim())) add('Remove blank lines and null characters inside the caption.');
+      if (![start, end].every(t => Number.isSafeInteger(t) && t >= 0)) {
+        add('Use a valid time like 00:00:02.500.');
+        continue;
+      }
+      if (end <= start) add('End time must be after start time.');
+      if (start < latestEnd) add('This caption overlaps or comes before an earlier caption.');
+      latestEnd = Math.max(latestEnd, end);
+    }
+    return issues;
+  }
+
+  // Keep captions as plain text. Never interpret subtitle markup as HTML.
+  const decode = s => s.replace(/&(?:amp|lt|gt|nbsp);/g, entity =>
+    ({ '&amp;': '&', '&lt;': '<', '&gt;': '>', '&nbsp;': '\u00a0' })[entity]);
+  const encode = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  function parse(text) {
+    const src = clean(text).trim();
+    const vtt = /^WEBVTT(?:[ \t]|\n|$)/.test(src);
+    const blocks = src.split(/\n[ \t]*\n(?:[ \t]*\n)*/);
+    const cues = [];
+    for (let i = 0; i < blocks.length; i++) {
+      const block = blocks[i].trim();
+      if (vtt && !i) {
+        if (block.includes('-->')) throw Error('Add a blank line after the WEBVTT header.');
+        continue;
+      }
+      if (vtt && /^(?:NOTE|STYLE|REGION)(?:\s|$)/.test(block)) continue;
+      const lines = block.split('\n');
+      if (!lines[0].includes('-->') && (vtt || /^\d+$/.test(lines[0].trim()))) lines.shift();
+      const timing = /^(\S+)[ \t]+-->[ \t]+(\S+)(.*)$/.exec(lines.shift()?.trim() || '');
+      const start = toMs(timing?.[1]), end = toMs(timing?.[2]);
+      const settings = timing?.[3].trim();
+      if (!Number.isFinite(start) || !Number.isFinite(end) ||
+          (settings && (!vtt || !settings.split(/\s+/).every(s => /^(?:align|line|position|size|vertical|region):\S+$/.test(s))))) {
+        throw Error('Invalid timestamp in block ' + (i + 1) + '. Use 00:00:01.000 --> 00:00:03.000.');
+      }
+      if (lines.some(line => line.includes('-->'))) throw Error('Check for a missing blank line between captions in block ' + (i + 1) + '.');
+      const body = lines.join('\n').trim();
+      if (!body || body.includes('\0')) throw Error('Missing or invalid caption text in block ' + (i + 1) + '.');
+      cues.push({ start, end, text: decode(body) });
+    }
+    if (!cues.length) throw Error('No captions found. Choose an SRT or WebVTT file.');
+    return cues;
+  }
+
+  function exportText(cues, type) {
+    const issue = validate(cues)[0];
+    if (issue) throw Error('Caption ' + (issue.index + 1) + ' — ' + issue.message);
+    if (type !== 'srt' && type !== 'vtt') throw Error('Choose SRT or WebVTT.');
+    const srt = type === 'srt';
+    const stamp = ms => srt ? format(ms).replace('.', ',') : format(ms);
+    return (srt ? '' : 'WEBVTT\n\n') + cues.map(({ start, end, text }, index) =>
+      (srt ? (index + 1) + '\n' : '') + stamp(start) + ' --> ' + stamp(end) + '\n' +
+      encode(clean(text).trim())).join('\n\n') + '\n';
+  }
+
+  globalThis.Desk = { count, make, format, toMs, validate, parse, exportText };
+})();
+
+;
+(() => {
+  'use strict';
+  const { count, parse: parseSubtitles, validate } = globalThis.Desk;
+  const meta = new WeakMap();
+  const question = /[?？؟]/u;
+  const openQuestion = /[?？؟][”’"'»」』】)）\]]*$/u;
+  const closed = /[.!?…।。！？؟][”’"'»」』】)）\]]*$/u;
+  const unfinished = /[,;:—，、：；\-…]$|\b(?:the|that|than|and|or|if|in|but|because|unless|as|to|by|of|with|without|until|before|while|so|when|whether|here’s|here's)$/iu;
+  const qualifies = /^(?:[a-zÀ-ž ]{1,22}:\s*)?["“'‘(\- ]*(?:(?:but|except|unless|however|although|otherwise|whereas|provided|only|instead|yet|until|despite|including|especially|assuming|even if|as long as|for example|for instance|in fact|in other words|that said|the catch|the exception|the caveat|one exception|one caveat|and only|(?:this|it|that) (?:only|works only|doesn|won|does not|will not)|if (?:not|so)|beware|avoid|never|don['’]t|do not|actually|to clarify|subject to|which|because)\b|但是|然而|可是|除非|只有|否则|否則|不過|不过|ただし|しかし|하지만|다만)/iu;
+  const intro = /^(?:hey (?:guys|folks|everyone)|welcome (?:to|back)|thanks? for (?:joining|watching|listening)|thank you for (?:watching|listening|joining)|please subscribe|like and subscribe|hit (?:the|that) (?:like|subscribe)|before we (?:begin|start)|in (?:this|today['’]s) (?:episode|video)|see you next|let['’]s get started)\b/iu;
+  const weakStart = /^(?:and|so|then|next|also|this|it|that|these|they|he|she|we just|the second|the third|secondly|lastly|finally|in conclusion|in short|as [iw]e? (?:said|mentioned))\b/iu;
+  const action = /\b(?:start|stop|change|choose|adjust|check|keep|try|hold|set|move|turn|open|record|test|place|write|remove|add|save|compare|use|switch|make|cut|put|show|create|look|measure|replace|tap|click|find|listen|pick|select|read|take|print|ask|watch|install|press|drag|drop|paste|share|build|bring|avoid)\b|选择|選擇|按下|點擊|点击|打开|打開|設定|设置|試試|试试|調整|调整|检查|檢查|開始|开始|使う|を押|클릭/iu;
+  const hook = /^(?:(?:how|why|what|when|where|want|ever|which|most|try|stop|imagine|before|here['’]s|the (?:best|trick|easiest|fastest|biggest)|did you|have you|can you|if you|a common)\b|如何|为什么|為什麼|怎麼|怎么|想要|なぜ|どう|왜)/iu;
+  const payoff = /\b(?:result|instead|now|finally|because|so that|means|works|difference|that['’]s|notice|watch|compare|better|improve|before and after|you['’]ll|you (?:get|can|should|will)|saves?|solves?)\b|所以|因此|比较|比較|结果|結果|这样|這樣|すると|따라서/iu;
+  const number = /\p{N}/u;
+  const trim = value => value.replace(/\s+/gu, ' ').trim();
+  const meaningful = s => /[\p{L}\p{N}]/u.test(s);
+
+  function parseMarkers(lines) {
+    const units = [];
+    for (let i=0;i<lines.length;i++) {
+      const line=lines[i].trim();
+      if (!line) continue;
+      const m = /^(\[)?(\d+):(\d{2})(?::(\d{2}))?(?:[.,](\d{1,3}))?(\])?(.*)$/u.exec(line);
+      if (!m) {
+        if (!units.length || /^\[?\d+:\d/u.test(line)) throw Error('Check the timestamp on line '+(i+1)+'. Use [00:12] or 0:12 followed by the text.');
+        units.at(-1).text += (units.at(-1).text?'\n':'') + line;
+        continue;
+      }
+      const [_,open,a,b,c,fraction='',close,suffix] = m;
+      const body=suffix.replace(/^\s*(?:[-–—:]\s+)?/u,'').trim();
+      const ms=((c==null?0:+a)*3600+(c==null?+a:+b)*60+Number(c??b))*1000 + Number(fraction.padEnd(3,'0'));
+      if (!!open!==!!close || !close&&suffix&&!/^(?:[\s–—-]|:\s)/u.test(suffix) || +b>59 || +c>59 || !Number.isSafeInteger(ms))
+        throw Error('Invalid timestamp on line '+(i+1)+'. Check the brackets, minutes and seconds.');
+      if (units.length) {
+        const prev=units.at(-1);
+        if (!prev.text) throw Error('Add the missing text before line '+(i+1)+'.');
+        if (ms<=prev.start) throw Error('Timestamps must increase. Check line '+(i+1)+'.');
+        // A boundary is the next supplied start, not a measured speech end.
+        prev.end=ms;
+      }
+      units.push({start:ms,end:null,text:body});
+    }
+    if (!units.at(-1)?.text) throw Error('Add the transcript after the last timestamp.');
+    return units;
+  }
+
+  function parsePlain(raw) {
+    const units=[];
+    let gap='';
+    const stop=/[.!?…。！？؟।]+[”’"'»」』】)）\]]*(?=\s|$|[\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}\p{sc=Hangul}「『“‘])/gu;
+    for(const row of raw.split('\n')) {
+      let left=0;
+      function emit(end) {
+        const part=row.slice(left,end),text=part.trim();
+        if(!text){gap+=part;left=end;return}
+        gap+=part.slice(0,part.indexOf(text));
+        const u={text,start:null,end:null};
+        meta.set(u,{gap,paragraph:/\n[ \t]*\n/u.test(gap)});
+        units.push(u);
+        gap=part.slice(part.trimEnd().length);
+        left=end;
+      }
+      for(const m of row.matchAll(stop)) {
+        const end=m.index+m[0].length;
+        if(m[0]==='.' && /\b(?:Mr|Mrs|Ms|Dr|Prof|Sr|Jr|St|vs|e\.g|i\.e|[A-Z])\.$/u.test(row.slice(Math.max(0,end-8),end)) && row.slice(end).trim()) continue;
+        emit(end);
+      }
+      emit(row.length);gap+='\n';
+    }
+    return units;
+  }
+
+  function parse(rawString) {
+    const raw=String(rawString??'').replace(/\r\n?/g,'\n').trim();
+    if(!raw)throw Error('Paste a transcript or choose a TXT, SRT or WebVTT file.');
+    if(raw.includes('\0'))throw Error('Use a UTF-8 text file, not audio or video.');
+    let kind,units;
+    const stamp=/^[ \t]*\[?\d+:\d/mu;
+    const timing=/^[ \t]*(?:\S+[ \t]*-->|\d+:\d{2}(?::\d{2})?(?:[.,]\d+)?[ \t]*[-–—=]+>?[ \t]*\d+:\d{2})/mu;
+    if(/^WEBVTT(?:\s|$)/u.test(raw)||timing.test(raw)){
+      kind='timed';units=parseSubtitles(raw);
+      const issue=validate(units)[0];
+      if(issue)throw Error('Caption '+(issue.index+1)+' — '+issue.message);
+    }else if(stamp.test(raw)){
+      kind='markers';units=parseMarkers(raw.split('\n'));
+    }else{
+      kind='plain';units=parsePlain(raw);
+    }
+    if(!units.some(u=>meaningful(u.text)))throw Error('Add some spoken words to the transcript.');
+    return {kind,units};
+  }
+
+  function check(doc,wpm) {
+    if(!Array.isArray(doc?.units)||!doc.units.length)throw Error('Load a transcript first.');
+    if(!Number.isFinite(+wpm)||+wpm<=0)throw Error('Choose a positive speaking rate.');
+  }
+  function titleFor(raw) {
+    const line=trim(raw).replace(/^(?:speaker\s+\d+|host|guest|presenter):\s*/iu,'');
+    const sentence=line.match(/^.*?(?:[?？。！!؟]|\.(?=[”’"'»」』】)）\]]*(?:\s|$)))[”’"'»」』】)）\]]*/u)?.[0]||line;
+    const head=Array.from(sentence);
+    if(head.length<=58)return sentence;
+    const prefix=head.slice(0,55).join('');
+    const at=prefix.lastIndexOf(' ');
+    return (at>25?prefix.slice(0,at):prefix).replace(/[,;:—–-]+$/,'')+'…';
+  }
+  function visualFor(text){
+    if(/\b(?:grid|overhead|top[- ]down)\b/iu.test(text)&&/\b(?:shots?|camera|photos?|frame)\b/iu.test(text))return 'Overlay a grid on the shot and zoom in to check the alignment.';
+    if(/\b(?:dark background|backlit|backlight|backlighting)\b/iu.test(text))return 'Show how the subject stands out as you change the lighting or background.';
+    if(/\b(?:light|lights|lighting|shadows?|photo|camera|window|lens|exposure|flash)\b|拍照|光线|光線|照片/iu.test(text))return 'Show the setup, then compare the two shots side by side.';
+    if(/\b(?:audio|sound|microphones?|mic|echo|noise|volume|speaker|reverb)\b/iu.test(text))return 'Show the recording setup and pair the sound change with a waveform.';
+    if(/\b(?:click|tap|browser|button|screen|cursor|file|settings|app|menu|download|export|captions?|paste)\b|点击|點擊|按鈕|按钮/iu.test(text))return 'Use a screen recording and highlight the control as it is mentioned.';
+    if(/\b(?:steps?|first|second|third|lastly|finally)\b|步骤|首先|最后|最後/iu.test(text))return 'Reveal each step as a numbered label alongside the demonstration.';
+    if(number.test(text))return 'Put the exact figure on screen with its unit and any conditions.';
+    if(question.test(text))return 'Open on the question, then cut to the example as the answer begins.';
+    if(action.test(text))return 'Cut from the starting point to a close-up of the action, then show the result.';
+    return 'Keep the speaker in view and highlight a short phrase from the excerpt.';
+  }
+  function reasonFor(text) {
+    const lead=titleFor(text);
+    if(question.test(lead)&&action.test(text))return 'A question leads into a practical step.';
+    if(question.test(lead))return 'The opening question gives the viewer a reason to listen.';
+    if(action.test(text)&&number.test(text))return 'Includes an action and a specific figure to show on screen.';
+    if(action.test(text)&&payoff.test(text))return 'Combines a practical step with an outcome or explanation.';
+    if(action.test(text))return 'A practical action gives the viewer something to try.';
+    if(number.test(text))return 'Includes a concrete figure worth checking against the recording.';
+    return 'A continuous excerpt. Check the surrounding context before cutting.';
+  }
+
+  function span(head,tail,words,wpm) {
+    if(tail.end!==null)return (tail.end-head.start)/1000;
+    if(head.start===null)return words*60/wpm;
+    // The last marker gives us a known elapsed span but no end.
+    return (tail.start-head.start)/1000+count(tail.text)*60/wpm;
+  }
+
+  function clip(doc,first,last,wpm=150) {
+    check(doc,wpm);
+    if(!Number.isInteger(first)||!Number.isInteger(last)||first<0||last<first||last>=doc.units.length)throw Error('Choose a valid first and last line in source order.');
+    const units=doc.units.slice(first,last+1);
+    const start=units[0].start,end=units.at(-1).end;
+    const text=units.map((u,k)=>(k===0?'':doc.kind==='plain'?meta.get(u)?.gap??' ':'\n')+u.text).join('');
+    const words=count(text);
+    const seconds=Math.round(span(units[0],units.at(-1),words,wpm)*1000)/1000;
+    const cues=doc.kind==='timed'?units.map(u=>({text:u.text,start:u.start-start,end:u.end-start})):[];
+    return {first,last,text,start,end,seconds,words,reason:reasonFor(text),title:titleFor(text),visual:visualFor(text),cues};
+  }
+
+  function recommend(doc,targetSeconds,wpm=150) {
+    check(doc,wpm);const target=+targetSeconds;
+    if(!Number.isFinite(target)||target<=0)throw Error('Choose a positive target length.');
+    const us=doc.units,n=us.length;
+    const features=us.map((u,i)=>{
+      const text=trim(u.text),prev=us[i-1];
+      const gap=prev&&prev.end!==null?(u.start-prev.end)/1000:0;
+      return {words:count(text),ask:question.test(text),open:openQuestion.test(text),strong:hook.test(text),step:action.test(text),fact:number.test(text),result:payoff.test(text),closed:closed.test(text),dependent:qualifies.test(text),weak:weakStart.test(text),filler:intro.test(text),gap,paragraph:meta.get(u)?.paragraph||false};
+    });
+    const punctuated=features.filter(f=>f.closed).length>=n*.15;
+    // Cues can split a single sentence. Join its fragments and keep an
+    // exception with the statement it qualifies, even if it exceeds target.
+    const cuts=[0];
+    for(let i=1;i<n;i++) {
+      const f=features[i],prev=features[i-1];
+      if(f.dependent||unfinished.test(us[i-1].text)||!f.words||!prev.words)continue;
+      if(prev.open&&!f.ask&&!f.paragraph&&f.gap<3&&!f.filler)continue;
+      if(doc.kind==='timed'&&punctuated&&!prev.closed&&f.gap<1.25)continue;
+      cuts.push(i);
+    }
+    cuts.push(n);
+    const prefix=[0],actions=[0],facts=[0],results=[0],fillers=[0],silences=[0];
+    for(const f of features){
+      prefix.push(prefix.at(-1)+f.words);actions.push(actions.at(-1)+f.step);facts.push(facts.at(-1)+f.fact);
+      results.push(results.at(-1)+f.result);fillers.push(fillers.at(-1)+f.filler);silences.push(silences.at(-1)+f.gap);
+    }
+    const chosen=[],seen=new Set();
+    const duration=(i,j)=>span(us[i],us[j-1],prefix[j]-prefix[i],wpm);
+    function consider(i,j,best) {
+      const head=features[i],tail=features[j-1],next=features[j];
+      const words=prefix[j]-prefix[i],seconds=duration(i,j);
+      if(!words||seconds<=0||chosen.length&&(seconds<Math.min(7,target*.38)||words<Math.min(8,target*wpm/150)))return best;
+      const ratio=seconds/target;
+      const fit=8-Math.max(0,.85-ratio)*14-Math.max(0,ratio-1)*16;
+      const score=fit+(head.ask?2.6:head.strong?1.7:head.step?1:0)+(head.paragraph||head.gap>=1?1:0)
+        -(head.weak?1.4:0)-(head.dependent?3:0)-(head.filler?4:0)
+        +(tail.closed?1:0)+(next?.paragraph||next?.gap>=1||!next?1:0)-(tail.open?2:0)
+        +(actions[j]>actions[i]?1.5:0)+(facts[j]>facts[i]?1.2:0)+(results[j]>results[i]?1.5:0)
+        -Math.min(6,(fillers[j]-fillers[i])*2.5)-Math.min(8,(silences[j]-silences[i+1])*.36)
+        -(next?.dependent?3:0)-(next?.weak?1.6:0);
+      if((best&&score<=best.score)||(chosen.length&&score<3))return best;
+      return {score,i,j};
+    }
+    // Keep scans bounded for long input. Downsample candidate ends only
+    // when dozens of very short unpunctuated cues fit the target.
+    for(let pick=0;pick<3;pick++){
+      let best=null;
+      for(let a=0;a<cuts.length-1;a++){
+        const i=cuts[a];
+        if(chosen.some(c=>i>=c.first&&i<=c.last))continue;
+        const firstLine=trim(us[i].text).toLowerCase();
+        if(seen.has(firstLine)&&firstLine.length>15)continue;
+        let end=n;
+        for(const c of chosen)if(c.first>i)end=Math.min(end,c.first);
+        let lo=a+1,hi=cuts.length;
+        while(lo<hi){
+          const mid=(lo+hi)>>1,j=cuts[mid];
+          if(j<=end&&duration(i,j)<=target*1.32)lo=mid+1;else hi=mid;
+        }
+        const last=Math.max(a+1,lo-1);
+        const step=Math.max(1,Math.floor((last-a)/45));
+        for(let b=last;b>a;b-=step){
+          const j=cuts[b];
+          if(j<=end)best=consider(i,j,best);
+        }
+      }
+      if(!best)break;
+      const c=clip(doc,best.i,best.j-1,wpm);
+      chosen.push(c);seen.add(trim(us[best.i].text).toLowerCase());
+    }
+    return chosen;
+  }
+  globalThis.Finder={parse,clip,recommend};
+})();
+
+;
+(() => {
+  'use strict';
+  const { Desk, Finder } = globalThis;
+  const badRange = 'Paste one Clip Finder range, for example 00:10.0 → 00:39.5.';
+
+  function checkRange(start, end) {
+    if (![start, end].every(n => Number.isSafeInteger(n) && n >= 0)) throw Error(badRange);
+    if (end <= start) throw Error('Choose an end time after the start time.');
+  }
+  function stamp(raw) {
+    const m = /^(?:(\d+):)?([0-5]?\d):([0-5]\d)(?:[.,](\d{1,3}))?$/.exec(raw);
+    if (!m) throw Error(badRange);
+    return Desk.toMs((m[1] || '0').padStart(2, '0') + ':' + m[2].padStart(2, '0') +
+      ':' + m[3] + '.' + (m[4] || '').padEnd(3, '0'));
+  }
+  function parseRange(text) {
+    const raw = String(text ?? '').trim();
+    // Restrict the search to one pasted selection, including its title and rank.
+    const tokens = [...raw.matchAll(/(?<![\d:])\d+(?::\d+)+(?:[.,]\d+)?/g)];
+    const pairs = tokens.slice(1).flatMap((right, i) => {
+      const left = tokens[i];
+      const between = raw.slice(left.index + left[0].length, right.index).trim();
+      return /^(?:→|⟶|--?>|[-–—]|to)$/i.test(between) ? [[left, right]] : [];
+    });
+    if (pairs.length !== 1) throw Error(badRange);
+    const [a, b] = pairs[0];
+    if (/[-−.,:]/.test(raw.charAt(a.index - 1)) ||
+        /^[.,:]\d/.test(raw.slice(b.index + b[0].length))) throw Error(badRange);
+    // In a card's textContent, the rank badge can be joined to the first time.
+    const card = /^\s*·\s*(?:≈\s*)?\d+(?:\.\d+)?s/.test(raw.slice(b.index + b[0].length));
+    const left = card ? a[0].replace(/^0[123](?=\d\d:)/, '') : a[0];
+    const start = stamp(left), end = stamp(b[0]);
+    checkRange(start, end);
+    return { start, end };
+  }
+
+  function suggestions(raw, seconds = 30) {
+    const doc = Finder.parse(raw);
+    if (doc.kind !== 'timed') throw Error('Load the original SRT or WebVTT subtitles to find timed clips.');
+    const picks = Finder.recommend(doc, seconds);
+    if (!picks.length) throw Error('No readable clips found. Check the subtitle text.');
+    return picks.map(({ start, end, title, text, cues }) => ({ start, end, title, text, cues }));
+  }
+
+  function checkCues(cues) {
+    const issue = Desk.validate(cues)[0];
+    if (issue) throw Error('Caption ' + (issue.index + 1) + ' — ' + issue.message);
+  }
+  function captions(raw, mode, start, end) {
+    checkRange(start, end);
+    if (mode !== 'clip' && mode !== 'source') throw Error('Choose clip or source timing for captions.');
+    const cues = Desk.parse(raw);
+    checkCues(cues);
+    const offset = mode === 'source' ? start : 0;
+    const length = end - start;
+    const clipped = [];
+    for (const cue of cues) {
+      const a = Math.max(0, cue.start - offset), b = Math.min(length, cue.end - offset);
+      if (b > a) clipped.push({ start: a, end: b, text: cue.text });
+    }
+    if (!clipped.length) throw Error('No captions fall in this cut. Check the range and choose clip or source timing.');
+    return clipped;
+  }
+
+  // Clip Finder 1.0 stores a JSON payload at the end of its portable HTML.
+  // Read only that payload as inert data. Its times are relative to the clip.
+  function handoff(html) {
+    const raw = String(html ?? '');
+    const bad = 'Choose a timed HTML file from Clip Finder’s Save handoff button, or import SRT or VTT.';
+    const marker = '<script>(function preloadClip(data) {';
+    const pos = raw.indexOf(marker);
+    if (pos < 0 || pos !== raw.lastIndexOf(marker)) throw Error(bad);
+    const tail = /\n[ \t]*\}\)\((\{"text":[^\r\n]+)\);<\/script>\s*<\/body>\s*<\/html>\s*$/i.exec(raw.slice(pos));
+    if (!tail) throw Error(bad);
+    let payload;
+    try { payload = JSON.parse(tail[1]); } catch { throw Error(bad); }
+    const { text, subtitles } = payload;
+    if (typeof text !== 'string' || !Array.isArray(subtitles)) throw Error(bad);
+    if (!subtitles.length) throw Error('This handoff has no timed captions. Export SRT or VTT in Shorts Desk first.');
+    checkCues(subtitles);
+    if (subtitles[0].start !== 0 || subtitles.map(c => c.text).join('\n') !== text) throw Error(bad);
+    const cues = subtitles.map(({ start, end, text }) => ({ start, end, text }));
+    return { text, cues };
+  }
+  globalThis.CutData = { parseRange, suggestions, captions, handoff };
+})();
+
+;
+(() => {
+  'use strict';
+  const formats = [
+    ['mp4', 'video/mp4;codecs=avc1,mp4a.40.2'],
+    ['mp4', 'video/mp4;codecs=avc1.42E028,mp4a.40.2'],
+    ['webm', 'video/webm;codecs=vp8,opus'],
+    ['webm', 'video/webm;codecs=vp9,opus'],
+    ['webm', 'video/webm']
+  ];
+  function format() {
+    if (!globalThis.MediaRecorder?.isTypeSupported || !HTMLCanvasElement.prototype.captureStream ||
+        !(HTMLMediaElement.prototype.captureStream || HTMLMediaElement.prototype.mozCaptureStream)) return;
+    return formats.find(([,type]) => MediaRecorder.isTypeSupported(type));
+  }
+  function support() {
+    const ext = format()?.[0] || '';
+    return {supported:!!ext,ext};
+  }
+  const busy = new WeakSet();
+  const cancelled = () => new DOMException('Export cancelled.', 'AbortError');
+  const decoderIssue = () => new Error('Could not read this video. Try a local H.264 MP4 with AAC audio.');
+  const encoderIssue = () => new Error('Recording failed. Try a lower resolution or a different desktop browser.');
+  const prepared = new Set();
+  // A cold hardware encoder may discard a whole short recording before
+  // its first video packet. Prime it with a disposable, silent canvas.
+  async function warmup(mimeType,signal) {
+    if (prepared.has(mimeType)) return;
+    if (signal?.aborted) throw cancelled();
+    const sample=document.createElement('canvas');
+    sample.width=320; sample.height=180;
+    const ctx=sample.getContext('2d');
+    const stream=sample.captureStream(30);
+    let test;
+    try {
+      test=new MediaRecorder(stream,{mimeType:mimeType.split(',')[0]});
+      await new Promise((resolve,reject)=>{
+        const abort=()=>done(cancelled());
+        const timeout=setTimeout(()=>done(encoderIssue()),12000);
+        const paint=setInterval(()=>{ctx.fillStyle=ctx.fillStyle==='#000000'?'#eee':'#000';ctx.fillRect(0,0,320,180)},34);
+        function done(error) {
+          clearInterval(paint);
+          clearTimeout(timeout);
+          signal?.removeEventListener('abort',abort);
+          test.onstart=test.onerror=null;
+          error?reject(error):resolve();
+        }
+        signal?.addEventListener('abort',abort);
+        test.onstart=()=>done();
+        test.onerror=()=>done(encoderIssue());
+        try {test.start(100)} catch (err) {done(err)}
+      });
+      prepared.add(mimeType);
+    } finally {
+      if(test && test.state!=='inactive') test.stop();
+      for(const track of stream.getTracks())track.stop();
+    }
+  }
+
+  async function verify(blob,canvas,signal) {
+    if (signal?.aborted) throw cancelled();
+    const check=document.createElement('video'),url=URL.createObjectURL(blob);
+    try {
+      await new Promise((resolve,reject)=>{
+        const abort=()=>done(cancelled());
+        const timeout=setTimeout(()=>done(encoderIssue()),15000);
+        function done(error){
+          clearTimeout(timeout);
+          signal?.removeEventListener('abort',abort);
+          check.onloadedmetadata=check.onerror=null;
+          error?reject(error):resolve();
+        }
+        signal?.addEventListener('abort',abort);
+        check.onloadedmetadata=()=>done(check.videoWidth===canvas.width&&check.videoHeight===canvas.height?null:encoderIssue());
+        check.onerror=()=>done(encoderIssue());
+        check.preload='metadata';
+        check.src=url;
+      });
+    } finally {
+      check.removeAttribute('src');check.load();URL.revokeObjectURL(url);
+    }
+  }
+
+  function seek(video,time,signal) {
+    if(signal?.aborted) return Promise.reject(cancelled());
+    return new Promise((resolve,reject) => {
+      const timer = setTimeout(() => finish(decoderIssue()), 20000);
+      const ready = () => {
+        if (!video.seeking && video.readyState >= 2 && Math.abs(video.currentTime-time) < .1) finish();
+      };
+      const fail = () => finish(decoderIssue());
+      const abort = () => finish(cancelled());
+      function finish(err) {
+        clearTimeout(timer);
+        video.removeEventListener('seeked', ready);
+        video.removeEventListener('loadeddata', ready);
+        video.removeEventListener('canplay', ready);
+        video.removeEventListener('error', fail);
+        signal?.removeEventListener('abort', abort);
+        err ? reject(err) : resolve();
+      }
+      video.addEventListener('seeked', ready);
+      video.addEventListener('loadeddata', ready);
+      video.addEventListener('canplay', ready);
+      video.addEventListener('error', fail);
+      signal?.addEventListener('abort', abort);
+      try {
+        video.currentTime = time;
+        ready();
+      } catch (err) {finish(err)}
+    });
+  }
+
+  async function render({video,canvas,draw,start,end,signal,progress=()=>{}}) {
+    const fmt = format();
+    if (!fmt) throw new Error('Video export needs a desktop browser with media recording. Try Chrome or Edge.');
+    if (!video?.videoWidth || !Number.isFinite(video.duration) || video.error) throw decoderIssue();
+    if (![start,end].every(Number.isFinite) || start < 0 || end <= start || end > video.duration+.001)
+      throw new Error('Set the clip inside the source video.');
+    end = Math.min(end,video.duration);
+    if (start >= end) throw new Error('Choose a longer clip.');
+    if (busy.has(video)) throw new Error('An export is already in progress.');
+    if (signal?.aborted) throw cancelled();
+    const [ext,mimeType] = fmt;
+    const previous = {muted: video.muted, volume: video.volume, playbackRate: video.playbackRate, loop: video.loop};
+    const tracks = new Set();
+    const chunks = [];
+    let recorder;
+    busy.add(video);
+    try {
+      video.pause();
+      Object.assign(video,{muted:true,volume:1,playbackRate:1,loop:false});
+      await warmup(mimeType,signal);
+      await seek(video,start,signal);
+      if (signal?.aborted) throw cancelled();
+      const original = (video.captureStream || video.mozCaptureStream).call(video);
+      for (const track of original.getTracks()) tracks.add(track);
+      const picture = canvas.captureStream(30);
+      for (const track of picture.getTracks()) tracks.add(track);
+      const audio = original.getAudioTracks()[0];
+      if (audio) picture.addTrack(audio);
+      recorder = new MediaRecorder(picture,{
+        mimeType, audioBitsPerSecond:160000,
+        videoBitsPerSecond:Math.min(12000000,Math.max(3000000,Math.round(canvas.width*canvas.height*5)))
+      });
+      await new Promise((resolve,reject) => {
+        let raf,timer,last=-Infinity,lastUpdate=-Infinity,stopping=false,failure;
+        const deadline=performance.now()+10000;
+        const abort=()=>finish(cancelled());
+        const fail=()=>finish(decoderIssue());
+        const ended=()=>finish();
+        const hidden=()=>{if(document.hidden)finish(new Error('Keep this tab visible during export. Please try again.'))};
+        function finish(error) {
+          if (stopping) return;
+          stopping=true;
+          failure=error;
+          cancelAnimationFrame(raf);
+          clearTimeout(timer);
+          video.removeEventListener('error',fail);
+          video.removeEventListener('ended',ended);
+          document.removeEventListener('visibilitychange',hidden);
+          signal?.removeEventListener('abort',abort);
+          video.pause();
+          if (recorder.state !== 'inactive') recorder.stop();
+          else reject(error || encoderIssue());
+        }
+        function tick() {
+          if (stopping) return;
+          try {
+            const t=video.currentTime;
+            if (t>=end || video.ended) return finish();
+            if ((t-start)*1000+deadline < performance.now()) return finish(decoderIssue());
+            if ((t-start>.012 || end-start<.1) && t-last >= 1/30-.003) {
+              const frame = last===-Infinity ? start : t;
+              draw(frame);
+              last=frame;
+            }
+            if (t-lastUpdate >= .1) {
+              progress(Math.max(0,(t-start)/(end-start)));
+              lastUpdate=t;
+            }
+            raf=requestAnimationFrame(tick);
+          } catch (err) {finish(err)}
+        }
+        function checkEnd() {
+          if (stopping) return;
+          const left=(end-video.currentTime)*1000;
+          if (left<=1 || video.ended) finish();
+          else timer=setTimeout(checkEnd,Math.max(1,Math.min(left,500)));
+        }
+        recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+        recorder.onstop=()=>{if(!stopping)finish(encoderIssue());failure?reject(failure):resolve()};
+        recorder.onerror=()=>finish(encoderIssue());
+        video.addEventListener('error',fail);
+        video.addEventListener('ended',ended);
+        signal?.addEventListener('abort',abort);
+        document.addEventListener('visibilitychange',hidden);
+        try {
+          if (signal?.aborted) return abort();
+          if (document.hidden) return hidden();
+          recorder.start(1000);
+          video.play().catch(fail);
+          tick();
+          checkEnd();
+        } catch (err) {finish(err)}
+      });
+      if (signal?.aborted) throw cancelled();
+      if (!chunks.length) throw encoderIssue();
+      const blob=new Blob(chunks,{type:'video/'+ext});
+      await verify(blob,canvas,signal);
+      progress(1);
+      return {blob,ext};
+    } finally {
+      if (recorder?.state && recorder.state!=='inactive') recorder.stop();
+      for (const track of tracks) track.stop();
+      video.pause();
+      Object.assign(video,previous);
+      busy.delete(video);
+    }
+  }
+  globalThis.CutExport = {support,render};
+})();
+
+function coffeeArt(){const c=document.createElement("canvas");c.width=1280;c.height=720;const g=c.getContext("2d"),pi=Math.PI;
+
+function path(s,f,l,w){const p=new Path2D(s);if(f){g.fillStyle=f;g.fill(p)}if(l){g.lineWidth=w;g.strokeStyle=l;g.stroke(p)}}
+function rect(x,y,w,h,f){g.fillStyle=f;g.fillRect(x,y,w,h)}
+function ell(x,y,a,b,f,t=0){g.beginPath();g.ellipse(x,y,a,b,t,0,pi*2);g.fillStyle=f;g.fill()}
+function grp(x,y,angle,s,draw){g.save();g.translate(x,y);g.rotate(angle);g.scale(s,s);draw();g.restore()}
+function grad(x,y,a,b,...colors){const f=g.createLinearGradient(x,y,a,b);colors.forEach((v,i)=>f.addColorStop(i/(colors.length-1),v));return f}
+function bean(x,y,r){grp(x,y,r,1,()=>{ell(1,6,22,14,'#3d100645');ell(0,0,22,14,grad(0,-14,0,11,'#b25326','#612111','#3c170e'));path('M-21 1 Q-9 -4 0 0 T21 -1',null,'#32150c',3);path('M-12 -8 Q-5 -13 3 -10',null,'#d89151',1.5)})}
+function leaf(x,y,r,z){grp(x,y,r,z,()=>{
+path('M-8 0 C 56 -68 156 -65 215 15 C145 53 87 88 -8 0',grad(15,0,184,29,'#143937','#156450','#538758'));
+path('M-8 0 Q95 -10 215 15 C145 53 87 88 -8 0','#143e38a0');
+path('M-8 0 Q95 -9 211 14',null,'#bbbc6e',2);
+for(let i=2;i<9;i++){let p=i*19;path('M'+p+' '+(p*p*.00045-3)+'q22 -11 33 '+(-Math.sin(i*.32)*33),null,'#bfd37866',1.5)}})}
+function table(t){
+ const later=t>82;rect(0,0,1280,720,later?'#594137':grad(0,0,1130,710,'#fecf85','#f4ab5c','#d26c39'));
+ if(!later)for(let k=0;k<6;k++){let x=110+k*300;path('M'+x+' -10l-420 740h258l420 -740Z','#fff1b271')}
+ path('M-10 42L1300 242L1300 307L-10 111Z',later?'#251d29':'#93442128');
+ grp(170,496,.27,1,()=>{rect(-300,-285,470,745,'#94371565');rect(-300,-300,460,745,'#ec6045');for(let x=-300;x<164;x+=55)rect(x,-300,25,745,'#fcdfb2aa');for(let y=-300;y<450;y+=55)rect(-300,y,460,25,'#fff0c4aa');
+ ell(-7,21,135,124,'#a1322477');ell(-20,-10,130,125,'#f2ceb3');ell(-20,-10,124,120,'#ffedcb');for(let i=0;i<3;i++)grp(-54+i*35,-20+i*22,.8,1,()=>{rect(-46,-57,98,126,'#c27530');rect(-49,-62,96,121,'#efa753');for(let z=0;z<4;z++)for(let j=0;j<5;j++)ell(-35+22*z,-43+22*j,4,4,'#b66323')})});
+ grp(1120,629,-.37,1,()=>{rect(-155,-214,344,460,'#71321677');rect(-166,-225,344,460,'#145963');rect(-151,-209,319,433,'#ffedc7');for(let y=-165;y<190;y+=24)rect(-124,y,268,1,'#d78e58');rect(-92,-208,2,420,'#fc855e');rect(94,-247,21,360,'#25283a');rect(97,-246,4,350,'#4e5261');path('M94 113L104 148L115 113Z','#ce8b5a');rect(93,-223,23,12,'#ffc76d')});
+ path('M1300 -20 Q1170 130 912 211',null,'#285544',8);
+ for(const q of [[944,199,-2.03,1.36],[979,184,.72,1.3],[1063,149,-1.44,1.1],[1137,105,.67,1.55],[1172,76,-.38,1.2],[1253,20,.92,1.18],[128,21,.35,1.37],[20,16,1,1.2],[12,69,.13,1.2]])leaf(...q);
+ for(const q of [[384,128,.4],[424,153,1.2],[328,199,1.8],[909,498,.6],[878,538,1.5],[827,578,2.1],[349,547,-.35],[379,591,.6],[359,605,.3],[1002,339,1.6]])bean(...q)
+}
+function cup(t){
+ const overhead=t>45&&t<82;
+ const q=t<18?0:t<=27?(t-18)/9:1;
+ grp(638,313,overhead?-.75:-.2,overhead?1.17:1,()=>{
+ g.save();g.shadowColor='#3d140d99';g.shadowBlur=22;g.shadowOffsetY=24;g.shadowOffsetX=q*38;
+ ell(0,20,198,192,'#164c52');g.restore();
+ ell(0,14,199,191,'#f8eabe');ell(0,12,193,187,grad(-139,-140,160,169,'#66c6b4','#109992','#025b62'));
+ ell(0,14,173,167,grad(-132,-162,109,123,'#066469','#1b9b94','#71cfc2'));
+ ell(13+q*20,27,138,130,'#064d56b5');
+ path('M121 -33 C232 -52 224 58 119 44',null,'#054d55',33);path('M121 -38 C223 -57 221 47 118 35',null,'#f2e3bf',28);path('M121 -43 C225 -61 215 40 117 30',null,'#fff5d5',15);
+ ell(0,0,145,145,'#f9d999');ell(-2,-7,144,144,grad(-123,-130,133,124,'#fffff5','#fff9dc','#f1c990'));
+ ell(-2,-7,132,132,'#91471b');ell(-2,-4,130,128,grad(-118,-98,100,132,'#fcc773','#c57830','#a44213'));ell(-3,-6,121,121,grad(-88,-116,72,121,'#6c2a12','#b84b12','#81310c'));
+ grp(0,-8,.25,1,()=>{for(let i=0;i<8;i++){let s=1-i*.079;for(let sign of [-1,1]){
+ g.save();g.translate(0,57-15*i);g.scale(s*sign,s);path('M0 21 C22 6 87 8 100 -58 C118 -8 48 20 0 26Z','#fff1c8');g.restore()}}
+ path('M0 -78 C-17 -109 -82 -91 1 -26 C82 -93 16 -108 0 -78Z','#fff8d8');path('M-2 -43 Q-14 14 10 101 Q-27 62 -2 -43','#fff1c8')});
+ for(let i=0;i<185;i++){let a=i*17.6,R=108+17*Math.sin(i*501.1);ell(R*Math.cos(a),R*Math.sin(a)-6,1.1+i%3*.55,1+i%3*.63,'#ffdb977e')}
+ if(q>0)ell(0,0,145,145,grad(-146,0,146,0,'#ffedbc55','#ffedbc00','rgba(68,19,6,'+(.3*q)+')'));
+ })
+}
+function scene(t){table(t);cup(t);
+ if(t>46&&t<77){for(let j=1;j<3;j++){rect(1280*j/3,0,2,720,'#ffffff88');rect(0,720*j/3,1280,2,'#ffffff88')}}
+ if(t>82){for(let i=0;i<3;i++){let x=595+i*45;path('M'+x+' 276 q'+(50*Math.cos(t+i))+' -60 0 -124 t10 -138',null,'#fffbea20',14)}}
+ if(t<46){let a=t*.83;const sx=548+Math.sin(a)*41;ell(sx,208+18*Math.cos(a),4,4,'#fffbe6');ell(sx+10,217+18*Math.cos(a),2,2,'#fffbe6')}
+}
+
+return seconds=>{scene(seconds);return c}
+}
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id),v=$('vid'),out=$('out'),ctx=out.getContext('2d',{alpha:false});
+const click=(id,fn)=>$(id).onclick=fn,put=(id,s)=>$(id).textContent=s;
+const clamp=(x,lo,hi)=>Math.min(hi,Math.max(x,lo)),stamp=t=>Desk.format(Math.max(0,Math.round(t))).replace(/^00:/,''),short=t=>stamp(t).replace(/(\.\d)00$/,'$1').replace(/(\.\d\d)0$/,'$1');
+const ms=()=>Math.round(v.currentTime*1000);
+let sourceURL='',duration=0,start=0,end=0,track=[],cues=[],isDemo=false,ratio='9:16',fit='cover',view='trim',rawSource='',subName='',pendingFile='',aborter=null,resultURL='',timer,raf,serial=0,loading=false;
+let editDirty=false,playing=false,lastPasted='';
+const art=coffeeArt(),thumb=$('thumbs'),tc=thumb.getContext('2d'),blur=document.createElement('canvas'),bc=blur.getContext('2d');
+function say(msg){clearTimeout(timer);put('toast',msg);$('toast').hidden=false;timer=setTimeout(()=>$('toast').hidden=true,4900)}
+function tab(key){
+ view=key;document.querySelectorAll('#tabs button').forEach(b=>{const on=b.dataset.view===key;b.setAttribute('aria-pressed',on);$(b.dataset.view).hidden=!on})
+}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.view));
+click('toSubs',()=>tab('subs'));click('help',()=>{pause();$('guide').showModal()});
+document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+function wh(size){const long=Math.round(size*16/18)*2;return ratio==='9:16'?[size,long]:ratio==='1:1'?[size,size]:[long,size]}
+function resize(size){
+ const [w,h]=wh(size);out.width=w;out.height=h;blur.width=Math.round(w*.15);blur.height=Math.round(h*.15);
+ put('ratioBadge',ratio);put('pixelBadge',wh(+$('quality').value).join(' × '));draw()
+}
+function wrap(text,width){
+ const lines=[];for(const line of text.split(/\r?\n/)){
+ let row='';for(const word of line.trim().split(/\s+/u)){
+  if(row&&ctx.measureText(row+' '+word).width>width){lines.push(row);row=''}
+  if(ctx.measureText(word).width>width){for(const ch of word){if(row&&ctx.measureText(row+ch).width>width){lines.push(row);row=''}row+=ch}}
+  else row+=(row?' ':'')+word;
+ }if(row)lines.push(row)
+ }return lines;
+}
+function subtitle(text,w,h){
+ const frac=+$('size').value/100,limit=w*.85;
+ let size=Math.min(w,h)*frac,lines;
+ ctx.save();
+ do {ctx.font='bold '+size+'px '+$('font').value;lines=wrap(text,limit);if(size*1.23*lines.length<=h*.66||size<=9)break;size*=.92}while(true);
+ const lh=size*1.23,total=lh*lines.length,pad=size*.35;
+ let top=clamp(h*+$('pos').value/100-total/2,pad+4,h-total-pad-4);
+ ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';
+ const plate=$('plate').value;
+ if(plate!=='none'){
+  const bw=Math.min(w*.96,lines.reduce((a,s)=>Math.max(a,ctx.measureText(s).width),0)+2*pad);
+  ctx.fillStyle=$('bg').value;ctx.globalAlpha=plate==='glass'?.7:1;ctx.beginPath();ctx.roundRect((w-bw)/2,top-pad*.62,bw,total+pad*1.24,size*.25);ctx.fill();ctx.globalAlpha=1;
+ }
+ ctx.fillStyle=$('color').value;
+ lines.forEach((s,i)=>{const y=top+(i+.53)*lh;if(plate==='none'){ctx.lineWidth=Math.max(1,size*.145);ctx.strokeStyle=$('bg').value;ctx.strokeText(s,w/2,y)}ctx.fillText(s,w/2,y)});
+ ctx.restore()
+}
+function draw(seconds=v.currentTime){
+ if(!duration||loading||(!isDemo&&v.readyState<2))return;
+ const src=isDemo?art(seconds):v,sw=isDemo?src.width:v.videoWidth,sh=isDemo?src.height:v.videoHeight;
+ const w=out.width,h=out.height;
+ if(fit==='cover'){
+  const z=Math.max(w/sw,h/sh)*+$('zoom').value/100;
+  ctx.drawImage(src,(w-sw*z)*$('x').value/100,(h-sh*z)*$('y').value/100,sw*z,sh*z);
+ }else{
+  if(fit==='blur'){
+   const a=blur.width,b=blur.height,k=Math.max(a/sw,b/sh)*1.25;
+   bc.drawImage(src,(a-sw*k)/2,(b-sh*k)/2,sw*k,sh*k);
+   ctx.save();ctx.filter='blur('+Math.round(Math.min(w,h)*.028)+'px)';ctx.drawImage(blur,-w*.12,-h*.12,w*1.24,h*1.24);ctx.restore();
+   ctx.fillStyle='#0004';ctx.fillRect(0,0,w,h)
+  }else{ctx.fillStyle='#080a0e';ctx.fillRect(0,0,w,h)}
+  const k=Math.min(w/sw,h/sh);ctx.drawImage(src,(w-sw*k)/2,(h-sh*k)/2,sw*k,sh*k)
+ }
+ if($('burn').checked){
+  const t=Math.round(seconds*1000)-start;
+  const cue=cues.find(a=>a.start<=t&&t<a.end);
+  if(cue)subtitle(cue.text,w,h)
+ }
+}
+function sync(){
+ put('here',stamp(ms()));put('remain',((end-start)/1000).toFixed(1)+'s clip');
+ $('playhead').style.left=(duration?Math.min(99.9,ms()*100/duration):0)+'%';draw()
+}
+function pause(){
+ playing=false;cancelAnimationFrame(raf);v.pause();put('play','▶');$('play').setAttribute('aria-label','Play selection')
+}
+function seek(t){if(!duration||loading)return;pause();v.currentTime=clamp(t,0,duration-1)/1000;sync()}
+v.onseeked=()=>{if(!aborter)sync()};v.onended=()=>{if(!aborter){pause();sync()}};
+function tick(){
+ if(!playing)return;
+ if(ms()>=end||v.ended){seek(Math.max(start,end-20));return}sync();raf=requestAnimationFrame(tick)
+}
+async function play(){
+ if(!duration||loading||aborter)return;
+ if(playing){pause();return}
+ if(!applied())return;
+ if(ms()<start||ms()>=end-40)v.currentTime=start/1000;
+ playing=true;put('play','Ⅱ');$('play').setAttribute('aria-label','Pause');
+ try{await v.play();tick()}catch(e){if(playing){pause();say('Cannot play this format. Try a local H.264 MP4.')}}
+}
+click('play',play);click('rew',()=>seek(start));click('end',()=>seek(Math.max(start,end-40)));
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target===document.body&&!document.querySelector('dialog[open]')){e.preventDefault();play()}});
+function clipTrack(){
+ cues=track.filter(c=>c.start<end&&c.end>start).map(c=>({start:Math.max(c.start-start,0),end:Math.min(c.end,end)-start,text:c.text}));
+ const lane=$('cueLane');lane.replaceChildren();
+ for(const c of cues.slice(0,2000)){const e=document.createElement('span');e.style.left=100*(c.start+start)/duration+'%';e.style.width=100*(c.end-c.start)/duration+'%';lane.append(e)}
+ const label=cues.length?cues.length+(cues.length===1?' caption':' captions')+($('burn').checked?' · On':' · Hidden'):track.length?'Outside clip':'No captions';
+ put('captionState',label);put('trackState',label);
+ for(const id of ['srt','vtt','burn'])$(id).disabled=!cues.length;
+ $('remove').disabled=!track.length;
+}
+function update(){
+ $('range').value=lastPasted;
+ $('startTime').value=stamp(start);$('endTime').value=stamp(end);editDirty=false;
+ put('length',((end-start)/1000).toFixed(1)+'s');put('rangeDisplay',short(start)+' → '+short(end));
+ $('band').style.left=100*start/duration+'%';$('band').style.width=100*(end-start)/duration+'%';
+ clipTrack();sync();
+}
+function check(a,b){
+ if(!Number.isFinite(a)||!Number.isFinite(b)||a<0||b>duration||a>=b)throw Error('Choose increasing times inside this video, up to '+stamp(duration)+'.');
+ if(b-a<Math.min(duration,250))throw Error('Choose at least a quarter of a second.')
+}
+function setRange(a,b){
+ try{check(a,b);start=a;end=b;update();seek(a);return true}catch(e){say(e.message);return false}
+}
+function readTime(s){
+ const m=/^(?:(?:(\d+):)?(\d{1,2}):)?(\d+)(?:[.,](\d{1,3}))?$/.exec(s.trim());if(!m||+m[2]>59||m[2]&&+m[3]>59)return NaN;
+ return ((Number(m[1]||0)*60+Number(m[2]||0))*60+Number(m[3]))*1000+Number((m[4]||'').padEnd(3,'0'))
+}
+function apply(){return setRange(readTime($('startTime').value),readTime($('endTime').value))}
+function applied(){return !editDirty||apply()}
+for(const id of ['startTime','endTime']){$(id).oninput=()=>{editDirty=true};$(id).onkeydown=e=>{if(e.key==='Enter')apply()}}
+click('apply',apply);click('reset',()=>setRange(0,duration));click('markIn',()=>setRange(ms(),end));click('markOut',()=>setRange(start,ms()));
+click('rangeApply',()=>{try{const span=CutData.parseRange($('range').value);check(span.start,span.end);lastPasted=short(span.start)+' → '+short(span.end);setRange(span.start,span.end)}catch(e){say(e.message)}});
+$('range').onkeydown=e=>{if(e.key==='Enter')$('rangeApply').click()};
+const strip=$('strip');let drag=null;
+function dragTime(e){
+ if(!drag||!duration)return;
+ const b=strip.getBoundingClientRect(),t=clamp(Math.round(duration*(e.clientX-b.left)/b.width),0,duration);
+ const gap=Math.min(250,duration);
+ if(drag==='left'){start=Math.min(end-gap,t);update();seek(start)}
+ else if(drag==='right'){end=Math.max(start+gap,t);update();seek(end-1)}
+ else seek(t)
+}
+strip.onpointerdown=e=>{if(loading||!duration)return;strip.setPointerCapture(e.pointerId);drag=e.target.id||'seek';if(!['left','right'].includes(drag))dragTime(e)};
+strip.onpointermove=dragTime;strip.onlostpointercapture=()=>drag=null;
+for(const id of ['left','right'])$(id).onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();const delta=(e.key==='ArrowLeft'?-1:1)*(e.shiftKey?1000:100);if(id==='left')setRange(start+delta,end);else setRange(start,end+delta)}};
+function highlight(id,key,val){document.querySelectorAll('#'+id+' button').forEach(b=>b.setAttribute('aria-pressed',b.dataset[key]===val))}
+function settings(){
+ for(const id of ['zoom','x','y','size','pos'])put(id+'Val',$(id).value+'%');
+ $('position').hidden=fit!=='cover';
+ put('fitNote',fit==='cover'?'Drag the preview to move the crop.':'The whole source stays visible inside the frame.');
+ draw()
+}
+function center(){$('x').value=$('y').value=50;$('zoom').value=100;settings()}
+click('center',center);
+$('ratios').onclick=e=>{const key=e.target.closest('button')?.dataset.ratio;if(!key)return;ratio=key;highlight('ratios','ratio',key);resize(540);settings()};
+$('fits').onclick=e=>{const key=e.target.closest('button')?.dataset.fit;if(key){fit=key;highlight('fits','fit',key);settings()}};
+let move;
+out.onpointerdown=e=>{
+ if(fit!=='cover'||!duration||aborter)return;
+ out.setPointerCapture(e.pointerId);const b=out.getBoundingClientRect(),sw=isDemo?1280:v.videoWidth,sh=isDemo?720:v.videoHeight;
+ const k=Math.max(b.width/sw,b.height/sh)*+$('zoom').value/100;
+ move={px:e.clientX,py:e.clientY,x:+$('x').value,y:+$('y').value,dx:sw*k-b.width,dy:sh*k-b.height}
+};
+out.onpointermove=e=>{if(!move)return;if(move.dx>1)$('x').value=move.x-100*(e.clientX-move.px)/move.dx;if(move.dy>1)$('y').value=move.y-100*(e.clientY-move.py)/move.dy;settings()};
+out.onlostpointercapture=()=>move=null;
+$('styles').onclick=e=>{
+ const s=e.target.closest('button')?.dataset.style;if(!s)return;
+ const style={classic:['#ffffff','#090a0c','glass',6],punch:['#171820','#c2f86b','box',7],clean:['#ffffff','#090a0c','none',6.5]}[s];
+ ['color','bg','plate','size'].forEach((key,i)=>$(key).value=style[i]);highlight('styles','style',s);settings()
+};
+for(const id of ['zoom','x','y','font','plate','color','bg','size','pos'])$(id).oninput=()=>{if(['color','bg','plate','size'].includes(id))highlight('styles','style','');settings()};
+$('burn').onchange=()=>{clipTrack();draw()};
+function addTrack(items,offset){
+ track=items.map(c=>({start:c.start+offset,end:c.end+offset,text:c.text}));
+ $('burn').checked=true;clipTrack();seek(cues.length?start+cues[0].start:start)
+}
+click('remove',()=>{if(confirm('Remove the caption track?'))addTrack([],0)});
+click('editText',()=>{
+ if(!applied())return;pause();
+ $('raw').value=cues.length?Desk.exportText(cues,'srt'):'1\n00:00:00,000 --> '+Desk.format(Math.min(2500,end-start)).replace('.',',')+'\n';
+ put('editError','');$('editor').showModal()
+});
+click('commit',()=>{
+ try{const list=CutData.captions($('raw').value,'clip',start,end);addTrack(list,start);$('editor').close()}catch(e){put('editError',e.message)}
+});
+function download(s,name){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/plain;charset=utf-8'}));a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),20000)
+}
+for(const ext of ['srt','vtt'])click(ext,()=>{if(applied()&&cues.length)download(Desk.exportText(cues,ext),'cut-desk.'+ext)});
+function find(){
+ $('picks').replaceChildren();put('findError','');put('srcLabel',subName||'Choose the full subtitle file for this video.');
+ if(!rawSource)return;
+ try{
+  if(!$('target').value||!$('target').checkValidity())throw Error('Choose a target between 1 and 600 seconds.');
+  const list=CutData.suggestions(rawSource,+$('target').value);
+  list.forEach((c,i)=>{
+   const b=document.createElement('button'),n=document.createElement('span'),body=document.createElement('span'),title=document.createElement('strong'),desc=document.createElement('small');
+   b.className='choice';n.textContent='0'+(i+1);title.textContent=c.title;desc.textContent=short(c.start)+' → '+short(c.end)+'    ·    '+((c.end-c.start)/1000).toFixed(1)+'s';
+   body.append(title,desc);b.append(n,body);b.setAttribute('aria-pressed',start===c.start&&end===c.end);
+   b.onclick=()=>{try{check(c.start,c.end);const all=Desk.parse(rawSource);$('finder').close();lastPasted='';start=c.start;end=c.end;track=all;$('burn').checked=true;update();seek(start)}catch(e){put('findError',e.message)}};
+   $('picks').append(b)
+  })
+ }catch(e){put('findError',e.message)}
+}
+click('pick',()=>{pause();find();$('finder').showModal()});click('refresh',find);
+click('import',()=>{if(!applied())return;pause();put('subError','');$('timing').value='clip';timingNote();$('importer').showModal()});
+function timingNote(){put('timingInfo',$('timing').value==='clip'?'Zero in the subtitle file will line up with '+stamp(start)+' in this video.':'Keep the original subtitle times. Lines outside the cut will be hidden.')}
+$('timing').onchange=timingNote;
+function choose(kind){
+ pendingFile=kind;const f=$('subtitleFile');f.accept=kind==='find'?'.srt,.vtt':'.srt,.vtt,.html,.htm';f.value='';f.click()
+}
+click('findFile',()=>choose('find'));click('chooseSubs',()=>choose('subs'));
+$('subtitleFile').onchange=async e=>{
+ const file=e.target.files[0],kind=pendingFile;if(!file)return;
+ try{
+  const raw=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
+  if(kind==='find'){rawSource=raw;subName=file.name;find();return}
+  const mode=$('timing').value,html=/\.html?$/i.test(file.name);
+  if(html&&mode==='source')throw Error('Saved handoffs use clip time. Set the original cut first, then choose Clip time.');
+  const list=html?CutData.handoff(raw).cues:Desk.parse(raw);
+  CutData.captions(html?Desk.exportText(list,'vtt'):raw,mode,start,end);
+  const outside=mode==='clip'&&list.at(-1).end>end-start;
+  addTrack(list,mode==='clip'?start:0);$('importer').close();
+  say(outside?'Some subtitles extend past the cut. Only the visible portion will export.':'Loaded '+cues.length+(cues.length===1?' caption':' captions')+' for this cut.')
+ }catch(err){put(kind==='find'?'findError':'subError',err instanceof TypeError?'Choose a file saved as UTF-8.':err.message)}
+};
+
+function paintStrip(src,i){
+ const w=thumb.width/12,h=thumb.height,sw=src.videoWidth||src.width,sh=src.videoHeight||src.height,k=Math.max(w/sw,h/sh);
+ tc.drawImage(src,(sw-w/k)/2,(sh-h/k)/2,w/k,h/k,i*w,0,w-1,h)
+}
+let thumbVid;
+function thumbnails(){
+ if(thumbVid){thumbVid.removeAttribute('src');thumbVid.load();thumbVid=null}
+ tc.fillStyle='#454f60';tc.fillRect(0,0,thumb.width,thumb.height);
+ if(isDemo){for(let i=0;i<12;i++)paintStrip(art((i+.5)*10),i);return}
+ const helper=document.createElement('video');thumbVid=helper;helper.muted=true;helper.preload='auto';let k=0;
+ const next=()=>{if(helper===thumbVid)helper.currentTime=helper.duration*(k+.5)/12};
+ helper.onloadedmetadata=next;
+ helper.onseeked=()=>{if(helper!==thumbVid)return;paintStrip(helper,k);k++;if(k<12)next();else{thumbVid=null;helper.removeAttribute('src');helper.load()}};
+ helper.src=sourceURL
+}
+function openMovie(file){
+ pause();loading=true;const version=++serial;
+ const sample=!file;
+ const src=URL.createObjectURL(file||new Blob([Uint8Array.from(atob(clockData),ch=>ch.charCodeAt(0))],{type:'video/mp4'}));
+ const probe=document.createElement('video');probe.muted=true;probe.preload='auto';$('export').disabled=true;
+ function fail(){
+  URL.revokeObjectURL(src);if(serial!==version)return;
+  loading=false;$('export').disabled=!duration;say('Could not read that video. Try a local H.264 MP4 or WebM with a finite duration.');sync()
+ }
+ probe.onerror=fail;
+ probe.onloadeddata=()=>{
+  if(serial!==version||!Number.isFinite(probe.duration)||probe.duration<.05||!probe.videoWidth){fail();return}
+  probe.onloadeddata=probe.onerror=null;probe.removeAttribute('src');probe.load();
+  if(sourceURL)URL.revokeObjectURL(sourceURL);sourceURL=src;
+  isDemo=sample;
+  v.onloadeddata=()=>{
+   v.onloadeddata=null;loading=false;duration=Math.round(v.duration*1000);
+   rawSource=sample?exampleVtt:'';subName=sample?'Café workshop.vtt':'';track=sample?Desk.parse(exampleVtt):[];
+   $('burn').checked=true;lastPasted='';$('range').value='';$('target').value=30;
+   start=sample?10000:0;end=sample?39500:duration;
+   put('name',sample?'Café workshop':file.name);$('demoTag').hidden=!sample;
+   put('meta',sample?'Animated example · Silent':v.videoWidth+' × '+v.videoHeight+'  ·  '+short(duration));put('sourceLength','/ '+short(duration));
+   $('ticks').replaceChildren();
+   for(let k=0;k<7;k++){const span=document.createElement('span');span.textContent=duration>6000?stamp(Math.round(duration*k/6000)*1000).slice(0,-4):short(duration*k/6);$('ticks').append(span)}
+   $('export').disabled=false;tab('trim');center();thumbnails();update();seek(start)
+  };
+  v.onerror=()=>{loading=false;duration=0;$('export').disabled=true;say('Could not decode this file. Try a different local video.')};
+  v.src=src;v.load();
+ };probe.src=src
+}
+$('sourceFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)openMovie(f)};
+click('open',()=>{pause();$('sourceFile').click()});click('demo',()=>openMovie());
+function specs(){
+ const fmt=CutExport.support(),res=wh(+$('quality').value).join(' × ');
+ put('pixelBadge',res);put('format',(fmt.ext.toUpperCase()||'Preview only')+'  ·  '+res);
+ put('summary',ratio+'  ·  '+((end-start)/1000).toFixed(2)+' seconds\n'+($('burn').checked&&cues.length?cues.length+(cues.length===1?' caption':' captions')+' on video':'No captions on video')+'\n'+(isDemo?'Silent example':'Source audio if present')+'\nNo watermark');
+ put('notice',fmt.supported?'Keep this tab visible. Export takes about as long as the clip.':'Use a desktop browser that supports recording, such as Chrome or Edge.');
+ $('render').disabled=!fmt.supported
+}
+function revoke(){
+ $('result').pause();$('result').removeAttribute('src');$('result').load();$('download').removeAttribute('href');
+ if(resultURL)URL.revokeObjectURL(resultURL);resultURL=''
+}
+$('quality').onchange=specs;
+click('export',()=>{
+ if(!duration||loading||!applied())return;pause();revoke();if(ms()<start||ms()>=end)seek(start);
+ const still=$('poster');still.width=out.width;still.height=out.height;const poster=()=>still.getContext('2d').drawImage(out,0,0);
+ poster();if(v.seeking)v.addEventListener('seeked',poster,{once:true});
+ $('poster').hidden=$('render').hidden=$('qualityLabel').hidden=false;$('cancel').hidden=$('download').hidden=$('result').hidden=$('progress').hidden=true;
+ put('saveHead','Export video');specs();$('save').showModal()
+});
+$('save').oncancel=e=>{if(aborter)e.preventDefault()};$('save').onclose=revoke;
+click('cancel',()=>aborter?.abort());
+click('render',async()=>{
+ if(aborter)return;
+ const controller=new AbortController();aborter=controller;const prev=v.currentTime;
+ $('render').hidden=$('qualityLabel').hidden=$('dismiss').hidden=true;$('progress').hidden=$('cancel').hidden=false;$('progress').value=0;put('saveHead','Exporting video');put('notice','Preparing the recorder. Keep this tab visible.');
+ try{
+  resize(+$('quality').value);
+  const data=await CutExport.render({video:v,canvas:out,start:start/1000,end:end/1000,draw,signal:controller.signal,progress:p=>{
+   $('progress').value=p;put('notice',Math.round(p*100)+'% complete · Keep this tab visible.');
+   $('poster').getContext('2d').drawImage(out,0,0,$('poster').width,$('poster').height)
+  }});
+  resultURL=URL.createObjectURL(data.blob);$('result').src=resultURL;$('result').hidden=$('download').hidden=false;$('poster').hidden=true;put('saveHead','Your clip is ready');
+  put('notice','Play the result to check the timing, then download it before closing.');
+  $('download').href=resultURL;$('download').download='Cut-Desk-'+start+'-'+end+'.'+data.ext;put('download','Download '+data.ext.toUpperCase()+' · '+(data.blob.size/1000000).toFixed(2)+' MB');
+ }catch(err){
+  put('saveHead','Export video');$('render').hidden=$('qualityLabel').hidden=false;
+  put('notice',err.name==='AbortError'?'Export cancelled. Your changes are still here.':err.message)
+ }finally{
+  aborter=null;$('dismiss').hidden=false;$('progress').hidden=$('cancel').hidden=true;resize(540);seek(Math.round(prev*1000))
+ }
+});
+$('export').disabled=true;resize(540);openMovie();
+})();
+</script></body></html>

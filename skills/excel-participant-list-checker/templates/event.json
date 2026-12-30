@@ -1,0 +1,8 @@
+{
+  "event": "Workshop attendance",
+  "required": ["name"],
+  "id_pattern": "any",
+  "threshold": 80,
+  "R": {"header_row": 1, "mapping": {}},
+  "A": {"header_row": 1, "mapping": {}}
+}

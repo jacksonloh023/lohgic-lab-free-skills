@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI Lecture Master Free Lite"
+  short_description: "Try a three-question café quiz and a fresh retry"
+  default_prompt: "Use $ai-lecture-master-free-lite. Run the three-question campus café check with me."

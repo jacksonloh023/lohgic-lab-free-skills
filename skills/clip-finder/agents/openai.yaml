@@ -1,0 +1,4 @@
+interface:
+  display_name: "Clip Finder"
+  short_description: "Find strong transcript excerpts and send them to Shorts Desk"
+  default_prompt: "Use $clip-finder to choose up to three distinct clips from my transcript or subtitles, show the source boundaries and prepare the strongest excerpt for Shorts Desk."

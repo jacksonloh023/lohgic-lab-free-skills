@@ -1,0 +1,4 @@
+interface:
+  display_name: "Certificate AI Free Lite"
+  short_description: "Check and export one English certificate as a PDF"
+  default_prompt: "Use $certificate-ai-free-lite to check the details of one award and prepare a certificate for me to review."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Demo Desk"
+  short_description: "Build product demos and software tutorials from screenshots"
+  default_prompt: "Use $demo-desk to turn my screenshots into a product demo and a training tutorial, each with its own narration script."

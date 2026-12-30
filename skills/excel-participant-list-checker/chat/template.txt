@@ -1,0 +1,26 @@
+Copy either example, replacing the fictional records with your own aliases.
+Use one event, up to 50 records per list. Keep IDs as text.
+Use a hyphen for a missing compact field or leave a table cell empty.
+Mark a list with zero entries as (empty).
+
+COMPACT
+
+Check one event. Each line has an ID followed by a name.
+Registrations
+001 Aaron Tan
+002 Nur Aisyah
+Attendance
+001 AARON TAN
+- Nur Aishah
+
+TABLE
+
+Check one event. Require names. Keep ID case and leading zeros.
+Pendaftaran
+No. Matrik | Nama Penuh | E-mel | Organisasi
+001 | Mira Lee | mira@example.org | North
+002 | Dev Lim | | South
+Kehadiran
+Participant ID | Full Name | Email | Organisation
+ | Mira Lee | mira@example.org | North
+003 | Kai Noor | | East

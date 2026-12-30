@@ -1,0 +1,4 @@
+interface:
+  display_name: "Transcribe Desk"
+  short_description: "Turn recorded speech into transcripts and subtitles"
+  default_prompt: "Use $transcribe-desk to prepare a timed transcript of my recording for Clip Finder."

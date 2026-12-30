@@ -1,0 +1,16 @@
+AI Lecture Master Free Lite
+LOHGIC LAB / Version 1.0.0
+
+Choose one way to begin
+
+Browser
+Extract the ZIP first. Open Start.html in a current desktop browser. No install, sign-in or network connection is needed for the included exercises.
+
+Read the three notes or start cold. Choose an option and rate your confidence. After three checks, try the first topic again with a new example. The browser grades your choice. You compare your own reason with the explanation. Print the results before closing or reloading the page.
+
+Chat
+If your assistant supports skills, import the ZIP using its skill controls. If it expects a folder, extract the files together into a folder named ai-lecture-master-free-lite with SKILL.md directly inside. Invoke $ai-lecture-master-free-lite. If skill import is unavailable, paste Study-in-chat.txt into a new chat. The browser and chat do not sync.
+
+Try “Give me the campus café confidence check, one question at a time.” The text prompt contains answers, so use the browser for a blind attempt. Free Lite covers the included mini-lecture. Paid Pro supports permitted personal lecture material with a compatible assistant.
+
+Check answers against the course source and respect your institution’s rules. Use the exercises for revision. There is no grade prediction. Your assistant’s fees, file support and privacy terms apply separately. The study pages contain no embedded AI model.

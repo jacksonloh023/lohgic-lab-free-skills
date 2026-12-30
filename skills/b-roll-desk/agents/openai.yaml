@@ -1,0 +1,4 @@
+interface:
+  display_name: "B-Roll Desk"
+  short_description: "Time photos and cutaways to your narration"
+  default_prompt: "Use $b-roll-desk to choose supporting shots for this short video, match them to my captions and keep my narration intact."

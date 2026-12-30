@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src blob:; img-src data:">
+<title>Shorts Desk · LOHGIC LAB</title>
+<style>*{box-sizing:border-box}
+:root{font:16px/1.5 "Segoe UI Variable","Segoe UI",Arial,sans-serif;color:#202038;background:#f5f5fa;--ink:#202038;--purple:#5c40da;--pale:#f0edff;--muted:#66677e;--stroke:#e2e2ec;--white:#fff}
+body,h1,h2,p{margin:0}body{min-height:100vh}
+[hidden]{display:none!important}
+.wrap{max-width:1144px;width:92%;margin:auto}
+svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;vertical-align:middle}
+input,button,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #9184ed;outline-offset:2px}
+button,select{border:1px solid transparent;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:white;cursor:pointer;padding:10px 16px;font-size:14px;font-weight:600;transition:background .15s,border-color .15s;white-space:nowrap}
+button:disabled{cursor:default;opacity:.52}
+button:not(:disabled):active{transform:translateY(1px)}
+button:not(:disabled):hover{background:#efeff7}
+header{background:white;border-bottom:1px solid var(--stroke)}
+.bar,.row,.head,h2,.identity,footer,footer span,nav,.mark{display:flex;align-items:center}
+.row,.head,footer{justify-content:space-between;gap:12px}
+.bar{height:76px;display:grid;grid-template-columns:1fr auto 1fr}
+.identity{font-size:22px;font-weight:750;letter-spacing:-.95px;gap:10px}
+.mark{width:36px;height:36px;justify-content:center;gap:3px;border-radius:11px;background:var(--purple);overflow:hidden}
+.mark i{height:12px;width:3px;transform:skew(-12deg);background:white;border-radius:4px}
+.mark i:nth-child(2){height:23px}.mark i:nth-child(3){height:18px}.mark i:nth-child(4){height:10px;background:#cafe92}
+nav{gap:2px;background:#f2f2f7;padding:4px;border-radius:12px}
+nav button{background:transparent;color:var(--muted);padding:7px 20px;font-size:14px}
+nav button[aria-pressed=true]{background:white;color:var(--purple);box-shadow:0 1px 4px #2527501c}
+.ghost{background:none;color:var(--muted);justify-self:end;padding:8px}
+.primary{background:var(--purple);color:white;box-shadow:0 2px 4px #402da118}
+.primary:not(:disabled):hover{background:#4931bf}
+.secondary,select{border-color:#dcdde9}
+.large{padding:13px 21px;gap:16px;font-size:15px}
+.link{padding:4px;background:none;color:var(--purple);font-weight:600}
+.link:not(:disabled):hover{background:var(--pale)}
+.muted{color:var(--muted)}
+.head{margin:40px 0 25px}
+h1{font-size:36px;line-height:1.16;font-weight:700;letter-spacing:-1.55px}
+.head p{margin-top:8px;font-size:16px}
+p{color:var(--muted);font-size:14px;line-height:1.5}
+.grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(355px,1fr);gap:24px}
+.stack,.paper{display:flex;flex-direction:column;gap:20px}
+article,dialog{border-radius:19px;border:1px solid var(--stroke);padding:25px 27px;background:white;box-shadow:0 2px 3px #2e266504}
+h2{gap:9px;font-size:17px;line-height:1.4;font-weight:650;letter-spacing:-.36px}
+h2 svg{color:var(--purple);width:20px;height:20px}
+.paper{flex:1;gap:0;padding-bottom:16px}
+.right{gap:14px}
+#script{border:0;font-size:19px;line-height:1.72;letter-spacing:-.25px;background:transparent;min-height:240px;width:100%;resize:vertical;flex:1;padding:0;margin:18px 0 15px;overflow-y:auto}
+#script:focus-visible{outline:none}
+.paper:focus-within{border-color:#b1a8eb;box-shadow:0 0 0 3px #eae6ff}
+.foot,.last{border-top:1px solid var(--stroke);padding-top:13px;font-size:14px;color:var(--muted)}
+.rehearse{padding-top:22px;padding-bottom:22px}
+.rehearse p{margin-top:5px}.dot{height:9px;width:9px;background:#ee674c;border-radius:100%}
+#record.timing{background:#ffefeb;color:#a33119;border-color:#f3cbbe}
+.timing .dot{border-radius:2px}
+.take{margin-top:14px;padding-top:10px;border-top:1px solid var(--stroke);font-size:14px;color:var(--muted)}
+#elapsed{font-size:22px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.readout{border:0;color:white;background:radial-gradient(at 95% 0%,#403779,transparent 65%),#211f42;padding:26px 28px;--lime:#c2f39d}
+.readout strong{font-size:15px;font-weight:550;color:#eeecff}
+.readout.over{--lime:#ffc191}
+#status{font-size:12px;font-weight:650;letter-spacing:.1px;color:var(--lime);padding:5px 10px;border-radius:15px;background:#ffffff14}
+.time{display:flex;gap:12px;align-items:baseline;margin:10px 0 13px;flex-wrap:wrap}
+.time b{font-size:clamp(44px,4.1vw,64px);line-height:1.2;letter-spacing:-2.7px;font-weight:650;font-variant-numeric:tabular-nums}
+.time span{color:#c2c0dc;font-size:20px;letter-spacing:-.55px}
+#meter{width:100%;height:56px;display:block;stroke:none}
+#hint{margin-top:17px;font-size:15px;color:#f2f1ff;min-height:23px}
+.settings{padding:22px 27px 23px;flex:1}
+#custom{display:inline-flex;align-items:center;gap:4px;font-size:14px;color:var(--muted);padding:2px 8px;border-radius:7px;background:#f6f6fa}
+#target{width:54px;text-align:right;border:0;background:none;font-weight:600;color:var(--ink);padding:3px}
+#presets{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:13px 0 22px;padding-bottom:22px;border-bottom:1px solid var(--stroke)}
+#presets button{border:1px solid var(--stroke);padding:9px 5px}
+#presets button[aria-pressed=true]{border-color:var(--purple);color:var(--purple);background:var(--pale)}
+#paceLabel{font-weight:600;color:var(--purple);font-size:15px}
+input[type=range]{accent-color:var(--purple);cursor:pointer;margin:0;display:block;width:100%}
+#pace{margin:17px 0 7px}
+.ends{color:var(--muted);font-size:13px}
+footer{margin:26px 0 22px;color:var(--muted);font-size:13px}
+footer span{gap:7px}
+footer svg{width:16px;height:16px}
+.brand{font-weight:750;letter-spacing:1.2px;font-size:12px}
+dialog{max-width:500px;width:94%;padding:30px;color:var(--ink);border:0;box-shadow:0 20px 85px #24244535}
+dialog::backdrop{background:#1d183863}
+dialog p,dialog label{display:block;margin:15px 0;font-size:15px}
+dialog h2{font-size:22px}dialog input,dialog select{display:block;width:100%;padding:10px;border:1px solid #d5d5e0;border-radius:8px;margin-top:6px}
+dialog .row{margin-top:23px}#replaceMsg,#problem{color:#983d27;background:#fff1eb;border-radius:8px;padding:10px}
+#toast{position:fixed;text-align:center;max-width:90%;width:max-content;bottom:20px;left:50%;transform:translateX(-50%);background:#24223f;color:white;padding:13px 20px;border-radius:12px;font-size:15px;box-shadow:0 5px 24px #0002;z-index:5}
+
+.actions{gap:9px}
+.editing{grid-template-columns:minmax(0,1.58fr) minmax(320px,1fr);align-items:start}
+.lines{padding-bottom:13px}
+#origin{margin:5px 0 16px;overflow-wrap:anywhere}
+#problem{font-size:14px;margin:8px 0}
+#cues{overflow:auto;max-height:clamp(370px,52vh,710px);scrollbar-width:thin;scrollbar-color:#cdcadf transparent;border-top:1px solid var(--stroke)}
+.cue{display:grid;grid-template-columns:31px 1fr auto;column-gap:10px;row-gap:6px;padding:15px 6px 15px 2px;border-bottom:1px solid var(--stroke)}
+.cue:last-child{border-bottom:none}
+.cue .jump{grid-row:1/span 2;align-self:start;border-radius:8px;padding:4px 0;font-size:13px;background:#f1f1f6;color:var(--muted)}
+.cue.active .jump{background:var(--purple);color:#fff}
+.cue.invalid{background:#fff6f2}
+.cue .times{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}
+.cue input,.cue textarea{font-size:13px;border-radius:6px;padding:4px 5px;border:1px solid var(--stroke)}
+.cue input{width:112px;text-align:center;font:13px/1.4 Consolas,monospace}
+.cue textarea{grid-column:2/-1;padding:5px 9px;font-size:16px;resize:vertical;min-height:38px;height:38px;width:100%;background:#f9f9fc;field-sizing:content}
+.cue textarea:focus{background:white}
+.tools{display:flex;gap:5px}
+.tools button{padding:4px 7px;font-size:13px;font-weight:500}
+.last{margin-top:4px}
+.preview{padding-bottom:22px}
+.stage{height:clamp(310px,48vh,490px);margin:14px auto;background:#201e32;position:relative;border-radius:13px;overflow:hidden;isolation:isolate;aspect-ratio:9/16;max-width:100%}
+.scenery,#video{stroke:none;width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
+.stage.film{aspect-ratio:var(--ratio,9/16);width:auto;max-width:100%;background:#151421}
+.stage.wide{width:100%;height:auto;min-height:100px}
+.stage.wide #overlay{font-size:16px;bottom:8%}
+.stage.film .scenery{display:none}
+#overlay{position:absolute;left:6%;right:6%;bottom:19%;max-height:72%;overflow:auto;font-weight:700;font-size:clamp(17px,2.45vh,23px);text-align:center;letter-spacing:-.55px;line-height:1.17;padding:7px 9px;background:#10101bda;color:white;border-radius:8px;white-space:pre-line;overflow-wrap:anywhere}
+#overlay:empty{display:none}
+.player{gap:12px}
+#play{width:40px;height:40px;color:white;border-radius:100%;padding:0 0 0 1px;background:var(--purple);flex-shrink:0}
+#seek{min-width:0}
+#position{font-variant-numeric:tabular-nums;font-size:13px}
+#videoNote{font-size:13px;margin-top:10px;overflow-wrap:anywhere}
+@media(max-width:1050px){
+  .grid{gap:16px}.stack{gap:16px}article,.settings,.readout{padding:20px}
+  .cue .tools{grid-row:3;grid-column:2/-1}
+  .cue textarea,.cue .times{grid-column:2/-1}
+}
+@media(max-width:820px){
+  .wrap{width:93%}.grid{grid-template-columns:1fr}.head{margin:28px 0 22px;flex-wrap:wrap;gap:17px}.head p{font-size:15px}
+  .bar{height:auto;min-height:70px;gap:10px}nav button{padding:7px 11px}
+  .identity{font-size:20px}.ghost span{display:none}#help:after{content:"Help"}#script{min-height:180px}
+  .stack{display:contents}.paper{grid-row:1}.readout{grid-row:2}.settings{grid-row:3}.rehearse{grid-row:4}
+  .readout{padding:22px}.time b{font-size:50px}.time{margin:8px 0}#meter{height:46px}#hint{margin-top:12px}
+  .editing{display:flex;flex-direction:column}.editing article{width:100%}.stage{height:280px}
+  .cue .tools{grid-row:1;grid-column:3}.cue .times{grid-column:2}.cue textarea{grid-column:2/-1}
+}
+@media(max-width:620px){
+  .wrap{width:92%}.bar{grid-template-columns:1fr auto;padding:14px 0 12px}
+  nav{grid-row:2;grid-column:1/-1}nav button{flex:1}
+  h1{font-size:30px}.head{margin:22px 0 18px;gap:14px}
+  .large{padding:10px 16px;width:100%}
+  h2{font-size:16px;gap:6px}.right{gap:6px}.link{font-size:13px}
+  article,.settings,.readout{padding:17px;border-radius:15px}
+  #script{margin:14px 0;font-size:17px;line-height:1.55;min-height:198px}.paper{padding-bottom:12px}
+  .foot,.foot button{font-size:13px}.time b{font-size:44px}.time span{font-size:17px}
+  .rehearse .row{flex-wrap:wrap}footer{flex-wrap:wrap;gap:8px;justify-content:center}
+  .actions{width:100%;gap:7px}.actions>*{flex:1;padding:10px 7px;font-size:13px}
+  .cue .tools{grid-row:3;grid-column:2/-1}.cue .times{grid-column:2/-1;gap:4px}.cue input{min-width:0;width:106px;font-size:12px}
+  .cue{grid-template-columns:26px 1fr auto;column-gap:6px;padding-right:1px}
+  .stage{height:255px}.row{gap:7px}.paper>.row:first-child{flex-wrap:wrap}.right{margin-left:auto}
+  #overlay{font-size:16px}dialog{padding:20px}
+}
+@media(max-width:375px){.cue .times{flex-wrap:wrap}.paper h2 svg{display:none}.paper h2{font-size:15px}.link{font-size:12px}.actions svg{display:none}.foot{flex-wrap:wrap}.lines{padding:13px}.actions select{max-width:72px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-16v20m5-15v10m4-7v4"/></symbol>
+<symbol id="i-watch" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8.5"/><path d="M10 1.5h4M12 5V2m6 5 2-2m-8 5v4l3 1"/></symbol>
+<symbol id="i-cc" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 10.2a2.5 2.5 0 1 0 0 3.6m8-3.6a2.5 2.5 0 1 0 0 3.6"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="M9.5 9a2.55 2.55 0 1 1 4.1 2c-1.2 1-1.6 1.1-1.6 2.3m0 3.6v-.1"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12m5-5-5 5-5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></symbol>
+<symbol id="i-load" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zm0 0v6h6M8 13h8m-8 4h6"/></symbol>
+<symbol id="i-video" viewBox="0 0 24 24"><rect x="2" y="5" width="13" height="14" rx="2"/><path d="m15 10 7-4v12l-7-4z"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2 3 5v6c0 5 4 9 9 11 5-2 9-6 9-11V5zM8 11l3 3 5-5"/></symbol>
+</defs></svg>
+<header><div class="wrap bar">
+  <div class="identity"><div class="mark"><i></i><i></i><i></i><i></i></div>Shorts Desk</div>
+  <nav aria-label="Tools">
+    <button id="timerTab" aria-pressed="true"><svg><use href="#i-watch"/></svg>Script timer</button>
+    <button id="captionsTab" aria-pressed="false"><svg><use href="#i-cc"/></svg>Captions</button>
+  </nav>
+  <button id="help" class="ghost"><svg><use href="#i-help"/></svg><span>How to use</span></button>
+</div></header>
+<main class="wrap">
+<section id="timer">
+  <div class="head">
+    <div><h1>Script timer</h1><p>See how long your voiceover takes and fit it to your video.</p></div>
+    <button class="primary large" id="make">Create captions <svg><use href="#i-arrow"/></svg></button>
+  </div>
+  <div class="grid">
+   <div class="stack">
+    <article class="paper">
+      <div class="row"><h2><svg><use href="#i-doc"/></svg><label for="script">Voiceover script</label></h2>
+       <div class="row right"><button class="link" id="example">Load example</button><button class="link muted" id="clear">Clear</button></div>
+      </div>
+      <textarea id="script" dir="auto" aria-describedby="counts" placeholder="Type or paste the words you plan to say…"></textarea>
+      <div class="row foot"><span id="counts"></span><button class="link" id="saveTxt"><svg><use href="#i-save"/></svg>Save TXT</button></div>
+    </article>
+    <article class="rehearse">
+      <div class="row"><div><h2><svg><use href="#i-watch"/></svg>Rehearse aloud</h2><p id="rehearseNote">Time a real take. Your microphone stays off.</p></div>
+        <button id="record" class="secondary"><span class="dot"></span><span id="recLabel">Start timer</span></button>
+      </div>
+      <div class="row take" hidden id="take"><strong id="elapsed">0:00.0</strong><span id="speed"></span><button id="reset" class="link">Reset</button></div>
+    </article>
+   </div>
+   <div class="stack">
+    <article class="readout">
+      <div class="row"><strong id="estimateLabel">Estimated read</strong><span id="status"></span></div>
+      <div class="time"><b id="duration">0:00.0</b><span id="targetTime"></span></div>
+      <svg id="meter" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div id="hint" aria-live="polite"></div>
+    </article>
+    <article class="settings">
+      <div class="row"><h2>Target length</h2><label id="custom"><input type="number" min="1" step="1" value="30" id="target" aria-label="Target seconds"> sec</label></div>
+      <div id="presets"><button>15s</button><button>30s</button><button>45s</button><button>60s</button></div>
+      <div class="row"><h2><label for="pace">Speaking pace</label></h2><output for="pace" id="paceLabel"></output></div>
+      <input type="range" id="pace" min="80" max="240" step="1" value="150">
+      <div class="row ends"><span>Relaxed</span><span>Fast</span></div>
+    </article>
+   </div>
+  </div>
+</section>
+<section id="captions" hidden>
+  <div class="head">
+    <div><h1>Caption editor</h1><p>Check each line against your video and export subtitles.</p></div>
+    <div class="row actions"><button id="import" class="secondary"><svg><use href="#i-load"/></svg>Import</button>
+      <input hidden type="file" id="subFile" accept=".srt,.vtt">
+      <select id="fileType" aria-label="Subtitle format"><option value="srt">SRT</option><option value="vtt">VTT</option></select>
+      <button id="export" class="primary"><svg><use href="#i-save"/></svg>Export</button></div>
+  </div>
+  <div class="grid editing">
+    <article class="lines">
+      <div class="row"><h2><svg><use href="#i-cc"/></svg><span id="num">Captions</span></h2><button class="link" id="rebuild">From script</button></div>
+      <p id="origin"></p>
+      <div id="problem" role="status" hidden></div>
+      <div id="cues"></div>
+      <div class="row last"><button id="add" class="link">+ Add caption</button><button id="undo" class="link muted" disabled>Undo edit</button></div>
+    </article>
+    <article class="preview">
+      <div class="row"><h2>Preview</h2><button class="link" id="media"><svg><use href="#i-video"/></svg><span id="mediaTitle">Add video</span></button>
+       <input hidden type="file" id="mediaFile" accept="video/*,audio/*"></div>
+      <div class="stage" id="stage">
+        <svg class="scenery" aria-hidden="true" viewBox="0 0 270 480" preserveAspectRatio="xMidYMid slice">
+        <defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#6561b9"/><stop offset=".45" stop-color="#e8bacb"/><stop offset=".7" stop-color="#ffcf90"/></linearGradient></defs>
+        <path fill="url(#sky)" d="M0 0h270v480H0z"/>
+        <g fill="#fff2d3"><circle cx="159" cy="183" r="51"/><path d="M55 65l2 8 7 2-7 1-2 8-2-8-7-1 7-2zm163 27 1 5 6 2-6 1-1 6-2-6-5-1 5-2z"/><circle cx="83" cy="103" r="2.3"/><circle cx="140" cy="43" r="1.6"/></g>
+        <path d="M0 192q39-23 88 3t103 6 79-36v315H0" fill="#ad80ac"/>
+        <path d="M0 210q46-4 101 16t169-13v267H0" fill="#8764a4"/>
+        <path d="M0 249q60 15 157-8t113-8v247H0" fill="#5d4b8e"/>
+        <path d="M0 248q55-8 154 23t116-14v223H0" fill="#3c3773"/>
+        <path d="M0 344q35-46 130-29t140-28v193H0" fill="#25274f"/>
+        <path d="M0 346q70 16 154-5t116 5v134H0" fill="#161836"/>
+        </svg>
+        <video id="video" playsinline hidden></video><div id="overlay" dir="auto"></div>
+      </div>
+      <div class="row player"><button id="play" aria-label="Play preview">▶</button><input type="range" min="0" max="1" value="0" step="1" id="seek" aria-label="Preview position"><span id="position">0:00</span></div>
+      <p id="videoNote">Play the captions here or add a local video or audio file to check the timing.</p>
+    </article>
+  </div>
+</section>
+<footer><span class="brand">LOHGIC LAB</span><span><svg><use href="#i-shield"/></svg>Works offline · Files stay on this device</span></footer>
+</main>
+<dialog id="guide"><h2>How to use Shorts Desk</h2>
+<p><b>1. Check your script.</b> Replace the example with your spoken words. Set a target in seconds and choose a reading pace. For languages without spaces, estimates can be rough.</p>
+<p><b>2. Read it aloud.</b> Start and stop the timer for a more accurate duration. This measures elapsed time only. Changing the script or pace resets the take.</p>
+<p><b>3. Create or import.</b> Create captions from the script, or go to Captions to import a plain-text SRT or WebVTT file. Edits in the caption editor leave your script unchanged.</p>
+<p><b>4. Check and export.</b> Generated timings are estimates. Add a local video or audio track to check them. Select a line number to jump there. Edit times in hours, minutes, seconds and milliseconds. For example, 00:00:02.500 is two and a half seconds.</p>
+<p>Export saves plain subtitle text and times. It leaves out styling and position. The player previews files, without transcribing or rendering video. Save your text and subtitles before closing the page.</p>
+<form method="dialog"><button class="primary">Got it</button></form></dialog>
+<dialog id="builder">
+<form id="builderForm"><h2>Create captions</h2><p id="basis"></p>
+<label>Spoken duration in seconds<input id="seconds" type="number" min="0.001" required step="0.001"></label>
+<label>Words per caption, up to<select id="group"><option>2</option><option>3</option><option>4</option><option selected>5</option><option>6</option><option>7</option><option>8</option><option>10</option></select></label>
+<p>We'll distribute the words across this duration. Check the estimates against your recording.</p>
+<p id="replaceMsg" hidden>Creating a new set replaces the current captions. Save any edits first.</p>
+<div class="row"><button type="button" class="secondary" id="cancelMake">Cancel</button><button type="submit" class="primary" id="generate">Create captions</button></div></form>
+</dialog>
+<div role="status" id="toast" hidden></div>
+<script>(() => {
+  'use strict';
+  const clean = text => String(text ?? '').replace(/\r\n?/g, '\n');
+  // A word is one space-delimited spoken unit. For unspaced CJK text,
+  // count individual Han, kana and Hangul characters as an approximation.
+  const words = /[\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}\p{sc=Hangul}]\p{M}*|[^\s\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}\p{sc=Hangul}]+/gu;
+  function* units(text) {
+    for (const match of text.matchAll(words)) {
+      if (/[\p{L}\p{N}]/u.test(match[0])) yield match;
+    }
+  }
+
+  function count(text) {
+    let n = 0;
+    for (const _ of units(clean(text))) n++;
+    return n;
+  }
+
+  function make(text, seconds, wordsPerCue = 5) {
+    const src = clean(text).trim();
+    const tokens = [...units(src)];
+    if (!tokens.length) return [];
+    const total = Math.round(Number(seconds) * 1000);
+    const size = Number(wordsPerCue);
+    if (!Number.isSafeInteger(total) || total < 1) throw Error('Enter a positive duration in seconds.');
+    if (!Number.isSafeInteger(size) || size < 1) throw Error('Use a whole number of words per caption.');
+
+    // Slice at source offsets so punctuation and unspaced scripts survive.
+    const stops = tokens.map((word, i) => {
+      const end = word.index + word[0].length;
+      const next = tokens[i + 1]?.index ?? src.length;
+      const gap = src.slice(end, next);
+      const open = gap.search(/[“‘「『（【]/u);
+      const cut = open < 0 || !tokens[i + 1] ? next : end + open;
+      const tail = src.slice(word.index, cut).trim();
+      const strong = /[.!?…。！？][”’"'»」』)）\]]*$/.test(tail) || gap.includes('\n');
+      const soft = /[,;:、，；：—][”’"'»」』)）\]]*$/.test(tail);
+      return { cut, strong, soft };
+    });
+    const parts = [];
+    let from = 0, first = 0, weight = 0;
+    const carry = /^(?:the|a|an|my|your|their|its|our|his|her|these|those|and|or|but|to|of|in|into|on|with|for|at|from|by|if|when|than|as|this|that)$/i;
+    function beforeLink(i,n) {
+      if (size<4 || n<Math.floor(size/2) || n>=size || i+1>=tokens.length || !carry.test(tokens[i+1][0])) return false;
+      // Move a trailing connector and its article into the following phrase.
+      const limit=i+size-n;
+      if (limit>=tokens.length-1) return false;
+      for (let j=i+1;j<=limit;j++) {
+        if (stops[j].strong || stops[j].soft) return false;
+        if (!carry.test(tokens[j][0]) && !((j===limit) && stops[j+1]?.strong)) return false;
+      }
+      return true;
+    }
+    stops.forEach(({ cut, strong, soft }, i) => {
+      const n = i + 1 - first;
+      const last = i === stops.length - 1;
+      // If the next word would sit alone, move one word into that cue.
+      const balance = size >= 3 && n === size - 1 && (i + 3 === stops.length || stops[i + 2]?.strong) && !stops[i + 1]?.strong && !carry.test(tokens[i][0]);
+      if (!last && !strong && !(soft && n >= size / 2) && n < size && !balance && !beforeLink(i,n)) return;
+      weight += n + (strong ? 0.55 : soft ? 0.25 : 0);
+      parts.push({ text: src.slice(from, cut).trim().replace(/\s+/g, ' '), weight });
+      from = cut;
+      first = i + 1;
+    });
+    if (total < parts.length) throw Error('Allow at least one millisecond per caption.');
+    let end = 0;
+    return parts.map((part, i) => {
+      const start = end;
+      const latest = total - (parts.length - 1 - i);
+      end = Math.min(latest, Math.max(start + 1, Math.round(total * (part.weight / weight))));
+      return { start, end, text: part.text };
+    });
+  }
+
+  const pad = (n, length = 2) => String(n).padStart(length, '0');
+  function format(ms) {
+    if (!Number.isSafeInteger(ms) || ms < 0) return '';
+    return pad(Math.floor(ms / 3600000)) + ':' + pad(Math.floor(ms / 60000) % 60) + ':' +
+      pad(Math.floor(ms / 1000) % 60) + '.' + pad(ms % 1000, 3);
+  }
+
+  function toMs(time) {
+    const m = /^(?:(\d{2,}):)?([0-5]\d):([0-5]\d)[.,](\d{3})$/.exec(String(time).trim());
+    if (!m) return NaN;
+    const ms = Number(m[1] || 0) * 3600000 + Number(m[2]) * 60000 + Number(m[3]) * 1000 + Number(m[4]);
+    return Number.isSafeInteger(ms) ? ms : NaN;
+  }
+
+  function validate(cues) {
+    if (!Array.isArray(cues) || !cues.length) return [{ index: 0, message: 'Add at least one caption.' }];
+    const issues = [];
+    let latestEnd = 0;
+    for (let index = 0; index < cues.length; index++) {
+      const add = message => issues.push({ index, message });
+      const { start, end, text } = cues[index] ?? {};
+      if (typeof text !== 'string' || !text.trim()) add('Enter some caption text.');
+      else if (text.includes('\0') || /\n[ \t]*\n/.test(clean(text).trim())) add('Remove blank lines and null characters inside the caption.');
+      if (![start, end].every(t => Number.isSafeInteger(t) && t >= 0)) {
+        add('Use a valid time like 00:00:02.500.');
+        continue;
+      }
+      if (end <= start) add('End time must be after start time.');
+      if (start < latestEnd) add('This caption overlaps or comes before an earlier caption.');
+      latestEnd = Math.max(latestEnd, end);
+    }
+    return issues;
+  }
+
+  // Keep captions as plain text. Never interpret subtitle markup as HTML.
+  const decode = s => s.replace(/&(?:amp|lt|gt|nbsp);/g, entity =>
+    ({ '&amp;': '&', '&lt;': '<', '&gt;': '>', '&nbsp;': '\u00a0' })[entity]);
+  const encode = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  function parse(text) {
+    const src = clean(text).trim();
+    const vtt = /^WEBVTT(?:[ \t]|\n|$)/.test(src);
+    const blocks = src.split(/\n[ \t]*\n(?:[ \t]*\n)*/);
+    const cues = [];
+    for (let i = 0; i < blocks.length; i++) {
+      const block = blocks[i].trim();
+      if (vtt && !i) {
+        if (block.includes('-->')) throw Error('Add a blank line after the WEBVTT header.');
+        continue;
+      }
+      if (vtt && /^(?:NOTE|STYLE|REGION)(?:\s|$)/.test(block)) continue;
+      const lines = block.split('\n');
+      if (!lines[0].includes('-->') && (vtt || /^\d+$/.test(lines[0].trim()))) lines.shift();
+      const timing = /^(\S+)[ \t]+-->[ \t]+(\S+)(.*)$/.exec(lines.shift()?.trim() || '');
+      const start = toMs(timing?.[1]), end = toMs(timing?.[2]);
+      const settings = timing?.[3].trim();
+      if (!Number.isFinite(start) || !Number.isFinite(end) ||
+          (settings && (!vtt || !settings.split(/\s+/).every(s => /^(?:align|line|position|size|vertical|region):\S+$/.test(s))))) {
+        throw Error('Invalid timestamp in block ' + (i + 1) + '. Use 00:00:01.000 --> 00:00:03.000.');
+      }
+      if (lines.some(line => line.includes('-->'))) throw Error('Check for a missing blank line between captions in block ' + (i + 1) + '.');
+      const body = lines.join('\n').trim();
+      if (!body || body.includes('\0')) throw Error('Missing or invalid caption text in block ' + (i + 1) + '.');
+      cues.push({ start, end, text: decode(body) });
+    }
+    if (!cues.length) throw Error('No captions found. Choose an SRT or WebVTT file.');
+    return cues;
+  }
+
+  function exportText(cues, type) {
+    const issue = validate(cues)[0];
+    if (issue) throw Error('Caption ' + (issue.index + 1) + ' — ' + issue.message);
+    if (type !== 'srt' && type !== 'vtt') throw Error('Choose SRT or WebVTT.');
+    const srt = type === 'srt';
+    const stamp = ms => srt ? format(ms).replace('.', ',') : format(ms);
+    return (srt ? '' : 'WEBVTT\n\n') + cues.map(({ start, end, text }, index) =>
+      (srt ? (index + 1) + '\n' : '') + stamp(start) + ' --> ' + stamp(end) + '\n' +
+      encode(clean(text).trim())).join('\n\n') + '\n';
+  }
+
+  globalThis.Desk = { count, make, format, toMs, validate, parse, exportText };
+})();
+</script>
+<script>'use strict';
+const $=id=>document.getElementById(id), on=(id,event,fn)=>$(id).addEventListener(event,fn);
+const sample="Want a better product photo? Start with a window.\n\nPlace your product beside it, then turn off the room lights. Hold up some white paper on the shadow side. Look how it softens the dark areas.\n\nNow take two shots, one with the paper and one without. Compare the shadows. Which one shows the texture better?";
+const script=$('script'),target=$('target'),pace=$('pace');
+let notice;
+function say(msg){
+  clearTimeout(notice);$('toast').textContent=msg;$('toast').hidden=false;
+  notice=setTimeout(()=>$('toast').hidden=true,4300);
+}
+function download(content,file,mime='text/plain'){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([content],{type:mime+';charset=utf-8'}));
+  a.download=file;document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+}
+function clock(seconds,decimals=1){
+  const val=Number(seconds.toFixed(decimals));
+  return Math.floor(val/60)+':'+(val%60).toFixed(decimals).padStart(decimals?4:2,'0');
+}
+let duration=0,take=null,started=null,interval=null;
+function meter(fill,over){
+  const n=75,wave=$('meter');
+  if(!wave.childElementCount){
+    for(let i=0;i<n;i++){
+      const h=6+49*Math.abs(Math.cos(.25*i+.4)*Math.sin(4.18*i+.5))**.68;
+      const rect=document.createElementNS('http://www.w3.org/2000/svg','rect');
+      Object.entries({width:3.2,x:1+i*5.33,y:(60-h)/2,height:h,rx:1.6}).forEach(([k,v])=>rect.setAttribute(k,v));
+      wave.append(rect);
+    }
+  }
+  Array.from(wave.children).forEach((bar,i)=>bar.setAttribute('fill',over?(i/n<fill?'#aaa4ff':'#ffb386'):(i/n<fill?'#bcb5ff':'#514d76')));
+}
+function refresh(){
+ const n=Desk.count(script.value),goal=Number(target.value),valid=goal>0&&target.validity.valid&&Number.isSafeInteger(goal*1000);
+ const byTime=take!==null;
+ duration=byTime?take/1000:n*60/+pace.value;
+ const over=valid&&duration>goal,rate=byTime?n*60/duration:+pace.value;
+ const cap=Math.floor(goal*rate/60+0.000001);
+ const diff=Math.abs(goal-duration),left=diff.toFixed(1)+'s '+(over?'over':'left');
+ const approx=/[\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}\p{sc=Hangul}]/u.test(script.value);
+ $('counts').textContent=n+' '+(approx?'units':n===1?'word':'words')+(valid?' · '+cap+(approx?' unit':' word')+' budget':'');
+ $('paceLabel').textContent=pace.value+(approx?' units/min':' wpm');
+ $('duration').textContent=clock(duration);
+ $('estimateLabel').textContent=byTime?'Timed read':'Estimated read';
+ $('status').textContent=!valid?'Check target':!n?'Ready':over?'Over target':diff<.05?'On target':'Within target';
+ $('status').parentElement.parentElement.classList.toggle('over',over);
+ $('targetTime').textContent=valid?'/ '+clock(goal,0):'';
+ $('hint').textContent=!valid?'Enter a positive whole number of seconds.':!n?'Paste a script to see your read time.':
+  over?left+' · Trim about '+Math.max(1,n-cap)+(approx?' units':n-cap===1?' word':' words')+'.':
+  diff<.05?'Right on time. Check the pauses aloud.':left+' · '+(byTime?'Based on your rehearsal.':approx?'Check the timing aloud.':'Room for a pause or a visual.');
+ meter(valid?(over?goal/duration:duration/goal):0,over);
+ document.querySelectorAll('#presets button').forEach(b=>b.setAttribute('aria-pressed',valid&&parseInt(b.textContent)===goal));
+ $('make').disabled=!n||started!==null;
+ $('record').disabled=!n;
+ $('saveTxt').disabled=!script.value.trim();
+ $('clear').disabled=!script.value;
+ $('example').disabled=script.value===sample;
+ $('rebuild').disabled=!n;
+ $('recLabel').textContent=started!==null?'Stop timer':byTime?'New take':'Start timer';
+ $('record').classList.toggle('timing',started!==null);
+ $('rehearseNote').textContent=started!==null?'Read aloud, then stop the timer.':byTime?'Your take sets the caption duration.':'Time a real take. Your microphone stays off.';
+ $('take').hidden=started===null&&!byTime;
+ $('reset').hidden=started!==null;
+ $('speed').textContent=byTime?Math.round(rate)+(approx?' units/min':' wpm')+' measured':'';
+}
+function resetTake(){
+ clearInterval(interval);started=null;take=null;refresh();
+}
+function elapsed(){
+ const value=Math.max(1,Math.round(performance.now()-started));
+ $('elapsed').textContent=clock(value/1000);return value;
+}
+on('record','click',()=>{
+ if(started===null){started=performance.now();take=null;elapsed();interval=setInterval(elapsed,50)}
+ else {take=elapsed();clearInterval(interval);started=null}
+ refresh();
+});
+on('reset','click',resetTake);
+on('script','input',resetTake);on('pace','input',resetTake);
+on('target','input',refresh);
+on('presets','click',e=>{if(e.target.tagName==='BUTTON'){target.value=parseInt(e.target.textContent);refresh()}});
+function replaceScript(text){
+ if(script.value.trim()&&script.value!==sample&&!confirm('Replace your current script? Save it as TXT first if you want to keep it.'))return;
+ script.value=text;script.scrollTop=0;resetTake();script.focus();
+}
+on('clear','click',()=>replaceScript(''));
+on('example','click',()=>replaceScript(sample));
+on('saveTxt','click',()=>download(script.value,'voiceover.txt'));
+on('help','click',()=>$('guide').showModal());
+function switchTool(editor){
+ if(editor&&started!==null){say('Stop your rehearsal timer first.');return}
+ pausePreview();
+ $('timer').hidden=editor;$('captions').hidden=!editor;
+ $('timerTab').setAttribute('aria-pressed',!editor);$('captionsTab').setAttribute('aria-pressed',editor);
+ window.scrollTo(0,0);if(editor){fitRows();check()}
+}
+on('timerTab','click',()=>switchTool(false));
+on('captionsTab','click',()=>{if(!visited&&Desk.count(script.value)&&started===null)loadSet(Desk.make(script.value,duration,5),'Estimated from script',script.value);switchTool(true)});
+function offer(){
+ if(!Desk.count(script.value))return;
+ pausePreview();
+ $('seconds').value=Number(duration.toFixed(3));$('replaceMsg').hidden=!cues.length;
+ $('basis').textContent=take===null?'Starting with your estimated read. Change it if your recording has a different length.':'Starting with your timed rehearsal.';
+ $('builder').showModal();
+}
+on('make','click',offer);on('rebuild','click',offer);on('cancelMake','click',()=>$('builder').close());
+on('builderForm','submit',e=>{
+ e.preventDefault();let draft;
+ try{draft=Desk.make(script.value,+$('seconds').value,+$('group').value)}
+ catch(err){$('basis').textContent=err.message;return}
+ $('builder').close();loadSet(draft,'Estimated from script',script.value);switchTool(true);
+});
+script.value=sample;refresh();
+
+let cues=[],historyStack=[],origin='',basisText=null,visited=false;
+const list=$('cues'),video=$('video'),seek=$('seek');
+let now=0,playing=false,animation=0,mediaURL='',reference=0,maxTime=1,active=-1;
+function markTime(ms){
+ now=Math.max(0,Math.min(maxTime,Math.round(ms)||0));seek.value=now;
+ $('position').textContent=clock(Math.floor(now/1000),0);
+ const index=cues.findIndex(c=>c.start<=now&&c.end>now);
+ if(index!==active){
+  list.children[active]?.classList.remove('active');list.children[index]?.classList.add('active');active=index;
+ }
+ $('overlay').textContent=cues[index]?.text||'';
+}
+function jump(ms){
+ if(!Number.isFinite(ms))return;
+ markTime(ms);reference=performance.now()-now;
+ if(mediaURL&&video.readyState>=1)video.currentTime=now/1000;
+}
+function pausePreview(){
+ playing=false;cancelAnimationFrame(animation);video.pause();$('play').textContent='▶';$('play').setAttribute('aria-label','Play preview');
+}
+function frame(){
+ if(!playing)return;
+ markTime(mediaURL?video.currentTime*1000:performance.now()-reference);
+ if(now>=maxTime||mediaURL&&video.ended){pausePreview();return}
+ animation=requestAnimationFrame(frame);
+}
+on('play','click',async()=>{
+ if(playing){pausePreview();return}
+ if(now>=maxTime)jump(0);
+ reference=performance.now()-now;playing=true;$('play').textContent='Ⅱ';$('play').setAttribute('aria-label','Pause preview');
+ try{if(mediaURL)await video.play();frame()}catch{pausePreview();say('Could not play this file. Try another local recording.')}
+});
+on('seek','input',()=>jump(Number(seek.value)));
+on('video','ended',()=>{pausePreview();markTime(maxTime)});
+function forgetMedia(){
+ pausePreview();const old=mediaURL;mediaURL='';
+ video.removeAttribute('src');video.load();if(old)URL.revokeObjectURL(old);
+ video.hidden=true;$('stage').classList.remove('film','wide');$('mediaTitle').textContent='Add video';
+ $('videoNote').textContent='Play the captions here or add a local video or audio file to check the timing.';
+ check();jump(0);
+}
+on('media','click',()=>mediaURL?forgetMedia():$('mediaFile').click());
+on('mediaFile','change',()=>{
+ const file=$('mediaFile').files[0];$('mediaFile').value='';if(!file)return;
+ pausePreview();mediaURL=URL.createObjectURL(file);video.src=mediaURL;
+ $('mediaTitle').textContent='Remove media';$('videoNote').textContent=file.name;
+});
+on('video','error',()=>{if(mediaURL){forgetMedia();say('This file could not play. Try a different audio or video format.')}});
+on('video','loadedmetadata',()=>{
+ if(!mediaURL)return;
+ const film=!!video.videoWidth;video.hidden=!film;$('stage').classList.toggle('film',film);
+ if(film){
+  $('stage').classList.toggle('wide',video.videoWidth>=video.videoHeight);
+  $('stage').style.setProperty('--ratio',video.videoWidth+'/'+video.videoHeight);
+ }
+ check();jump(0);
+});
+function check(){
+ const issues=Desk.validate(cues);
+ let last=0;for(const c of cues)if(Number.isFinite(c.end))last=Math.max(last,c.end);
+ const attached=mediaURL&&Number.isFinite(video.duration)&&video.duration>0;
+ maxTime=Math.max(1,attached?Math.round(video.duration*1000):last);
+ seek.max=maxTime;markTime(now);
+ $('num').textContent=cues.length+' caption'+(cues.length===1?'':'s');
+ $('origin').textContent=cues.length?(basisText!==null&&basisText!==script.value?'Your script changed. Use “From script” to replace these captions.':origin+' · '+clock(last/1000)+' total'):'Import a subtitle file, add a line or create captions from your script.';
+ const invalid=new Set(issues.map(i=>i.index));
+ for(let i=0;i<list.children.length;i++)list.children[i].classList.toggle('invalid',invalid.has(i));
+ let warning='';
+ if(issues.length&&cues.length)warning='Caption '+(issues[0].index+1)+' — '+issues[0].message;
+ else if(attached&&last>maxTime)warning='Captions run past the end of your media by '+((last-maxTime)/1000).toFixed(2)+'s.';
+ else if(cues.some(c=>c.end-c.start<500))warning='Some lines show for under half a second. Check readability.';
+ $('problem').textContent=warning;$('problem').hidden=!warning;
+ $('undo').disabled=!historyStack.length;$('export').disabled=!!issues.length;$('play').disabled=!attached&&!last;
+}
+function remember(){
+ historyStack.push(cues.map(c=>({...c})));
+ if(historyStack.length>35)historyStack.shift();
+ $('undo').disabled=false;
+}
+function fitOne(area){if(area.offsetWidth){area.style.height='auto';area.style.height=(area.scrollHeight+3)+'px'}}
+function fitRows(){list.querySelectorAll('textarea').forEach(fitOne)}
+window.addEventListener('resize',fitRows);
+function showLines(){
+ active=-1;list.replaceChildren();
+ const fragment=document.createDocumentFragment();
+ cues.forEach((c,i)=>{
+  const row=document.createElement('div');row.className='cue';
+  row.innerHTML='<button class="jump" title="Go to caption"></button><div class="times"><input spellcheck="false" class="start"><span>→</span><input spellcheck="false" class="end"></div><div class="tools"><button class="link split">Split</button><button class="link join">Merge next</button><button class="link muted remove">Delete</button></div><textarea rows="1" dir="auto"></textarea>';
+  const find=s=>row.querySelector(s);
+  find('.jump').textContent=i+1;find('.jump').setAttribute('aria-label','Go to caption '+(i+1));
+  find('.jump').onclick=()=>{pausePreview();jump(c.start)};
+  for(const key of ['start','end','text']){
+   const field=find(key==='text'?'textarea':'.'+key);
+   field.setAttribute('aria-label','Caption '+(i+1)+' '+key);
+   field.value=key==='text'?c.text:Desk.format(c[key]);
+   let first=true;
+   field.onfocus=()=>{first=true;pausePreview();jump(c.start)};
+   field.oninput=()=>{
+    if(first){remember();first=false}
+    c[key]=key==='text'?field.value:Desk.toMs(field.value);
+    if(key==='text')fitOne(field);
+    else if(key==='start')jump(c.start);
+    check();
+   };
+   field.onblur=()=>{if(key!=='text'&&Number.isFinite(c[key]))field.value=Desk.format(c[key])};
+  }
+  find('.remove').onclick=()=>{pausePreview();remember();cues.splice(i,1);showLines()};
+  find('.join').disabled=i===cues.length-1;
+  find('.join').onclick=()=>{
+   pausePreview();const next=cues[i+1];remember();
+   cues.splice(i,2,{start:c.start,end:Math.max(c.end,next.end),text:c.text.trim()+' '+next.text.trim()});
+   showLines();jump(c.start);
+  };
+  find('.split').onclick=()=>{
+   pausePreview();const field=find('textarea'),s=c.text;
+   let j=field.selectionStart;
+   if(!j||j>=s.length){
+    const spaces=Array.from(s.matchAll(/\s+/g),m=>m.index).filter(j=>s.slice(0,j).trim()&&s.slice(j).trim());
+    j=spaces.sort((a,b)=>Math.abs(a-s.length/2)-Math.abs(b-s.length/2))[0];
+   }
+   if(!j||!s.slice(0,j).trim()||!s.slice(j).trim()||/[\ud800-\udbff]/.test(s[j-1]))return say('Place the cursor between two words to split this caption.');
+   if(!Number.isFinite(c.end-c.start)||c.end-c.start<2)return say('Check the caption times before splitting.');
+   const mid=Math.min(c.end-1,c.start+Math.max(1,Math.round((c.end-c.start)*j/s.length)));
+   remember();cues.splice(i,1,{start:c.start,end:mid,text:s.slice(0,j).trim()},{start:mid,end:c.end,text:s.slice(j).trim()});
+   showLines();jump(mid);
+  };
+  fragment.append(row);
+ });
+ list.append(fragment);fitRows();check();
+}
+function loadSet(items,source,scriptSource=null){
+ visited=true;pausePreview();cues=items;origin=source;basisText=scriptSource;historyStack=[];
+ showLines();list.scrollTop=0;jump(0);
+}
+on('add','click',()=>{
+ visited=true;pausePreview();remember();const start=cues.at(-1)?.end||0;
+ if(!cues.length){origin='Manual timing';basisText=null}
+ cues.push({text:'',start,end:start+2000});showLines();list.lastElementChild.querySelector('textarea').focus();
+});
+on('undo','click',()=>{if(historyStack.length){pausePreview();cues=historyStack.pop();showLines()}});
+on('import','click',()=>$('subFile').click());
+on('subFile','change',async()=>{
+ const file=$('subFile').files[0];$('subFile').value='';if(!file)return;
+ try {
+  const next=Desk.parse(new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer()));
+  if(cues.length&&!confirm('Replace these captions with the imported file? Export first if you want to keep them.'))return;
+  loadSet(next,'Imported '+file.name);
+  $('fileType').value=/\.vtt$/i.test(file.name)?'vtt':'srt';
+ } catch(err){say(err instanceof TypeError?'Use an SRT or VTT file saved in UTF-8.':err.message)}
+});
+on('export','click',()=>{
+ const type=$('fileType').value;
+ try{download(Desk.exportText(cues,type),'captions.'+type,type==='vtt'?'text/vtt':'application/x-subrip')}catch(err){say(err.message)}
+});
+check();
+</script>
+</body></html>

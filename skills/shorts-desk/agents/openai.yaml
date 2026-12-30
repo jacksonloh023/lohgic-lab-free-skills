@@ -1,0 +1,4 @@
+interface:
+  display_name: "Shorts Desk"
+  short_description: "Time a short script and edit captions for export"
+  default_prompt: "Use $shorts-desk to fit my voiceover to 30 seconds and make editable captions."

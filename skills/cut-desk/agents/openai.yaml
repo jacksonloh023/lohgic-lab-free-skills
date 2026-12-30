@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cut Desk"
+  short_description: "Trim video, reframe it and add Shorts Desk captions"
+  default_prompt: "Use $cut-desk to turn my Clip Finder selection and Shorts Desk subtitles into a vertical video with the original sound."

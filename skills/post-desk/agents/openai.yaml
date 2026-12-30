@@ -1,0 +1,4 @@
+interface:
+  display_name: "Post Desk"
+  short_description: "Prepare five social posts and a video publishing kit"
+  default_prompt: "Use $post-desk to prepare five social posts from my clip, preview the cover and check the files before I share."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sequence Desk"
+  short_description: "Join clips and keep subtitles in sync"
+  default_prompt: "Use $sequence-desk to combine these clips in order and export a video and synchronized SRT."

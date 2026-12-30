@@ -1,0 +1,135 @@
+let
+    // ListCheck AI 1.1.1 | One event, four local Excel tables. No external connections.
+    run = (source as table) as table =>
+    let
+    get = (n as text) as table => source{[Name=n]}[Content],
+    txt = (x) as text => if x = null then "" else Text.From(x, "en-US"),
+    clean = (x) as text => Text.Lower(Text.Combine(List.Select(
+        Text.SplitAny(Text.Trim(txt(x)), " #(tab)#(cr)#(lf)"), each _ <> ""), " "), "en-US"),
+    opt = get("LC_Options"){0},
+    threshold = Number.From(opt[Threshold]),
+    digits = Number.From(opt[IDLength]),
+    accepted = threshold >= 1 and threshold <= 100 and Number.RoundDown(threshold) = threshold and
+               digits >= 0 and digits <= 128 and Number.RoundDown(digits) = digits,
+    usable = (s) => not List.Contains({"","-","n/a","unknown","?"}, Text.Lower(Text.Trim(s))),
+    emailOK = (s) => let a = Text.Split(s,"@") in
+        List.Count(a)=2 and not Text.Contains(s," ") and a{0}<>"" and
+        Text.Contains(a{1},".") and not Text.Contains(s,"..") and not Text.StartsWith(a{1},".")
+        and not Text.EndsWith(a{1},".") and not Text.StartsWith(a{0},".") and not Text.EndsWith(a{0},"."),
+    readSide = (tableName as text, side as text) as list =>
+        let
+            t = Table.AddIndexColumn(Table.SelectColumns(get(tableName), {"ID","Name","Email","Organisation"}),"Idx",1),
+            content = Table.SelectRows(t, each Text.Trim(txt([ID])&txt([Name])&txt([Email])&txt([Organisation]))<>""),
+            result = List.Transform(Table.ToRecords(content), (z) =>
+                let
+                    ref = side & Text.From(z[Idx]),
+                    ident = if usable(txt(z[ID])) then Text.Trim(txt(z[ID])) else "",
+                    nm = if usable(txt(z[Name])) then clean(z[Name]) else "",
+                    canon = Text.Combine(List.Sort(Text.Split(nm," "))," "),
+                    mail = clean(z[Email]),
+                    org = clean(z[Organisation]),
+                    numeric = z[ID] <> null and not Value.Is(z[ID], type text),
+                    valid = ident<>"" and not numeric and (digits=0 or
+                         (Text.Length(ident)=digits and Text.Select(ident,{"0".."9"})=ident)),
+                    goodMail = if emailOK(mail) then mail else "",
+                    stamp = ref & " " & Text.FromBinary(Json.FromValue(
+                          {txt(z[ID]),txt(z[Name]),txt(z[Email]),txt(z[Organisation])})),
+                    checks = Text.Combine(List.RemoveNulls({
+                        if nm="" then "Name missing" else null,
+                        if numeric then "Re-enter ID as text" else if ident<>"" and not valid then "Check ID rule" else null,
+                        if mail<>"" and goodMail="" then "Check email" else null}), ". ")
+                in [Ref=ref, Side=side, ID=ident, Name=txt(z[Name]), Email=txt(z[Email]),
+                    Organisation=txt(z[Organisation]), N=nm, Canon=canon, Mail=goodMail, Org=org,
+                    Good=valid, Strong=valid or goodMail<>"", Stamp=stamp, Issue=checks])
+        in if Table.RowCount(content)>1000 then error "Use at most 1000 participants per list" else result,
+    rows = List.Buffer(if accepted then readSide("LC_Reg","R") & readSide("LC_Att","A")
+                       else error "Check the threshold and ID length in LC_Options"),
+    refs = List.Buffer(List.Transform(rows, each [Ref])),
+    byRef = Record.FromList(rows,refs),
+    // Candidates use exact keys and shared one-character deletion signatures.
+    // A short or long name is still tested for exact spelling and reordered words.
+    signatures = (s as text) as list =>
+        let n = Text.Length(s)
+        in if n=0 then {} else if n<5 or n>64 or threshold=100 then {"N|" & s}
+           else List.Distinct({"N|" & s} & List.Transform({0..n-1}, (j) => "N|" & Text.RemoveRange(s,j,1))),
+    build = (z) => let
+        keys = (if z[ID]<>"" then {"I|" & z[ID]} else {}) &
+               (if z[Mail]<>"" then {"E|" & z[Mail]} else {}) & signatures(z[Canon])
+        in List.Transform(keys, (k) => {k,z[Ref]}),
+    encoded = Table.FromRows(List.Combine(List.Transform(rows,build)),{"Tag","Ref"}),
+    buckets = Table.Group(encoded,{"Tag"},{{"Members",each List.Buffer([Ref]),type list}}),
+    groups = List.Buffer(Table.ToRecords(Table.SelectRows(buckets, each List.Count([Members])>1))),
+    getPairs = (g) =>
+        let
+            m = g[Members],
+            pairs = List.Combine(List.Transform(m,(id) => List.Transform(List.RemoveItems(m,{id}),(v)=> {id,v})))
+        in if List.Count(m)>100 then error "More than 100 rows share a key. Check placeholder data." else pairs,
+    links = Table.Distinct(Table.FromRows(List.Combine(List.Transform(groups,getPairs)),{"Ref","Other"})),
+    plausible = (x,y) =>
+        let
+            a = x[Canon], b = y[Canon], n = List.Max({Text.Length(a),Text.Length(b)}),
+            agree = (x[ID]<>"" and x[ID]=y[ID]) or (x[Mail]<>"" and x[Mail]=y[Mail])
+        in agree or (a<>"" and b<>"" and (a=b or (n>=5 and 100*(n-1) >= n*threshold))),
+    filtered = Table.SelectRows(links,each plausible(Record.Field(byRef,[Ref]),Record.Field(byRef,[Other]))),
+    clusters = Table.Buffer(Table.Group(filtered,{"Ref"},{{"Peers", each List.Buffer([Other]), type list}})),
+    graph = Record.FromList(clusters[Peers],clusters[Ref]),
+    peers = (k) => Record.FieldOrDefault(graph,k,{}),
+    // A person key is explicit organiser evidence. Bind it to the entire original record.
+    allChoices = Table.TransformColumns(Table.SelectColumns(get("LC_Review"),{"Record","Person"}),
+        {{"Record",each txt(_)},{"Person",each Text.Trim(txt(_))}}),
+    choices = Table.Buffer(Table.SelectRows(allChoices,each [Record]<>"" or [Person]<>"")),
+    stamps = Record.FromList(refs,List.Transform(rows,each [Stamp])),
+    invalid = List.Count(List.Distinct(choices[Record]))<>Table.RowCount(choices) or
+              List.AnyTrue(List.Transform(Table.ToRecords(choices), each [Person]="" or
+                 not Record.HasFields(stamps,[Record]))),
+    decisions = if invalid then [] else Record.FromList(choices[Person],choices[Record]),
+    keyOf = (k) => Record.FieldOrDefault(decisions,Record.Field(byRef,k)[Stamp],""),
+    labelled = Table.FromRows(List.Transform(refs,each {_,keyOf(_)}),{"Ref","Person"}),
+    grouped = Table.Buffer(Table.Group(Table.SelectRows(labelled,each [Person]<>""),{"Person"},
+                  {{"Items", each List.Buffer([Ref]), type list}})),
+    families = Record.FromList(grouped[Items],grouped[Person]),
+    member = (k) => Record.Field(byRef,k),
+    different = (a,b) => a<>"" and b<>"" and a<>b,
+    compare = (z) =>
+        let
+            k=z[Ref], side=z[Side], chosen=keyOf(k), near=peers(k), count=List.Count(near),
+            peer = if count=1 then member(near{0}) else null,
+            sameSide = List.AnyTrue(List.Transform(near,each member(_)[Side]=side)),
+            solitary = if side="R" then "Missing" else "Walk-in",
+            unopposed = count=1 and not sameSide and List.Count(peers(near{0}))=1 and keyOf(near{0})="",
+            idSame = unopposed and z[Good] and peer[Good] and z[ID]=peer[ID],
+            mailSame = unopposed and z[Mail]<>"" and z[Mail]=peer[Mail],
+            nameSame = unopposed and z[N]<>"" and z[N]=peer[N],
+            clash = unopposed and (different(z[ID],peer[ID]) or different(z[N],peer[N]) or
+                    different(z[Mail],peer[Mail]) or different(z[Org],peer[Org]) or
+                    (z[ID]<>"" and not z[Good]) or (peer[ID]<>"" and not peer[Good])),
+            auto = unopposed and not clash and ((idSame and (nameSame or mailSame)) or
+                   (mailSame and (z[ID]="" or peer[ID]=""))),
+            family = if chosen="" then {} else Record.Field(families,chosen),
+            own = List.Select(family, each member(_)[Side]=side),
+            opp = List.Select(family, each member(_)[Side]<>side),
+            unverified = List.AnyTrue(List.Transform(family, (v) =>
+                (not member(v)[Strong] and member(v)[N]="") or
+                List.AnyTrue(List.Transform(peers(v),each keyOf(_)="")))),
+            classified = if invalid then {"Pending","Check stale, repeated or incomplete decisions"}
+              else if chosen<>"" then
+                 if unverified then {"Pending","Assign all related rows or check identity"}
+                 else if List.First(own)<>k then {"Extra","Counted with " & List.First(own)}
+                 else if List.Count(opp)>0 then {"Matched","Confirmed with " & List.First(opp)}
+                 else if z[Strong] then {solitary,"Reviewer separated identities"}
+                 else {"Pending","Verify ID or email"}
+              else if count=0 then if z[Strong] then {solitary,"No counterpart"} else {"Pending","Verify ID or email"}
+              else if auto then {"Matched",if idSame then "ID plus corroboration" else "Unique email"}
+              else if sameSide then {"Pending","Possible repeat"}
+              else if not unopposed then {"Pending","Competing or held records"}
+              else if clash then {"Pending","Details differ"}
+              else {"Pending","Check identity"},
+            evidence = Text.Combine(List.FirstN(near,12),", ") & (if count>12 then " +"&Text.From(count-12) else "")
+        in {k,side,classified{0},z[Name],txt(z[ID]),evidence,classified{1},z[Issue],chosen,
+            z[Stamp],z[Organisation],z[Email]},
+    result = Table.FromRows(List.Transform(rows,compare),
+        type table [Ref=text,Side=text,Status=text,Name=text,ID=text,Candidates=text,Reason=text,
+            Issue=text,Person=text,Stamp=text,Organisation=text,Email=text])
+    in result
+in
+    run(Excel.CurrentWorkbook())

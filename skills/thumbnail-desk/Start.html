@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thumbnail Desk · LOHGIC LAB</title><style>*{box-sizing:border-box}
+:root{font:14px/1.42 "Segoe UI",Arial,sans-serif;color:#f6f6f8;--muted:#a8afbe;--ink:#131720;--bg:#1d222d;--line:#353c49;--sun:#ffda42;--violet:#c1b7ff;background:var(--ink);color-scheme:dark}
+body,h1,h2,h3,p{margin:0}body:has(dialog[open]){overflow:hidden}
+button,input,textarea,select{font:inherit;color:inherit;min-width:0}
+button,input:not([type=checkbox],[type=range],[type=color]),select,textarea{border-radius:8px;border:1px solid #414857;min-height:37px;background:#2b323f;padding:8px 12px}
+button{display:inline-flex;align-items:center;justify-content:center;line-height:1.3;gap:8px;font-weight:600;font-size:13.5px;cursor:pointer}
+button:hover{background:#3a4151}button:disabled{opacity:.43;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+.sun{font-weight:700;color:#1d1b12;background:var(--sun);border-color:var(--sun);padding:11px 17px}.sun:hover{background:#ffea88}
+input:not([type=checkbox],[type=range],[type=color]),select,textarea{width:100%;background:#131821;font-weight:400;border-color:#383f4e;color:#f4f5fc;font-size:14px}input[type=range]{width:100%;height:5px;display:block;cursor:pointer;accent-color:var(--sun);margin:12px 0 6px}input[type=checkbox]{width:16px;height:16px;accent-color:var(--sun);margin:0}
+input[type=color]{width:46px;height:28px;border:0;cursor:pointer;background:none;padding:0;vertical-align:middle}
+input[type=color]::-webkit-color-swatch-wrapper{padding:2px}input[type=color]::-webkit-color-swatch{border-radius:5px;border:1px solid #8886}
+textarea{resize:vertical;display:block;line-height:1.43}
+svg{width:18px;height:18px;stroke-width:1.8;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
+.wrap{width:min(1360px,95%);margin:auto}
+.row,.brand,.editor,.toolset,.tools,.tabs,.track{display:flex;align-items:center;gap:11px}
+.fill{flex:1}.wide{width:100%;margin-top:12px}.chip,.tag,.count{display:inline-grid;place-items:center;font-weight:650;background:#353c49;color:#e0e4ef;border-radius:6px;padding:4px 9px;font-size:12px}.chip{background:var(--sun);color:#19191a}
+header{background:#191e28;border-bottom:1px solid #313644}header .row{height:75px}.brand{font-size:23px;font-weight:720;letter-spacing:-.9px}#logo{width:40px;height:40px;stroke:none}.by{margin-left:11px;border-left:1px solid #3b4352;font-size:11px;color:#b5bdca;letter-spacing:1.8px;font-weight:670;padding:3px 18px}
+#export{gap:0}#export svg{margin-right:9px}#export span{margin-left:4px}#open{padding:11px 15px}
+.bare,.link,.close{border-color:transparent;background:transparent;padding:6px;color:var(--muted);min-height:30px}
+.link{color:var(--violet);font-size:13.5px}.bare:hover,.link:hover,.close:hover{background:#353c49;color:#fff}.close{font:22px/1 "Segoe UI";padding:2px 9px}
+.info{height:63px;color:#abb3c2;gap:10px;font-size:13px}#mediaName{color:#f8f9fc;max-width:33vw;font-size:16px;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}.dot{width:8px;height:8px;border-radius:50%;background:var(--sun);flex:none}
+#redo svg{transform:scaleX(-1)}#undo,#redo{padding:5px}#phone{font-size:13px;background:var(--bg);color:#e1e5ee}#phone:hover{background:#353c49}
+.editor{align-items:stretch;gap:15px}
+aside,.artboard,#variants{border-radius:15px;background:var(--bg);border:1px solid #313846;min-width:0;overflow:hidden}
+#lib{display:grid;grid-template-columns:81px minmax(0,1fr);width:26.4%;min-width:310px}
+.toolset{background:#191e27;align-items:stretch;flex-direction:column;gap:10px;padding:11px 5px;border-right:1px solid var(--line)}
+.toolset button{padding:12px 0 10px;flex-direction:column;gap:7px;font-size:11.5px;color:#b9c0d0;font-weight:540;background:transparent;border:0}
+.toolset svg{width:21px;height:21px;stroke-width:1.65}.toolset button:hover{background:#303747}.toolset button[aria-pressed=true]{color:var(--sun);background:#ffda4214;font-weight:650}
+.box{padding:18px 16px;min-width:0}
+h1{font-size:24px;letter-spacing:-.65px}h2{font-size:17px;letter-spacing:-.35px}h3{font-size:16px;margin-top:18px}
+p,.muted,small{color:var(--muted);font-size:13px;line-height:1.5}p{margin:8px 0 13px}
+#themes,#decor{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 10px;margin:20px 0}
+#themes button{padding:0;display:flex;flex-direction:column;font-size:11.5px;gap:7px;color:#d1d6df;letter-spacing:-.15px;line-height:1.25;border:0;background:none;font-weight:520;justify-content:flex-start}
+#themes canvas{display:block;width:100%;aspect-ratio:16/9;border-radius:6px}
+#themes button:hover canvas{outline:2px solid #929eb9;outline-offset:2px}
+#themes button[aria-pressed=true] canvas{outline:2px solid var(--sun);outline-offset:2px}
+#themes button[aria-pressed=true]{color:var(--sun);font-weight:640}
+#templateNote{margin-top:24px}#sample{font-size:13px;background:transparent;color:#ced4e4}#sample:hover{background:#303643}
+#decor button{flex-direction:column;gap:6px;height:74px}#decor b{font:25px/1 Arial;color:var(--sun)}#decor .badge{font-size:13px;font-weight:bold;background:var(--sun);color:#222;padding:4px 8px;border-radius:4px}
+#decor button[aria-pressed=true]{border-color:var(--sun)}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+.center{flex:1;min-width:0;display:flex;flex-direction:column;gap:15px}
+.artboard{display:flex;flex-direction:column;flex:1}
+.topLine,.track{padding:11px 18px;height:59px}.topLine strong{font-size:15px;letter-spacing:-.2px}#format{font-size:13px;font-weight:550;min-height:33px;padding:7px 11px}
+#stage{display:grid;place-items:center;position:relative;flex:1;min-height:clamp(300px,28.6vw,420px);overflow:hidden;background:radial-gradient(#303643 1px,transparent 1px) 0 0 / 15px 15px,#0e121a}
+#design{position:absolute;cursor:grab;box-shadow:0 5px 15px #0006;touch-action:none;max-width:calc(100% - 30px);max-height:calc(100% - 30px)}#design:active{cursor:grabbing}
+.track{min-height:46px;height:50px;color:var(--muted);font-size:13px}.track label{flex:none;gap:8px}.track select{width:115px;min-height:29px;padding:4px 7px;font-size:13px;background:#282e3a}
+#variants{padding:11px 17px 8px}#variants h2{font-size:16px}#versions,#triptych{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:12px 1px}
+.variant{background:#12161f;position:relative;padding:0;aspect-ratio:16/9;border:0;box-shadow:0 0 0 1px #343b49;min-height:0;width:100%}
+.variant canvas{max-height:100%;max-width:100%;border-radius:7px;position:absolute}
+.variant b{position:absolute;left:7px;bottom:7px;background:#10151ee0;border:1px solid #ffffff48;border-radius:5px;padding:2px 7px;font-size:12px;z-index:1}
+.variant:hover{outline:2px solid #98a1b8;outline-offset:2px}.variant[aria-pressed=true]{outline:2px solid var(--sun);outline-offset:2px}
+.variant[aria-pressed=true] b{background:var(--sun);color:#252112}
+.tools button{font-weight:500;font-size:12.5px}
+#panel{width:21.5%;min-width:245px}.tabs{gap:0;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;min-height:51px;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--muted);font-size:14px}
+.tabs button:hover{background:#262c38}.tabs button[aria-pressed=true]{color:var(--sun);border-color:var(--sun);background:#ffda4209}
+#panel .box{padding:18px 19px}
+label{font-weight:550;color:#d8dfeb;font-size:13.5px}label:not(.row){display:block}
+label:not(.row)>input:not([type=color],[type=range]),label:not(.row)>select,label+input,label+textarea,label+select{margin-top:6px}
+#headline{font-size:17px;font-weight:630;line-height:1.33;height:78px}#ideasLink{margin:5px 0 12px;padding-left:0}
+.field{margin:17px 0 0}.field output{color:#aab5ca;float:right;font-weight:420}label.check{line-height:22px}
+.colors{display:flex;gap:9px;margin:19px 0 7px}.colors label{flex:1}.colors input{display:block;width:100%;margin-top:5px;height:34px}
+.condensed{display:flex;justify-content:space-between;align-items:center;gap:8px}#issue{color:#ffcc9c;margin-top:9px;font-size:13px}
+footer{font-size:12.5px;color:var(--muted);padding:15px 4px 24px}
+dialog{border-radius:18px;background:#202630;color:white;width:min(94vw,550px);max-height:94dvh;border:1px solid #434955;padding:25px;box-shadow:0 20px 65px #0008}
+dialog::backdrop{background:#050710ac;backdrop-filter:blur(4px)}body:has(dialog[open]){overflow:hidden}dialog p{font-size:14px}
+.err{color:#ffb9a8;margin:9px 0}.err:empty{display:none}
+#frames{width:min(96vw,1020px)}#frames .row{gap:10px}#vname{overflow-wrap:anywhere}
+.rangeRow{align-items:end;margin:14px 0 18px}.rangeRow label{flex:1}.rangeRow .sun{padding:9px 15px}
+#frameTime,#range,#ideaRange{font-family:Consolas,monospace}.framePreview{display:grid;grid-template-columns:1.64fr 1fr;gap:22px;margin:12px 0 0}
+#still{background:#0f141d;border-radius:10px;display:grid;place-items:center;min-height:255px;position:relative;overflow:hidden}
+#still canvas{max-width:100%;max-height:100%;position:absolute}
+.side .row{margin-top:10px}.side .check{margin:13px 0 0}.side button{flex:1}.side p{margin:4px 0 10px}
+#scrub{margin:20px 0}#samples{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:11px}
+.sample{padding:3px;flex-direction:column;position:relative;gap:4px;background:#161c26;font:13px Consolas,monospace;border:1px solid #434b5a}
+.sample div{position:relative;aspect-ratio:16/8;width:100%;display:grid;place-items:center;background:#101620}
+.sample canvas{max-width:100%;max-height:100%;position:absolute;border-radius:5px}
+.sample[aria-pressed=true]{border-color:var(--sun);box-shadow:0 0 0 1px var(--sun);color:var(--sun)}.sample b{position:absolute;top:5px;left:5px;background:var(--sun);color:#111722;font:600 11px/1.4 "Segoe UI";padding:1px 5px;border-radius:4px}
+#highList{margin-bottom:15px}#highList button{display:block;text-align:left;width:100%;margin-top:6px}
+#ideas{width:min(94vw,760px)}#ideas small{font-size:12.5px}#ideas .row{flex-wrap:wrap}#mode{width:auto}#tname{margin:12px 0 6px;overflow-wrap:anywhere}
+#raw{min-height:120px;margin:0 0 12px}#ideaList{display:grid;gap:10px;margin-top:17px}.idea{text-align:left;justify-content:flex-start;gap:18px;padding:13px 16px}.idea>span:first-child{color:var(--sun);font-size:16px}.idea strong{display:block;font-size:18px;overflow-wrap:anywhere;line-height:1.28}.idea small{display:block;margin-top:4px}.idea:after{content:"→";font-size:20px;color:var(--sun);margin-left:auto}
+#compareBox{width:min(96vw,1270px);padding:26px 28px 34px}#triptych{gap:21px;margin-top:24px}
+#triptych .variant{overflow:hidden}#triptych .variant canvas{border-radius:6px}
+#triptych .chip{margin-right:9px}#triptych .row{margin-top:15px}#triptych .row strong{letter-spacing:-.2px}
+#mobile{width:min(94vw,398px)}#small{display:flex;flex-direction:column;align-items:center;gap:15px;max-height:64dvh;overflow:auto}
+#small canvas{max-width:100%;max-height:390px;border-radius:10px;object-fit:contain}
+#copies button{flex:1}#formats{display:grid;gap:8px;margin-bottom:16px}#formats button{justify-content:space-between}#formats button[aria-pressed=true]{border-color:var(--sun);color:var(--sun)}
+#save{width:min(94vw,965px)}.exportGrid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(230px,1fr);align-items:center;gap:24px;margin-top:23px}
+#final{background:#11151e;min-height:340px;display:grid;place-items:center;position:relative;border-radius:10px}
+#final canvas{max-width:100%;max-height:100%;position:absolute;border-radius:8px}
+.desc{min-width:0}#finalName{font-weight:650;font-size:18px}.desc label{margin-top:13px}.desc p{font-size:13px;margin:6px 0}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);max-width:94%;padding:13px 20px;border-radius:11px;color:#191b23;background:#f9f9fb;pointer-events:none;z-index:10;box-shadow:0 4px 22px #0005}
+[hidden]{display:none!important}
+@media(max-width:1200px){.wrap{width:97%}.editor{gap:9px}#lib{min-width:297px;grid-template-columns:76px minmax(0,1fr)}.box,#panel .box{padding:15px 12px}#templates button{font-size:11px}.center{gap:10px}#panel{min-width:227px}.topLine,.track{padding:10px 12px;gap:6px}.topLine strong{font-size:14px}#format svg{display:none}.brand{font-size:21px}#stage{min-height:34vw}}
+@media(max-width:987px){.wrap{width:95%}.editor{display:grid;grid-template-columns:minmax(0,1fr) 280px}.center{grid-row:1;grid-column:1}#panel{width:auto;grid-column:2;grid-row:1}#lib{grid-column:span 2;width:100%;display:flex;flex-direction:column;min-width:0}.toolset{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;border-bottom:1px solid var(--line);padding:6px}#themes{grid-template-columns:repeat(4,minmax(0,1fr))}#templateNote,#sample{margin:7px 0}.by{display:none}.brand{font-size:19px}#stage{min-height:40vw}#compareBox{width:95vw}.topLine strong{font-size:13px}.variant b{font-size:11px}#triptych .row{flex-wrap:wrap}.track{font-size:12px}.rangeRow{flex-wrap:wrap}.rangeRow label{min-width:200px}.side .row{gap:5px}.side .row button{padding:7px}.framePreview{grid-template-columns:minmax(0,1fr) minmax(220px,.85fr)}#samples{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:740px){.wrap{width:94%}.editor{display:flex;flex-direction:column}.center{order:1}#lib{order:2}#panel{order:3}.toolset{padding:4px}.toolset button{font-size:11px}.toolset svg{width:19px}header .row{height:64px;gap:6px}#logo{width:32px;height:32px}.brand{font-size:17px;gap:6px}#export,#open{font-size:12px;padding:9px}#help span,#export span,#mediaNote,#open svg,#export svg{display:none}#help{padding:2px}.topLine strong{font-size:14px}#themes{grid-template-columns:repeat(2,minmax(0,1fr))}#stage{min-height:56vw}#format{font-size:12px;padding:6px}.info{font-size:12px;gap:5px;height:53px}#mediaName{font-size:14px;max-width:35vw}#phone{font-size:12px;padding:6px}#phone svg,.info .dot{display:none}.row{gap:7px}.timeline .row{flex-wrap:wrap}#variants{padding:9px 12px 5px}#versions{gap:9px}#variants h2{font-size:15px}.variant b{bottom:3px;left:3px;padding:1px 4px}.exportGrid,.framePreview{grid-template-columns:minmax(0,1fr);gap:13px}.rangeRow label{flex-basis:100%}#triptych{display:flex;flex-direction:column}#samples{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}#still,#final{min-height:210px}#frameBasis{display:none}#frames .row{flex-wrap:wrap}#frames .rangeRow{gap:6px}#frames button{font-size:12px;padding:7px}#samples .sample{font-size:11px;padding:1px}dialog,#compareBox{padding:15px}h1{font-size:19px}#newVid{margin-left:auto}#frames .row:first-child .fill{display:none}#frames .close{margin-left:auto}#save .desc{padding-bottom:10px}.brand{white-space:nowrap}#toast{width:88%}footer{font-size:11px}}
+@media(max-width:438px){.brand{font-size:15px;letter-spacing:-.6px}#logo{width:26px;height:26px}#open,#export{padding:7px;font-size:11px}#help svg{width:16px}.toolset button{font-size:10px}.tag{display:none}#format{font-size:11px}#ideas .row{gap:5px}.info #mediaName{max-width:33vw}#undo,#redo{padding:2px}#versions{gap:6px}.topLine strong{font-size:13px}#frameTitle{font-size:16px}#newVid{font-size:11px}.framePreview{grid-template-columns:minmax(0,1fr)}#frames .row{gap:5px}#frames button{padding:6px;font-size:11px}.track{padding:8px}.track select{width:92px}.row.tools{gap:5px}#ideas .row .fill{display:none}#ideas button{padding:8px}#ideas #mode{width:100%}#ideas h1{flex:1}}
+@media(max-width:365px){.wrap{width:96%}.brand{font-size:14px;gap:3px}header .row{gap:3px}#open,#export{padding:6px;font-size:10.5px}.toolset{gap:1px}.topLine{padding:9px}.toolset button{font-size:9.5px}}
+</style></head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="i-media" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9" r="1.5"/><path d="m3.5 17 4-4 3 3 5-5 5 5"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect width="7" height="7" x="3" y="3" rx="1.2"/><rect width="7" height="7" x="14" y="3" rx="1.2"/><rect width="7" height="7" x="3" y="14" rx="1.2"/><rect width="7" height="7" x="14" y="14" rx="1.2"/></symbol>
+<symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4m-4 5h4m10-5h4m-4 5h4M10 9l4 3-4 3z"/></symbol>
+<symbol id="i-text" viewBox="0 0 24 24"><path d="M3 7V4h18v3m-9-3v16m-4 0h8"/></symbol>
+<symbol id="i-shape" viewBox="0 0 24 24"><path d="m12 2 5 8H7Z"/><rect x="3" y="14" width="7" height="7" rx="1"/><circle cx="17.5" cy="17.5" r="3.7"/></symbol>
+<symbol id="i-brand" viewBox="0 0 24 24"><path d="m12 3 8 3v6q0 5-8 9-8-4-8-9V6Z"/><path d="m8.5 11.5 2.5 2.5 4.5-5"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 19h2"/></symbol>
+<symbol id="i-format" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5m0 8v5h-5M8 21H3v-5"/><rect x="7" y="9" width="10" height="6" rx="1"/></symbol>
+<symbol id="i-undo" viewBox="0 0 24 24"><path d="M4 9h10a6 6 0 0 1 0 12H9M9 4 4 9l5 5"/></symbol>
+<symbol id="i-compare" viewBox="0 0 24 24"><rect x="2" y="5" width="8" height="14" rx="1.5"/><rect x="14" y="5" width="8" height="14" rx="1.5"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M10 4c1 6 2 8 8 9-6 1-7 2-8 8-1-6-2-7-8-8 6-1 7-3 8-9ZM19 2v6m-3-3h6"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5.4 1.8C13.7 12 12 12 12 14m0 2.8v.1"/></symbol>
+</svg>
+<header><div class="wrap row">
+<div class="brand"><svg id="logo" viewBox="0 0 80 80"><rect width="80" height="80" rx="20" fill="#ffda42"/><path fill="#17191f" d="M16 19Q16 15 20 15H60Q64 15 64 19V61Q64 65 60 65H20Q16 65 16 61Z"/><path fill="#ffda42" d="M22 53l11-14 7 8 9-14 9 13v12H22Z"/><circle cx="31" cy="29" r="6" fill="#ffda42"/></svg>Thumbnail Desk</div>
+<span class="by">LOHGIC LAB</span><span class="fill"></span>
+<button class="bare" id="help"><svg><use href="#i-help"/></svg><span>How to use</span></button>
+<button id="open"><svg><use href="#i-media"/></svg>Open media</button>
+<button class="sun" id="export"><svg><use href="#i-save"/></svg>Export<span> cover</span></button>
+</div></header>
+<main class="wrap">
+<div class="row info"><span class="dot"></span><strong id="mediaName">Café workshop</strong><span class="tag" id="demo">Example</span><span id="mediaNote"></span><span class="fill"></span>
+<button class="bare" id="undo" aria-label="Undo" title="Undo"><svg><use href="#i-undo"/></svg></button>
+<button class="bare" id="redo" aria-label="Redo" title="Redo"><svg><use href="#i-undo"/></svg></button>
+<button id="phone"><svg><use href="#i-phone"/></svg>Mobile preview</button>
+</div>
+<div class="editor">
+<aside id="lib">
+<div class="toolset">
+<button data-tool="templates" aria-pressed="true"><svg><use href="#i-grid"/></svg>Templates</button>
+<button id="openFrames"><svg><use href="#i-film"/></svg>Frames</button>
+<button id="openIdeas"><svg><use href="#i-spark"/></svg>Headlines</button>
+<button data-tool="graphics"><svg><use href="#i-shape"/></svg>Elements</button>
+<button data-tool="brand"><svg><use href="#i-brand"/></svg>Brand</button>
+</div>
+<section class="box" id="templates">
+<div class="row"><h2>Templates</h2><span class="fill"></span><span class="count">8</span></div>
+<div id="themes"></div>
+<div id="secondary" hidden><button class="wide" id="second">Add before image</button><button id="rmSecond" class="bare">Use original</button><p id="splitNote">Without a second image, the left side shows a muted version of your photo.</p></div>
+<p id="templateNote">Choose a layout for this design. Your other versions stay the same.</p><button class="wide" id="sample">Load example</button>
+</section>
+<section class="box" id="graphics" hidden><h2>Elements</h2><p>Pick a highlight for the active design.</p>
+<div id="decor"><button data-el="arrow"><b>↗</b>Arrow</button><button data-el="ring"><b>◯</b>Circle</button><button data-el="star"><b>★</b>Star</button><button data-el="badge"><b class="badge">NEW</b>Badge</button></div>
+<div id="decorOptions"></div>
+<button class="wide" id="none">Remove element</button>
+</section>
+<section class="box" id="brand" hidden>
+<h2>Brand</h2><p>Use your own logo and accent colour.</p>
+<button class="wide" id="addLogo">Add logo</button><div id="brandControls"></div>
+<button class="wide" id="rmLogo">Remove logo</button><hr>
+<label>Brand colour <input id="ink" type="color" value="#ffda42"></label>
+<button class="wide" id="paintOne">Apply colour</button>
+<button id="allBrand" class="wide">Brand all three</button><p>Copies this logo, its position and the brand colour to A, B and C.</p></section>
+</aside>
+<section class="center">
+<div class="artboard">
+<div class="row topLine"><span id="letter" class="chip">A</span><strong id="presetName"></strong><span class="fill"></span>
+<button id="format"><svg><use href="#i-format"/></svg><span id="shapeName"></span></button></div>
+<div id="stage"><canvas id="design" aria-label="Cover artwork"></canvas></div>
+<div class="row track"><label class="row">Drag<select id="drag" aria-label="Drag target"><option value="text">Headline</option><option value="photo">Image</option><option value="logo">Logo</option><option value="element">Element</option></select></label><span class="fill"></span><span id="sizeText"></span></div>
+</div>
+<div id="variants"><div class="row"><h2>Your designs</h2><span class="fill"></span><button id="compare" class="link"><svg><use href="#i-compare"/></svg>Compare all</button></div>
+<div id="versions"></div><div class="row tools"><button id="duplicate" class="bare">Copy to…</button><span class="fill"></span><button class="bare" id="reset">Reset layout</button></div>
+</div>
+</section>
+<aside id="panel">
+<div class="row tabs"><button data-section="type" aria-pressed="true"><svg><use href="#i-text"/></svg>Text</button><button data-section="image"><svg><use href="#i-media"/></svg>Image</button></div>
+<section class="box" id="type">
+<label for="headline">Headline</label><textarea id="headline" rows="3" maxlength="140" spellcheck="false" dir="auto"></textarea>
+<button id="ideasLink" class="link"><svg><use href="#i-spark"/></svg>Get headline ideas</button>
+<label for="label">Short label</label><input id="label" type="text" maxlength="40" dir="auto">
+<div id="typeControls"></div><div id="issue" hidden role="status"></div>
+</section>
+<section id="image" class="box" hidden>
+<div class="row"><h2>Image</h2><span class="fill"></span><button id="resetPhoto" class="bare">Reset</button></div>
+<button id="pickImage" class="wide">Replace this image</button>
+<button id="allPhoto" class="wide">Use image on all three</button><div id="photoControls"></div>
+<p>Use a gradient to improve contrast, or drag the image to move the crop.</p>
+</section>
+</aside>
+</div>
+<footer class="row"><span>Local editing · No uploads</span><span class="fill"></span><span>Export your designs before closing.</span></footer>
+</main>
+<input type="file" id="media" hidden><input type="file" id="textFile" hidden>
+<dialog id="frames" aria-labelledby="fh">
+<div class="row"><h1 id="fh">Choose a video frame</h1><span class="fill"></span><button id="newVid">Open video</button><button class="close" aria-label="Close">×</button></div>
+<p id="vname">Load a local MP4, MOV or WebM file. Use the full range for a finished Cut Desk video.</p>
+<div id="framesWork" hidden>
+<div class="row rangeRow"><label>Clip Finder range<input id="range" placeholder="00:10.0 → 00:39.5" autocomplete="off"></label>
+<button class="sun" id="scan">Scan range</button><button id="full">Full video</button><button id="highlights">Load full subtitles</button></div>
+<div id="highList" hidden></div>
+<div class="framePreview"><div id="still"></div><div class="side">
+<h2 id="frameTitle">Frame preview</h2><p id="why"></p>
+<label>Time in source<input id="frameTime" placeholder="00:10.000"></label>
+<div class="row"><button id="back" aria-label="Back one tenth of a second">−0.1s</button><button id="ahead" aria-label="Forward one tenth of a second">+0.1s</button><button id="goTime">Go</button></div>
+<label class="check row"><input id="allFrames" type="checkbox">Use on all three designs</label>
+<button id="useFrame" class="sun wide">Use frame</button>
+</div></div>
+<input aria-label="Scrub video" type="range" id="scrub" min="0" max="1" value="0">
+<div class="row"><strong id="frameCount"></strong><span class="fill"></span><span class="muted" id="frameBasis">Based on light, contrast and sharpness</span></div>
+<div id="samples"></div>
+</div><p class="err" id="frameError" role="alert"></p>
+</dialog>
+<dialog id="ideas" aria-labelledby="ih">
+<div class="row"><h1 id="ih">Headline ideas</h1><span class="fill"></span><button class="close" aria-label="Close">×</button></div>
+<p>Use a Shorts Desk script, SRT or VTT subtitles, or a timed Clip Finder handoff.</p>
+<div class="row"><button id="chooseText">Load text or captions</button><span class="fill"></span>
+<select id="mode" aria-label="Text timing"><option value="clip">Script or clip time</option><option value="source">Full source time</option></select></div>
+<div id="ideaRangeBox" hidden><label>Original clip range<input id="ideaRange" placeholder="00:10.0 → 00:39.5"></label></div>
+<div id="tname" class="muted"></div>
+<textarea id="raw" aria-label="Script or captions" rows="5" placeholder="Paste a script or timed captions here…" dir="auto"></textarea>
+<div class="row"><button id="suggest" class="sun"><svg><use href="#i-spark"/></svg>Find ideas</button><button id="clearText" class="bare">Clear</button><span class="fill"></span><small>Review the wording before export.</small></div>
+<p class="err" id="ideaError" role="alert"></p><div id="ideaList"></div>
+</dialog>
+<dialog id="compareBox" aria-labelledby="ch"><div class="row"><h1 id="ch">Compare designs</h1><span class="fill"></span><button class="close" aria-label="Close">×</button></div>
+<p>Check the headline, the subject and the contrast. Select a design to keep editing.</p><div id="triptych"></div></dialog>
+<dialog id="mobile" aria-labelledby="mh"><div class="row"><h1 id="mh">Mobile preview</h1><span class="fill"></span><button class="close" aria-label="Close">×</button></div>
+<p>Check the headline at a small size.</p><div id="small"></div></dialog>
+<dialog id="copyBox"><div class="row"><h1>Copy this design</h1><span class="fill"></span><button class="close" aria-label="Close">×</button></div><p>Replace the selected version with a copy of your current one. Undo restores the previous design.</p><div id="copies" class="row"></div></dialog>
+<dialog id="dimensions"><div class="row"><h1>Cover size</h1><span class="fill"></span><button class="close" aria-label="Close">×</button></div>
+<p>Resize this design and check the crop.</p><div id="formats"></div>
+<label class="row"><span>Custom</span><input type="number" aria-label="Custom width" id="width" min="96" max="4096"><span>×</span><input type="number" aria-label="Custom height" id="height" min="96" max="4096"></label>
+<p class="err" id="dimError" role="alert"></p><button class="sun wide" id="sizeApply">Apply size</button>
+</dialog>
+<dialog id="save" aria-labelledby="sh"><div class="row"><h1 id="sh">Export cover</h1><span class="fill"></span><button class="close" aria-label="Close">×</button></div>
+<div class="exportGrid"><div id="final"></div><div class="desc"><strong id="finalName"></strong><p id="finalSpec"></p>
+<label for="fileName">File name</label><input id="fileName" maxlength="95">
+<label for="fileType">Format</label><select id="fileType"><option value="png">PNG · Lossless</option><option value="jpeg">JPG · Smaller file</option></select>
+<p class="err" id="saveError" role="alert"></p><button id="download" class="sun wide"><svg><use href="#i-save"/></svg><span id="downloadText">Download PNG</span></button><p>Full resolution · No watermark</p></div></div>
+</dialog>
+<dialog id="guide"><div class="row"><h1>Using Thumbnail Desk</h1><span class="fill"></span><button class="close" aria-label="Close">×</button></div>
+<h3>1. Pick a frame</h3><p>Open an image or a local video. For a finished Cut Desk video, start at zero and scan the full clip. For the original recording, paste a timed Clip Finder range or load its full SRT or VTT and select a highlight. Scan samples ten moments. Use the slider or enter a time for another frame. Choose a clean source if the video already has captions over it.</p>
+<h3>2. Choose your words</h3><p>Load a TXT script, SRT, VTT or timed Clip Finder handoff in Headlines. Use Full source time only for subtitles timed against the original recording. Ideas use local text rules. Edit for meaning, brevity and accuracy. Use the assistant skill for more creative options.</p>
+<h3>3. Try three designs</h3><p>Choose a layout and set your text, image and accent. The drag menu lets you reposition items. Before &amp; After can use a second image. Add a logo under Brand and a shape under Elements. Use Copy to… to start another version from one you like.</p>
+<h3>4. Check and export</h3><p>Choose a size above the canvas. Compare all three or check a small preview. Download each design as PNG or JPG. Cover selection and publishing happen separately on your platform.</p><p>Work stays in this browser tab. Closing or reloading clears your edits. Desktop Chrome or Edge is recommended.</p>
+</dialog>
+<div role="status" id="toast" hidden></div>
+<script>const sampleScript="Why do your coffee photos look flat?\nIf the light comes from behind you, the shadows disappear.\nMove the cup next to a window and turn off the ceiling lights.\nNow put the window to your left and take the shot again.\nLook at the foam. Shadows along the bubbles bring out its texture.\nCompare the two photos side by side and keep the one where you can see those details.";
+(() => {
+  'use strict';
+  const clean = text => String(text ?? '').replace(/\r\n?/g, '\n');
+  // A word is one space-delimited spoken unit. For unspaced CJK text,
+  // count individual Han, kana and Hangul characters as an approximation.
+  const words = /[\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}\p{sc=Hangul}]\p{M}*|[^\s\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}\p{sc=Hangul}]+/gu;
+  function* units(text) {
+    for (const match of text.matchAll(words)) {
+      if (/[\p{L}\p{N}]/u.test(match[0])) yield match;
+    }
+  }
+
+  function count(text) {
+    let n = 0;
+    for (const _ of units(clean(text))) n++;
+    return n;
+  }
+
+  function make(text, seconds, wordsPerCue = 5) {
+    const src = clean(text).trim();
+    const tokens = [...units(src)];
+    if (!tokens.length) return [];
+    const total = Math.round(Number(seconds) * 1000);
+    const size = Number(wordsPerCue);
+    if (!Number.isSafeInteger(total) || total < 1) throw Error('Enter a positive duration in seconds.');
+    if (!Number.isSafeInteger(size) || size < 1) throw Error('Use a whole number of words per caption.');
+
+    // Slice at source offsets so punctuation and unspaced scripts survive.
+    const stops = tokens.map((word, i) => {
+      const end = word.index + word[0].length;
+      const next = tokens[i + 1]?.index ?? src.length;
+      const gap = src.slice(end, next);
+      const open = gap.search(/[“‘「『（【]/u);
+      const cut = open < 0 || !tokens[i + 1] ? next : end + open;
+      const tail = src.slice(word.index, cut).trim();
+      const strong = /[.!?…。！？][”’"'»」』)）\]]*$/.test(tail) || gap.includes('\n');
+      const soft = /[,;:、，；：—][”’"'»」』)）\]]*$/.test(tail);
+      return { cut, strong, soft };
+    });
+    const parts = [];
+    let from = 0, first = 0, weight = 0;
+    const carry = /^(?:the|a|an|my|your|their|its|our|his|her|these|those|and|or|but|to|of|in|into|on|with|for|at|from|by|if|when|than|as|this|that)$/i;
+    function beforeLink(i,n) {
+      if (size<4 || n<Math.floor(size/2) || n>=size || i+1>=tokens.length || !carry.test(tokens[i+1][0])) return false;
+      // Move a trailing connector and its article into the following phrase.
+      const limit=i+size-n;
+      if (limit>=tokens.length-1) return false;
+      for (let j=i+1;j<=limit;j++) {
+        if (stops[j].strong || stops[j].soft) return false;
+        if (!carry.test(tokens[j][0]) && !((j===limit) && stops[j+1]?.strong)) return false;
+      }
+      return true;
+    }
+    stops.forEach(({ cut, strong, soft }, i) => {
+      const n = i + 1 - first;
+      const last = i === stops.length - 1;
+      // If the next word would sit alone, move one word into that cue.
+      const balance = size >= 3 && n === size - 1 && (i + 3 === stops.length || stops[i + 2]?.strong) && !stops[i + 1]?.strong && !carry.test(tokens[i][0]);
+      if (!last && !strong && !(soft && n >= size / 2) && n < size && !balance && !beforeLink(i,n)) return;
+      weight += n + (strong ? 0.55 : soft ? 0.25 : 0);
+      parts.push({ text: src.slice(from, cut).trim().replace(/\s+/g, ' '), weight });
+      from = cut;
+      first = i + 1;
+    });
+    if (total < parts.length) throw Error('Allow at least one millisecond per caption.');
+    let end = 0;
+    return parts.map((part, i) => {
+      const start = end;
+      const latest = total - (parts.length - 1 - i);
+      end = Math.min(latest, Math.max(start + 1, Math.round(total * (part.weight / weight))));
+      return { start, end, text: part.text };
+    });
+  }
+
+  const pad = (n, length = 2) => String(n).padStart(length, '0');
+  function format(ms) {
+    if (!Number.isSafeInteger(ms) || ms < 0) return '';
+    return pad(Math.floor(ms / 3600000)) + ':' + pad(Math.floor(ms / 60000) % 60) + ':' +
+      pad(Math.floor(ms / 1000) % 60) + '.' + pad(ms % 1000, 3);
+  }
+
+  function toMs(time) {
+    const m = /^(?:(\d{2,}):)?([0-5]\d):([0-5]\d)[.,](\d{3})$/.exec(String(time).trim());
+    if (!m) return NaN;
+    const ms = Number(m[1] || 0) * 3600000 + Number(m[2]) * 60000 + Number(m[3]) * 1000 + Number(m[4]);
+    return Number.isSafeInteger(ms) ? ms : NaN;
+  }
+
+  function validate(cues) {
+    if (!Array.isArray(cues) || !cues.length) return [{ index: 0, message: 'Add at least one caption.' }];
+    const issues = [];
+    let latestEnd = 0;
+    for (let index = 0; index < cues.length; index++) {
+      const add = message => issues.push({ index, message });
+      const { start, end, text } = cues[index] ?? {};
+      if (typeof text !== 'string' || !text.trim()) add('Enter some caption text.');
+      else if (text.includes('\0') || /\n[ \t]*\n/.test(clean(text).trim())) add('Remove blank lines and null characters inside the caption.');
+      if (![start, end].every(t => Number.isSafeInteger(t) && t >= 0)) {
+        add('Use a valid time like 00:00:02.500.');
+        continue;
+      }
+      if (end <= start) add('End time must be after start time.');
+      if (start < latestEnd) add('This caption overlaps or comes before an earlier caption.');
+      latestEnd = Math.max(latestEnd, end);
+    }
+    return issues;
+  }
+
+  // Keep captions as plain text. Never interpret subtitle markup as HTML.
+  const decode = s => s.replace(/&(?:amp|lt|gt|nbsp);/g, entity =>
+    ({ '&amp;': '&', '&lt;': '<', '&gt;': '>', '&nbsp;': '\u00a0' })[entity]);
+  const encode = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  function parse(text) {
+    const src = clean(text).trim();
+    const vtt = /^WEBVTT(?:[ \t]|\n|$)/.test(src);
+    const blocks = src.split(/\n[ \t]*\n(?:[ \t]*\n)*/);
+    const cues = [];
+    for (let i = 0; i < blocks.length; i++) {
+      const block = blocks[i].trim();
+      if (vtt && !i) {
+        if (block.includes('-->')) throw Error('Add a blank line after the WEBVTT header.');
+        continue;
+      }
+      if (vtt && /^(?:NOTE|STYLE|REGION)(?:\s|$)/.test(block)) continue;
+      const lines = block.split('\n');
+      if (!lines[0].includes('-->') && (vtt || /^\d+$/.test(lines[0].trim()))) lines.shift();
+      const timing = /^(\S+)[ \t]+-->[ \t]+(\S+)(.*)$/.exec(lines.shift()?.trim() || '');
+      const start = toMs(timing?.[1]), end = toMs(timing?.[2]);
+      const settings = timing?.[3].trim();
+      if (!Number.isFinite(start) || !Number.isFinite(end) ||
+          (settings && (!vtt || !settings.split(/\s+/).every(s => /^(?:align|line|position|size|vertical|region):\S+$/.test(s))))) {
+        throw Error('Invalid timestamp in block ' + (i + 1) + '. Use 00:00:01.000 --> 00:00:03.000.');
+      }
+      if (lines.some(line => line.includes('-->'))) throw Error('Check for a missing blank line between captions in block ' + (i + 1) + '.');
+      const body = lines.join('\n').trim();
+      if (!body || body.includes('\0')) throw Error('Missing or invalid caption text in block ' + (i + 1) + '.');
+      cues.push({ start, end, text: decode(body) });
+    }
+    if (!cues.length) throw Error('No captions found. Choose an SRT or WebVTT file.');
+    return cues;
+  }
+
+  function exportText(cues, type) {
+    const issue = validate(cues)[0];
+    if (issue) throw Error('Caption ' + (issue.index + 1) + ' — ' + issue.message);
+    if (type !== 'srt' && type !== 'vtt') throw Error('Choose SRT or WebVTT.');
+    const srt = type === 'srt';
+    const stamp = ms => srt ? format(ms).replace('.', ',') : format(ms);
+    return (srt ? '' : 'WEBVTT\n\n') + cues.map(({ start, end, text }, index) =>
+      (srt ? (index + 1) + '\n' : '') + stamp(start) + ' --> ' + stamp(end) + '\n' +
+      encode(clean(text).trim())).join('\n\n') + '\n';
+  }
+
+  globalThis.Desk = { count, make, format, toMs, validate, parse, exportText };
+})();
+
+;
+(() => {
+  'use strict';
+  const { count, parse: parseSubtitles, validate } = globalThis.Desk;
+  const meta = new WeakMap();
+  const question = /[?？؟]/u;
+  const openQuestion = /[?？؟][”’"'»」』】)）\]]*$/u;
+  const closed = /[.!?…।。！？؟][”’"'»」』】)）\]]*$/u;
+  const unfinished = /[,;:—，、：；\-…]$|\b(?:the|that|than|and|or|if|in|but|because|unless|as|to|by|of|with|without|until|before|while|so|when|whether|here’s|here's)$/iu;
+  const qualifies = /^(?:[a-zÀ-ž ]{1,22}:\s*)?["“'‘(\- ]*(?:(?:but|except|unless|however|although|otherwise|whereas|provided|only|instead|yet|until|despite|including|especially|assuming|even if|as long as|for example|for instance|in fact|in other words|that said|the catch|the exception|the caveat|one exception|one caveat|and only|(?:this|it|that) (?:only|works only|doesn|won|does not|will not)|if (?:not|so)|beware|avoid|never|don['’]t|do not|actually|to clarify|subject to|which|because)\b|但是|然而|可是|除非|只有|否则|否則|不過|不过|ただし|しかし|하지만|다만)/iu;
+  const intro = /^(?:hey (?:guys|folks|everyone)|welcome (?:to|back)|thanks? for (?:joining|watching|listening)|thank you for (?:watching|listening|joining)|please subscribe|like and subscribe|hit (?:the|that) (?:like|subscribe)|before we (?:begin|start)|in (?:this|today['’]s) (?:episode|video)|see you next|let['’]s get started)\b/iu;
+  const weakStart = /^(?:and|so|then|next|also|this|it|that|these|they|he|she|we just|the second|the third|secondly|lastly|finally|in conclusion|in short|as [iw]e? (?:said|mentioned))\b/iu;
+  const action = /\b(?:start|stop|change|choose|adjust|check|keep|try|hold|set|move|turn|open|record|test|place|write|remove|add|save|compare|use|switch|make|cut|put|show|create|look|measure|replace|tap|click|find|listen|pick|select|read|take|print|ask|watch|install|press|drag|drop|paste|share|build|bring|avoid)\b|选择|選擇|按下|點擊|点击|打开|打開|設定|设置|試試|试试|調整|调整|检查|檢查|開始|开始|使う|を押|클릭/iu;
+  const hook = /^(?:(?:how|why|what|when|where|want|ever|which|most|try|stop|imagine|before|here['’]s|the (?:best|trick|easiest|fastest|biggest)|did you|have you|can you|if you|a common)\b|如何|为什么|為什麼|怎麼|怎么|想要|なぜ|どう|왜)/iu;
+  const payoff = /\b(?:result|instead|now|finally|because|so that|means|works|difference|that['’]s|notice|watch|compare|better|improve|before and after|you['’]ll|you (?:get|can|should|will)|saves?|solves?)\b|所以|因此|比较|比較|结果|結果|这样|這樣|すると|따라서/iu;
+  const number = /\p{N}/u;
+  const trim = value => value.replace(/\s+/gu, ' ').trim();
+  const meaningful = s => /[\p{L}\p{N}]/u.test(s);
+
+  function parseMarkers(lines) {
+    const units = [];
+    for (let i=0;i<lines.length;i++) {
+      const line=lines[i].trim();
+      if (!line) continue;
+      const m = /^(\[)?(\d+):(\d{2})(?::(\d{2}))?(?:[.,](\d{1,3}))?(\])?(.*)$/u.exec(line);
+      if (!m) {
+        if (!units.length || /^\[?\d+:\d/u.test(line)) throw Error('Check the timestamp on line '+(i+1)+'. Use [00:12] or 0:12 followed by the text.');
+        units.at(-1).text += (units.at(-1).text?'\n':'') + line;
+        continue;
+      }
+      const [_,open,a,b,c,fraction='',close,suffix] = m;
+      const body=suffix.replace(/^\s*(?:[-–—:]\s+)?/u,'').trim();
+      const ms=((c==null?0:+a)*3600+(c==null?+a:+b)*60+Number(c??b))*1000 + Number(fraction.padEnd(3,'0'));
+      if (!!open!==!!close || !close&&suffix&&!/^(?:[\s–—-]|:\s)/u.test(suffix) || +b>59 || +c>59 || !Number.isSafeInteger(ms))
+        throw Error('Invalid timestamp on line '+(i+1)+'. Check the brackets, minutes and seconds.');
+      if (units.length) {
+        const prev=units.at(-1);
+        if (!prev.text) throw Error('Add the missing text before line '+(i+1)+'.');
+        if (ms<=prev.start) throw Error('Timestamps must increase. Check line '+(i+1)+'.');
+        // A boundary is the next supplied start, not a measured speech end.
+        prev.end=ms;
+      }
+      units.push({start:ms,end:null,text:body});
+    }
+    if (!units.at(-1)?.text) throw Error('Add the transcript after the last timestamp.');
+    return units;
+  }
+
+  function parsePlain(raw) {
+    const units=[];
+    let gap='';
+    const stop=/[.!?…。！？؟।]+[”’"'»」』】)）\]]*(?=\s|$|[\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}\p{sc=Hangul}「『“‘])/gu;
+    for(const row of raw.split('\n')) {
+      let left=0;
+      function emit(end) {
+        const part=row.slice(left,end),text=part.trim();
+        if(!text){gap+=part;left=end;return}
+        gap+=part.slice(0,part.indexOf(text));
+        const u={text,start:null,end:null};
+        meta.set(u,{gap,paragraph:/\n[ \t]*\n/u.test(gap)});
+        units.push(u);
+        gap=part.slice(part.trimEnd().length);
+        left=end;
+      }
+      for(const m of row.matchAll(stop)) {
+        const end=m.index+m[0].length;
+        if(m[0]==='.' && /\b(?:Mr|Mrs|Ms|Dr|Prof|Sr|Jr|St|vs|e\.g|i\.e|[A-Z])\.$/u.test(row.slice(Math.max(0,end-8),end)) && row.slice(end).trim()) continue;
+        emit(end);
+      }
+      emit(row.length);gap+='\n';
+    }
+    return units;
+  }
+
+  function parse(rawString) {
+    const raw=String(rawString??'').replace(/\r\n?/g,'\n').trim();
+    if(!raw)throw Error('Paste a transcript or choose a TXT, SRT or WebVTT file.');
+    if(raw.includes('\0'))throw Error('Use a UTF-8 text file, not audio or video.');
+    let kind,units;
+    const stamp=/^[ \t]*\[?\d+:\d/mu;
+    const timing=/^[ \t]*(?:\S+[ \t]*-->|\d+:\d{2}(?::\d{2})?(?:[.,]\d+)?[ \t]*[-–—=]+>?[ \t]*\d+:\d{2})/mu;
+    if(/^WEBVTT(?:\s|$)/u.test(raw)||timing.test(raw)){
+      kind='timed';units=parseSubtitles(raw);
+      const issue=validate(units)[0];
+      if(issue)throw Error('Caption '+(issue.index+1)+' — '+issue.message);
+    }else if(stamp.test(raw)){
+      kind='markers';units=parseMarkers(raw.split('\n'));
+    }else{
+      kind='plain';units=parsePlain(raw);
+    }
+    if(!units.some(u=>meaningful(u.text)))throw Error('Add some spoken words to the transcript.');
+    return {kind,units};
+  }
+
+  function check(doc,wpm) {
+    if(!Array.isArray(doc?.units)||!doc.units.length)throw Error('Load a transcript first.');
+    if(!Number.isFinite(+wpm)||+wpm<=0)throw Error('Choose a positive speaking rate.');
+  }
+  function titleFor(raw) {
+    const line=trim(raw).replace(/^(?:speaker\s+\d+|host|guest|presenter):\s*/iu,'');
+    const sentence=line.match(/^.*?(?:[?？。！!؟]|\.(?=[”’"'»」』】)）\]]*(?:\s|$)))[”’"'»」』】)）\]]*/u)?.[0]||line;
+    const head=Array.from(sentence);
+    if(head.length<=58)return sentence;
+    const prefix=head.slice(0,55).join('');
+    const at=prefix.lastIndexOf(' ');
+    return (at>25?prefix.slice(0,at):prefix).replace(/[,;:—–-]+$/,'')+'…';
+  }
+  function visualFor(text){
+    if(/\b(?:grid|overhead|top[- ]down)\b/iu.test(text)&&/\b(?:shots?|camera|photos?|frame)\b/iu.test(text))return 'Overlay a grid on the shot and zoom in to check the alignment.';
+    if(/\b(?:dark background|backlit|backlight|backlighting)\b/iu.test(text))return 'Show how the subject stands out as you change the lighting or background.';
+    if(/\b(?:light|lights|lighting|shadows?|photo|camera|window|lens|exposure|flash)\b|拍照|光线|光線|照片/iu.test(text))return 'Show the setup, then compare the two shots side by side.';
+    if(/\b(?:audio|sound|microphones?|mic|echo|noise|volume|speaker|reverb)\b/iu.test(text))return 'Show the recording setup and pair the sound change with a waveform.';
+    if(/\b(?:click|tap|browser|button|screen|cursor|file|settings|app|menu|download|export|captions?|paste)\b|点击|點擊|按鈕|按钮/iu.test(text))return 'Use a screen recording and highlight the control as it is mentioned.';
+    if(/\b(?:steps?|first|second|third|lastly|finally)\b|步骤|首先|最后|最後/iu.test(text))return 'Reveal each step as a numbered label alongside the demonstration.';
+    if(number.test(text))return 'Put the exact figure on screen with its unit and any conditions.';
+    if(question.test(text))return 'Open on the question, then cut to the example as the answer begins.';
+    if(action.test(text))return 'Cut from the starting point to a close-up of the action, then show the result.';
+    return 'Keep the speaker in view and highlight a short phrase from the excerpt.';
+  }
+  function reasonFor(text) {
+    const lead=titleFor(text);
+    if(question.test(lead)&&action.test(text))return 'A question leads into a practical step.';
+    if(question.test(lead))return 'The opening question gives the viewer a reason to listen.';
+    if(action.test(text)&&number.test(text))return 'Includes an action and a specific figure to show on screen.';
+    if(action.test(text)&&payoff.test(text))return 'Combines a practical step with an outcome or explanation.';
+    if(action.test(text))return 'A practical action gives the viewer something to try.';
+    if(number.test(text))return 'Includes a concrete figure worth checking against the recording.';
+    return 'A continuous excerpt. Check the surrounding context before cutting.';
+  }
+
+  function span(head,tail,words,wpm) {
+    if(tail.end!==null)return (tail.end-head.start)/1000;
+    if(head.start===null)return words*60/wpm;
+    // The last marker gives us a known elapsed span but no end.
+    return (tail.start-head.start)/1000+count(tail.text)*60/wpm;
+  }
+
+  function clip(doc,first,last,wpm=150) {
+    check(doc,wpm);
+    if(!Number.isInteger(first)||!Number.isInteger(last)||first<0||last<first||last>=doc.units.length)throw Error('Choose a valid first and last line in source order.');
+    const units=doc.units.slice(first,last+1);
+    const start=units[0].start,end=units.at(-1).end;
+    const text=units.map((u,k)=>(k===0?'':doc.kind==='plain'?meta.get(u)?.gap??' ':'\n')+u.text).join('');
+    const words=count(text);
+    const seconds=Math.round(span(units[0],units.at(-1),words,wpm)*1000)/1000;
+    const cues=doc.kind==='timed'?units.map(u=>({text:u.text,start:u.start-start,end:u.end-start})):[];
+    return {first,last,text,start,end,seconds,words,reason:reasonFor(text),title:titleFor(text),visual:visualFor(text),cues};
+  }
+
+  function recommend(doc,targetSeconds,wpm=150) {
+    check(doc,wpm);const target=+targetSeconds;
+    if(!Number.isFinite(target)||target<=0)throw Error('Choose a positive target length.');
+    const us=doc.units,n=us.length;
+    const features=us.map((u,i)=>{
+      const text=trim(u.text),prev=us[i-1];
+      const gap=prev&&prev.end!==null?(u.start-prev.end)/1000:0;
+      return {words:count(text),ask:question.test(text),open:openQuestion.test(text),strong:hook.test(text),step:action.test(text),fact:number.test(text),result:payoff.test(text),closed:closed.test(text),dependent:qualifies.test(text),weak:weakStart.test(text),filler:intro.test(text),gap,paragraph:meta.get(u)?.paragraph||false};
+    });
+    const punctuated=features.filter(f=>f.closed).length>=n*.15;
+    // Cues can split a single sentence. Join its fragments and keep an
+    // exception with the statement it qualifies, even if it exceeds target.
+    const cuts=[0];
+    for(let i=1;i<n;i++) {
+      const f=features[i],prev=features[i-1];
+      if(f.dependent||unfinished.test(us[i-1].text)||!f.words||!prev.words)continue;
+      if(prev.open&&!f.ask&&!f.paragraph&&f.gap<3&&!f.filler)continue;
+      if(doc.kind==='timed'&&punctuated&&!prev.closed&&f.gap<1.25)continue;
+      cuts.push(i);
+    }
+    cuts.push(n);
+    const prefix=[0],actions=[0],facts=[0],results=[0],fillers=[0],silences=[0];
+    for(const f of features){
+      prefix.push(prefix.at(-1)+f.words);actions.push(actions.at(-1)+f.step);facts.push(facts.at(-1)+f.fact);
+      results.push(results.at(-1)+f.result);fillers.push(fillers.at(-1)+f.filler);silences.push(silences.at(-1)+f.gap);
+    }
+    const chosen=[],seen=new Set();
+    const duration=(i,j)=>span(us[i],us[j-1],prefix[j]-prefix[i],wpm);
+    function consider(i,j,best) {
+      const head=features[i],tail=features[j-1],next=features[j];
+      const words=prefix[j]-prefix[i],seconds=duration(i,j);
+      if(!words||seconds<=0||chosen.length&&(seconds<Math.min(7,target*.38)||words<Math.min(8,target*wpm/150)))return best;
+      const ratio=seconds/target;
+      const fit=8-Math.max(0,.85-ratio)*14-Math.max(0,ratio-1)*16;
+      const score=fit+(head.ask?2.6:head.strong?1.7:head.step?1:0)+(head.paragraph||head.gap>=1?1:0)
+        -(head.weak?1.4:0)-(head.dependent?3:0)-(head.filler?4:0)
+        +(tail.closed?1:0)+(next?.paragraph||next?.gap>=1||!next?1:0)-(tail.open?2:0)
+        +(actions[j]>actions[i]?1.5:0)+(facts[j]>facts[i]?1.2:0)+(results[j]>results[i]?1.5:0)
+        -Math.min(6,(fillers[j]-fillers[i])*2.5)-Math.min(8,(silences[j]-silences[i+1])*.36)
+        -(next?.dependent?3:0)-(next?.weak?1.6:0);
+      if((best&&score<=best.score)||(chosen.length&&score<3))return best;
+      return {score,i,j};
+    }
+    // Keep scans bounded for long input. Downsample candidate ends only
+    // when dozens of very short unpunctuated cues fit the target.
+    for(let pick=0;pick<3;pick++){
+      let best=null;
+      for(let a=0;a<cuts.length-1;a++){
+        const i=cuts[a];
+        if(chosen.some(c=>i>=c.first&&i<=c.last))continue;
+        const firstLine=trim(us[i].text).toLowerCase();
+        if(seen.has(firstLine)&&firstLine.length>15)continue;
+        let end=n;
+        for(const c of chosen)if(c.first>i)end=Math.min(end,c.first);
+        let lo=a+1,hi=cuts.length;
+        while(lo<hi){
+          const mid=(lo+hi)>>1,j=cuts[mid];
+          if(j<=end&&duration(i,j)<=target*1.32)lo=mid+1;else hi=mid;
+        }
+        const last=Math.max(a+1,lo-1);
+        const step=Math.max(1,Math.floor((last-a)/45));
+        for(let b=last;b>a;b-=step){
+          const j=cuts[b];
+          if(j<=end)best=consider(i,j,best);
+        }
+      }
+      if(!best)break;
+      const c=clip(doc,best.i,best.j-1,wpm);
+      chosen.push(c);seen.add(trim(us[best.i].text).toLowerCase());
+    }
+    return chosen;
+  }
+  globalThis.Finder={parse,clip,recommend};
+})();
+
+;
+(() => {
+  'use strict';
+  const { Desk, Finder } = globalThis;
+  const badRange = 'Paste one Clip Finder range, for example 00:10.0 → 00:39.5.';
+
+  function checkRange(start, end) {
+    if (![start, end].every(n => Number.isSafeInteger(n) && n >= 0)) throw Error(badRange);
+    if (end <= start) throw Error('Choose an end time after the start time.');
+  }
+  function stamp(raw) {
+    const m = /^(?:(\d+):)?([0-5]?\d):([0-5]\d)(?:[.,](\d{1,3}))?$/.exec(raw);
+    if (!m) throw Error(badRange);
+    return Desk.toMs((m[1] || '0').padStart(2, '0') + ':' + m[2].padStart(2, '0') +
+      ':' + m[3] + '.' + (m[4] || '').padEnd(3, '0'));
+  }
+  function parseRange(text) {
+    const raw = String(text ?? '').trim();
+    // Restrict the search to one pasted selection, including its title and rank.
+    const tokens = [...raw.matchAll(/(?<![\d:])\d+(?::\d+)+(?:[.,]\d+)?/g)];
+    const pairs = tokens.slice(1).flatMap((right, i) => {
+      const left = tokens[i];
+      const between = raw.slice(left.index + left[0].length, right.index).trim();
+      return /^(?:→|⟶|--?>|[-–—]|to)$/i.test(between) ? [[left, right]] : [];
+    });
+    if (pairs.length !== 1) throw Error(badRange);
+    const [a, b] = pairs[0];
+    if (/[-−.,:]/.test(raw.charAt(a.index - 1)) ||
+        /^[.,:]\d/.test(raw.slice(b.index + b[0].length))) throw Error(badRange);
+    // In a card's textContent, the rank badge can be joined to the first time.
+    const card = /^\s*·\s*(?:≈\s*)?\d+(?:\.\d+)?s/.test(raw.slice(b.index + b[0].length));
+    const left = card ? a[0].replace(/^0[123](?=\d\d:)/, '') : a[0];
+    const start = stamp(left), end = stamp(b[0]);
+    checkRange(start, end);
+    return { start, end };
+  }
+
+  function suggestions(raw, seconds = 30) {
+    const doc = Finder.parse(raw);
+    if (doc.kind !== 'timed') throw Error('Load the original SRT or WebVTT subtitles to find timed clips.');
+    const picks = Finder.recommend(doc, seconds);
+    if (!picks.length) throw Error('No readable clips found. Check the subtitle text.');
+    return picks.map(({ start, end, title, text, cues }) => ({ start, end, title, text, cues }));
+  }
+
+  function checkCues(cues) {
+    const issue = Desk.validate(cues)[0];
+    if (issue) throw Error('Caption ' + (issue.index + 1) + ' — ' + issue.message);
+  }
+  function captions(raw, mode, start, end) {
+    checkRange(start, end);
+    if (mode !== 'clip' && mode !== 'source') throw Error('Choose clip or source timing for captions.');
+    const cues = Desk.parse(raw);
+    checkCues(cues);
+    const offset = mode === 'source' ? start : 0;
+    const length = end - start;
+    const clipped = [];
+    for (const cue of cues) {
+      const a = Math.max(0, cue.start - offset), b = Math.min(length, cue.end - offset);
+      if (b > a) clipped.push({ start: a, end: b, text: cue.text });
+    }
+    if (!clipped.length) throw Error('No captions fall in this cut. Check the range and choose clip or source timing.');
+    return clipped;
+  }
+
+  // Clip Finder 1.0 stores a JSON payload at the end of its portable HTML.
+  // Read only that payload as inert data. Its times are relative to the clip.
+  function handoff(html) {
+    const raw = String(html ?? '');
+    const bad = 'Choose a timed HTML file from Clip Finder’s Save handoff button, or import SRT or VTT.';
+    const marker = '<script>(function preloadClip(data) {';
+    const pos = raw.indexOf(marker);
+    if (pos < 0 || pos !== raw.lastIndexOf(marker)) throw Error(bad);
+    const tail = /\n[ \t]*\}\)\((\{"text":[^\r\n]+)\);<\/script>\s*<\/body>\s*<\/html>\s*$/i.exec(raw.slice(pos));
+    if (!tail) throw Error(bad);
+    let payload;
+    try { payload = JSON.parse(tail[1]); } catch { throw Error(bad); }
+    const { text, subtitles } = payload;
+    if (typeof text !== 'string' || !Array.isArray(subtitles)) throw Error(bad);
+    if (!subtitles.length) throw Error('This handoff has no timed captions. Export SRT or VTT in Shorts Desk first.');
+    checkCues(subtitles);
+    if (subtitles[0].start !== 0 || subtitles.map(c => c.text).join('\n') !== text) throw Error(bad);
+    const cues = subtitles.map(({ start, end, text }) => ({ start, end, text }));
+    return { text, cues };
+  }
+  globalThis.CutData = { parseRange, suggestions, captions, handoff };
+})();
+
+;
+(() => {
+  'use strict';
+
+  // Headline suggestions use only text from the selected clip. HTML handoffs
+  // supply inert JSON. Imported markup is never evaluated or added to the DOM.
+  const { Desk, CutData } = globalThis;
+  const clean = s => s.replace(/\s+/gu, ' ').trim();
+  const letters = /[\p{L}\p{N}]/u;
+  const title = s => s.replace(/^\p{Ll}/u, c => c.toUpperCase());
+  const action = /^(?:add|adjust|align|avoid|balance|bring|build|capture|change|check|choose|close|compare|compose|create|crop|cut|design|discover|do|draw|edit|export|find|fix|focus|frame|get|give|grab|grow|hold|import|improve|install|keep|learn|light|line|load|look|make|measure|mix|move|open|pick|place|plan|practice|print|put|read|record|reduce|remove|replace|run|save|select|set|shoot|show|simplify|skip|spot|start|stop|switch|take|tap|teach|test|time|track|trim|try|turn|understand|unlock|use|watch|write|zoom)\b/i;
+  const dependent = /^(?:and|but|or|then|so|which one|he|she|it|they|we|now|this|that|these|those|there|what i|we're|i'll|i'm|first of all|as i|if|since|when you|for example|here we)\b/i;
+  const filler = /^(?:welcome|thanks|thank you|subscribe|please subscribe|hey|hi|hello|good morning|like and share|so yeah|let's get started|all right|today we're|in (?:this|today's) (?:lesson|video|episode))\b/i;
+  const ending = /\b(?:the|a|an|your|their|my|our|its|to|for|in|with|of|and|but|because|by|than|or|then|that|a few|this|these|those|if|when|is|are|was|you|we|it|them|there|here)$/i;
+  const risky = /\b(?:not|n't|only|unless|except|instead|although|might|may|could|never|without|don't|can't|won't|but|when|if|avoid|before|after|until|provided)\b/i;
+  function headlines(text) {
+    // Keep the parser linear for long talks, with bounded candidate scoring.
+    const excerpt=text.slice(0,120000);
+    const source=clean(excerpt);
+    if (!letters.test(source)) throw Error('Add a few words from the clip first.');
+    // Reassemble sentence fragments split across subtitle lines. For a script
+    // with no punctuation, keep its line breaks as candidate boundaries.
+    const sections = (/[?!…。！？؟।]|\.(?:\s|$)/u.test(source)
+      ? source.split(/(?<=[?!…。！？؟।])\s*|(?<=\.)\s+/u)
+      : excerpt.split(/\n+/u)).filter(Boolean).slice(0, 1400);
+    const candidates = [];
+    function add(headline, reason, weight, index, kind) {
+      const s = clean(headline).replace(/^[“"‘’«•–—\s]+|[”"’»\s.。,，:;–—]+$/gu, '');
+      const n = Array.from(s).length;
+      if (n > 53 || !letters.test(s) || ending.test(s) || /[=+|<>{}]/u.test(s)) return;
+      const count = s.split(/\s+/u).length;
+      if (count > 10 || count === 1 && n < 5 && !/[^\x00-\x7F]/u.test(s)) return;
+      const score = weight + (n <= 32 ? 6 : n <= 41 ? 2 : -3) + (count >= 3 && count <= 7 ? 4 : 0)
+        - (dependent.test(s) ? 10 : 0) - (filler.test(s) ? 25 : 0) - Math.min(10, index * .6);
+      const key = s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+      const topics=key.split(' ').filter(w=>w.length>=4&&!/^(?:your|they|some|with|from|that|this|their|when|more)$/.test(w));
+      candidates.push({ headline: title(s), reason, score, index, kind, key, topics });
+    }
+    sections.forEach((part, i) => {
+      const s = clean(part).replace(/^(?:speaker ?\d+|host|guest|presenter):\s*/i,'')
+        .replace(/^(?:now|then|next|first|finally|step \d+)[,.:\s]+/i,'');
+      if (!s || s.length > 500) return;
+      const question = /[?？؟][”"’]?$/.test(s);
+      const why = /^why (?:do|does) (?:your |my |our |the )?([\p{L}][\p{L} '\-]{1,26}) (look|sound|feel|taste|seem) ([\p{L}]+)\?$/iu.exec(s);
+      if (why) {
+        add(why[3]+' '+why[1]+'?', 'The opening problem in a few words.', 45, i, 'question');
+        add('Why '+why[1]+' '+why[2]+(s.toLowerCase().startsWith('why does')?'s':'')+' '+why[3], 'A condensed version of the question.', 36, i, 'question');
+      }
+      const how = /^how (?:do|can|should) (?:you|we|i) ([^?]+)\?$/i.exec(s);
+      if (how && !risky.test(s)) {
+        const short = how[1].split(/\s+(?:from|with|using|while|by|in order to)\s+/i)[0];
+        const phrase=short.includes(' ')?short:how[1];
+        add('How to '+phrase, 'A how-to headline drawn from the question.', 42, i, 'question');
+      }
+      const benefit = /^(?:here['’]s|try) (?:a |one |the )?(?:trick|tip|strategy|method|shortcut) for (.+)$/i.exec(s);
+      if (benefit) add(benefit[1], 'Highlights the result described in the clip.', 40, i, 'subject');
+      if (question) add(s, 'A question from the clip invites curiosity.', 35, i, 'question');
+      else if (action.test(s)) {
+        add(s, 'A practical instruction from the clip.', 25, i, 'action');
+        if (!risky.test(s)) {
+          const short = s.split(/\s*,\s*|\s+and (?:then )?(?=[a-z])|\s+so (?:that )?|\s+side by side\b|\s+to (?:help|keep|show|make|see|find|check|avoid|create|give|stop|prevent|improve)\b/i)[0];
+          const rest = s.slice(short.length);
+          // Do not shorten compound objects, numerical ranges or conditional advice.
+          if (rest && (!/^\s+and\b/i.test(rest) || action.test(rest.replace(/^\s+and (?:then )?/i,''))) && !/[\p{N}%]/u.test(rest))
+            add(short, 'A short cue for the action on screen.', 27, i, 'action');
+        }
+      } else {
+        add(s, i===0?'Leads with the opening line.':'Uses a concise line from the clip.', i===0?24:18, i, 'subject');
+      }
+    });
+    candidates.sort((a,b) => b.score-a.score);
+    const chosen = [];
+    // Prefer three different angles. Never manufacture a third promise.
+    for (const pass of [0,1,2]) {
+      for (const item of candidates) {
+        if (chosen.length===3) break;
+        if (pass===0 && item.score<21) continue;
+        if (item.score<0 && chosen.length || chosen.some(c => c.index===item.index || c.key===item.key)) continue;
+        if (pass===0 && chosen.some(c=>c.kind===item.kind)) continue;
+        if (pass<2 && chosen.some(c=>c.kind===item.kind && c.topics.some(w=>item.topics.includes(w)))) continue;
+        chosen.push(item);
+      }
+    }
+    if (!chosen.length) {
+      const prefix = Array.from(source).slice(0, 42).join('');
+      const clipped = source!==prefix;
+      const words = clipped && prefix.lastIndexOf(' ')>20 ? prefix.slice(0,prefix.lastIndexOf(' ')) : prefix;
+      chosen.push({headline:title(words)+(clipped?'…':''),reason:clipped?'An excerpt to edit. Check the full sentence.':'Based on the supplied text.'});
+    }
+    return chosen.map(({headline,reason})=>({headline,reason}));
+  }
+
+  function suggestions(raw, range=null, mode='clip') {
+    const input=String(raw??'').replace(/\r\n?/g,'\n').trim();
+    if (!input || input.includes('\0')) throw Error('Use UTF-8 text, subtitles or a Clip Finder handoff.');
+    if (mode!=='source' && mode!=='clip') throw Error('Choose source time or clip time.');
+    let cues=[], text=input;
+    if (/^(?:<!doctype\s+html\b|<html\b|<script\b)/i.test(input) || input.includes('<script>(function preloadClip(data) {')) {
+      if (mode==='source') throw Error('Clip Finder handoffs use clip time. Choose clip time to load the captions.');
+      ({cues,text}=CutData.handoff(input));
+    } else if (/^WEBVTT(?:\s|$)/i.test(input) || input.includes('-->')) {
+      if (mode==='source' && range) cues=CutData.captions(input,'source',range.start,range.end);
+      else {
+        cues=Desk.parse(input);
+        const issue=Desk.validate(cues)[0];
+        if (issue) throw Error('Caption '+(issue.index+1)+' — '+issue.message);
+      }
+      text=cues.map(c=>c.text).join('\n');
+    } else if(mode==='source' && range) throw Error('Select clip time for plain text. Source filtering needs timed SRT or VTT subtitles.');
+    return {ideas:headlines(text),text,cues};
+  }
+
+  // Each operation owns a single paused decoder. Starting another operation on
+  // the same video interrupts any pending seek and removes its event handlers.
+  const active = new WeakMap();
+  function cancelled() { return new DOMException('Frame selection cancelled.', 'AbortError') }
+  function decodeError(){return Error('Cannot read this frame. Try a local H.264 MP4 or WebM video.')}
+  function duration(video) {
+    const n=Math.round(video?.duration*1000);
+    if (!Number.isSafeInteger(n) || n<=0 || !video.videoWidth || !video.videoHeight || video.error) {
+      throw Error('Load a playable local video with a known duration first.');
+    }
+    return n;
+  }
+  async function own(video,signal,fn) {
+    if (signal?.aborted) throw cancelled();
+    const owner=new AbortController();
+    const abort=()=>owner.abort();
+    active.get(video)?.abort();
+    active.set(video,owner);
+    signal?.addEventListener('abort',abort,{once:true});
+    video.addEventListener('emptied',abort,{once:true});
+    try {
+      video.pause();
+      const value=await fn(owner.signal);
+      if(owner.signal.aborted)throw cancelled();
+      return value;
+    } finally {
+      if(active.get(video)===owner)active.delete(video);
+      video.removeEventListener('emptied',abort);
+      signal?.removeEventListener('abort',abort);
+    }
+  }
+  // MediaRecorder WebM files can omit the duration header. A seek beyond the
+  // end of the local blob makes the decoder resolve the final packet time.
+  async function durationMs(video,{signal}={}){
+    if(signal?.aborted)throw cancelled();
+    if(video?.duration!==Infinity || !video.videoWidth || !video.videoHeight || !video.currentSrc.startsWith('blob:'))return duration(video);
+    return own(video,signal,async token=>{
+      const initial=Math.round(video.currentTime*1000);
+      await seek(video,1e12,token,true);
+      const total=duration(video);
+      await seek(video,Math.min(initial,total-1),token);
+      return total;
+    });
+  }
+  function seek(video,time,signal,discover=false){
+    if(signal.aborted)throw cancelled();
+    return new Promise((resolve,reject)=>{
+      const timer=setTimeout(()=>finish(decodeError()),12000);
+      function finish(err){
+        clearTimeout(timer);
+        signal.removeEventListener('abort',abort);
+        video.removeEventListener('seeked',ready);
+        video.removeEventListener('loadeddata',ready);
+        video.removeEventListener('canplay',ready);
+        video.removeEventListener('error',fail);
+        err?reject(err):resolve();
+      }
+      function ready(){
+        if (!video.seeking && video.readyState>=2 && (discover?Number.isFinite(video.duration):Math.abs(video.currentTime-time/1000)<.12)) finish();
+      }
+      const fail=()=>finish(decodeError()),abort=()=>finish(cancelled());
+      signal.addEventListener('abort',abort,{once:true});
+      video.addEventListener('seeked',ready);
+      video.addEventListener('loadeddata',ready);
+      video.addEventListener('canplay',ready);
+      video.addEventListener('error',fail);
+      try {
+        if (Math.abs(video.currentTime-time/1000)>.0002 || video.readyState<2 || video.seeking) video.currentTime=time/1000;
+        ready();
+      } catch {fail()}
+    });
+  }
+  function image(video,small){
+    const w=video.videoWidth,h=video.videoHeight;
+    const k=small?Math.min(1,240/w,144/h):1;
+    const canvas=document.createElement('canvas');
+    canvas.width=Math.max(1,Math.round(w*k));canvas.height=Math.max(1,Math.round(h*k));
+    const ctx=canvas.getContext('2d',{alpha:false,willReadFrequently:small});
+    if(!ctx)throw decodeError();
+    ctx.imageSmoothingQuality='high';
+    ctx.drawImage(video,0,0,canvas.width,canvas.height);
+    return canvas;
+  }
+  function quality(canvas){
+    const {width:w,height:h}=canvas, data=canvas.getContext('2d').getImageData(0,0,w,h).data;
+    const n=w*h, gray=new Float32Array(n);
+    let sum=0,sq=0,edge=0;
+    for (let i=0,j=0;i<n;i++,j+=4){
+      const y=.2126*data[j]+.7152*data[j+1]+.0722*data[j+2];
+      gray[i]=y;sum+=y;sq+=y*y;
+    }
+    for (let y=1;y<h-1;y++) for(let x=1;x<w-1;x++){
+      const j=y*w+x,d=4*gray[j]-gray[j-1]-gray[j+1]-gray[j-w]-gray[j+w];
+      edge+=Math.min(d*d,180*180);
+    }
+    const light=sum/n,contrast=Math.sqrt(Math.max(0,sq/n-light*light)),detail=Math.sqrt(edge/n);
+    const exposure=Math.max(0,1-Math.abs(light-132)/132);
+    const score=25*exposure+35*contrast/(contrast+31)+40*detail/(detail+12);
+    const reason=light<42?'Dark frame':light>221?'Bright frame':contrast<18?'Low contrast':detail<6?'Soft edges':detail>30&&contrast>45?'Sharp edges and strong contrast':exposure>.83?'Balanced brightness':'Distinct edges';
+    return {score:Math.round(score*100)/100,reason};
+  }
+  async function frames(video,startMs,endMs,{count=10,signal,onProgress}={}){
+    const total=duration(video);
+    if (![startMs,endMs].every(Number.isSafeInteger) || startMs<0 || startMs>=endMs || endMs>total)throw Error('Choose increasing start and end times inside this video.');
+    if (!Number.isInteger(count) || count<1 || count>60) throw Error('Choose between 1 and 60 frames.');
+    return own(video,signal,async token=>{
+      const span=endMs-startMs,slots=Math.min(count,span),list=[];
+      for (let i=0;i<slots;i++) {
+        const time=startMs+Math.floor((i+.5)*span/slots);
+        await seek(video,time,token);
+        if(token.aborted)throw cancelled();
+        const thumb=image(video,true);
+        list.push({time,thumb,...quality(thumb)});
+        onProgress?.((i+1)/slots);
+      }
+      return list;
+    });
+  }
+  async function capture(video,timeMs,{signal}={}){
+    const total=duration(video);
+    if (!Number.isSafeInteger(timeMs) || timeMs<0 || timeMs>total)throw Error('Choose a frame within the video.');
+    return own(video,signal,async token=>{
+      await seek(video,Math.min(timeMs,total-1),token);
+      if(token.aborted)throw cancelled();
+      return image(video,false);
+    });
+  }
+  globalThis.ThumbInput={suggestions,frames,capture,durationMs};
+})();
+
+;
+(()=>{
+'use strict';
+const names=['Bold Creator','Clean Tutorial','Before & After','Podcast Highlight','Product Spotlight','Did You Know?','Breaking News','Minimal Premium'];
+const palettes=[
+ ['Impact','#ffffff','#ffdb43',50,true],
+ ['Segoe UI','#132929','#139078',30,false],
+ ['Impact','#ffffff','#ffda55',67,true],
+ ['Georgia','#fffaf1','#c2a7ff',55,false],
+ ['Arial','#ffffff','#ffdf8c',65,true],
+ ['Impact','#251d37','#ffca40',20,false],
+ ['Arial','#ffffff','#ed3045',40,false],
+ ['Georgia','#271e1a','#9c6d3c',25,false]
+];
+const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
+const index=i=>clamp(Math.trunc(+i||0),0,names.length-1);
+function defaults(i=0){
+ const template=index(i),[font,textColor,accent,shade,shadow]=palettes[template];
+ return {template,headline:'FIX FLAT COFFEE PHOTOS',label:'PHOTO TIPS',font,size:100,textColor,accent,shade,outline:0,shadow,tx:0,ty:0,zoom:100,x:50,y:50,brightness:100,contrast:100,saturation:100,blur:0,logoX:90,logoY:10,logoSize:12,element:'none',ex:70,ey:50,elementSize:100,badge:'NEW'};
+}
+function readable(hex){
+ if(!/^#[a-f0-9]{6}$/i.test(hex))return '#151825';
+ return parseInt(hex.slice(1,3),16)*.3+parseInt(hex.slice(3,5),16)*.6+parseInt(hex.slice(5),16)*.1>148?'#151825':'#ffffff'
+}
+const boxes=new WeakMap();
+function paint(canvas,design,photo,logo=null,secondPhoto=null){
+ paint.lastBox=null;boxes.delete(canvas);
+ const warnings=[],idx=index(design?.template),d={...defaults(idx),...design};
+ const g=canvas.getContext('2d'),scale=Math.min(canvas.width,canvas.height)/720;
+ if(!scale)return ['Choose a larger canvas.'];
+ const W=canvas.width/scale,H=canvas.height/scale,ratio=W/H,wide=ratio>1.18,tall=ratio<.73;
+ const tau=Math.PI*2,c=d.textColor,a=d.accent,ink='#111625',dim=clamp(+d.shade,0,100)/100;
+ const label=String(d.label||'').trim(),title=String(d.headline||'').trim();
+ let head;
+ g.save();g.setTransform(scale,0,0,scale,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';
+ g.clearRect(0,0,W,H);g.imageSmoothingQuality='high';g.imageSmoothingEnabled=true;
+ g.lineJoin='round';g.lineCap='round';g.textBaseline='alphabetic';g.textAlign='left';
+ function group(fn){g.save();try{fn()}finally{g.restore()}}
+ function trans(x,y,angle,fn){group(()=>{g.translate(x,y);g.rotate(angle);fn()})}
+ function grad(x1,y1,x2,y2,stops){const f=g.createLinearGradient(x1,y1,x2,y2);for(const [k,v]of stops)f.addColorStop(k,v);return f}
+ function box(x,y,w,h,col,r=0){g.fillStyle=col;if(!r){g.fillRect(x,y,w,h);return}g.beginPath();g.roundRect(x,y,w,h,r);g.fill()}
+ function circle(x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,tau);g.fill()}
+ function path(pts,col,width=0){g.beginPath();pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));if(width){g.strokeStyle=col;g.lineWidth=width;g.stroke()}else{g.fillStyle=col;g.closePath();g.fill()}}
+ function clipRect(x,y,w,h,r=0){g.beginPath();g.roundRect(x,y,w,h,r);g.clip()}
+ function opacity(alpha,fn){group(()=>{g.globalAlpha=clamp(alpha,0,1);fn()})}
+ function shadow(shift,radius,col='#0007'){g.shadowColor=col;g.shadowOffsetY=shift*scale;g.shadowBlur=radius*scale}
+ function image(x,y,w,h,source=photo,mono=false){
+  const iw=source?.videoWidth||source?.naturalWidth||source?.width,ih=source?.videoHeight||source?.naturalHeight||source?.height;
+  if(!iw||!ih){box(x,y,w,h,grad(x,y,x+w,y+h,[[0,'#2c4753'],[1,'#ac7c64']]));return}
+  group(()=>{
+   clipRect(x,y,w,h);
+   const blur=clamp(d.blur||0,0,20),pad=blur*2.3;
+   const factor=Math.max((w+pad*2)/iw,(h+pad*2)/ih)*Math.max(1,d.zoom/100),pw=iw*factor,ph=ih*factor;
+   const sx=(pw-w-pad*2)*clamp(d.x,0,100)/100/factor,sy=(ph-h-pad*2)*clamp(d.y,0,100)/100/factor;
+   const fx=[];
+   if(d.brightness!==100)fx.push('brightness('+d.brightness+'%)');
+   if(d.contrast!==100)fx.push('contrast('+d.contrast+'%)');
+   if(mono)fx.push('grayscale(100%) brightness(84%)');
+   else if(d.saturation!==100)fx.push('saturate('+d.saturation+'%)');
+   if(blur)fx.push('blur('+(blur*scale)+'px)');
+   if(fx.length)g.filter=fx.join(' ');
+   // Crop before applying filters. A portrait of a panorama can otherwise
+   // allocate a much larger temporary bitmap than the visible composition.
+   g.drawImage(source,sx,sy,(w+2*pad)/factor,(h+2*pad)/factor,x-pad,y-pad,w+pad*2,h+pad*2)
+  });
+ }
+ function font(name,px,weight='bold',spacing=0,italic=false){
+  const family=String(name||'Arial').replace(/[";\\\n\r]/g,'');
+  const fall=family==='Georgia'?'serif':family==='Impact'?'"Arial Narrow",Arial,sans-serif':family==='Consolas'?'monospace':'Arial,sans-serif';
+  g.font=(italic?'italic ':'')+weight+' '+px+'px "'+family+'",'+fall;
+  if('letterSpacing' in g)g.letterSpacing=spacing+'px'
+ }
+ function small(text,x,y,max,px,col,align='left',spacing=2.6,weight=800){
+  if(!text)return 0;
+  return (()=>{
+   g.save();font('Segoe UI',px,weight,spacing);const width=g.measureText(text).width;
+   if(width>max)font('Segoe UI',px*max/width,weight,spacing*max/width);
+   g.fillStyle=col;g.textAlign=align;g.textBaseline='middle';g.fillText(text,x,y-1,max);
+   g.restore();return Math.min(width,max)
+  })()
+ }
+ function tag(text,x,y,max,h,bg,fg,r=8,align='left'){
+  if(!text)return;
+  font('Segoe UI',h*.48,800,h*.05);const w=Math.min(max,g.measureText(text).width+h*.82);
+  const X=align==='center'?x-w*.5:x;
+  box(X,y-h/2,w,h,bg,r);small(text,X+w/2,y,w-h*.7,h*.48,fg,'center',h*.05)
+ }
+ // Fit complete words first. Alphabetic metrics keep the layout stable with fallback fonts.
+ function heading(x,y,w,h,opt={}){
+  if(!title)return;
+  const face=d.font,impact=face==='Impact',serif=face==='Georgia',serifLite=idx===7&&serif;
+  const weight=impact||serifLite?400:face==='Segoe UI'?900:700;
+  const italic=idx===3&&serif;
+  const letter=impact?-.014:serif?-.025:-.035;
+  const setFont=px=>font(face,px,weight,px*letter,italic);
+  const unit=100;
+  setFont(unit);
+  const cache=new Map(),measure=t=>{
+   if(!cache.has(t))cache.set(t,g.measureText(t).width/unit);
+   return cache.get(t)
+  };
+  const base=g.measureText('H').actualBoundingBoxAscent/unit || .75;
+  const lowerCase=/[gjpqy]/.test(title),lead=base+(lowerCase?.33:impact?.107:.157);
+  const groups=title.split(/\r?\n/).map(row=>row.trim().split(/\s+/).filter(Boolean)).filter(test=>test.length);
+  const maxWidth=w*.995;
+  function flow(size){
+   const limit=maxWidth/size,lines=[];
+   for(const words of groups){
+    let here='';
+    for(const word of words){
+     const next=here?here+' '+word:word;
+     if(here&&measure(next)>limit){lines.push(here);here=''}
+     if(measure(word)>limit&&(!/[A-Za-z]/.test(word)||word.length>13)){
+      for(const ch of word){if(here&&measure(here+ch)>limit){lines.push(here);here=''}here+=ch}
+     }else here=here?here+' '+word:word;
+    }
+    if(here)lines.push(here);
+   }
+   return lines
+  }
+  const height=lines=>(lines.length-1)*lead+base+(lowerCase?.18:0);
+  let lo=.1,hi=opt.max||216;
+  for(let n=0;n<15;n++){
+   const mid=(lo+hi)*.5,lines=flow(mid);
+   if(mid*height(lines)<=h&&lines.every(line=>measure(line)*mid<=maxWidth))lo=mid;
+   else hi=mid;
+  }
+  const lines=flow(lo),size=lo*clamp(d.size*.01,.55,1.45),blockH=height(lines)*size,bw=Math.max(...lines.map(l=>measure(l)*size));
+  const desiredX=x+d.tx*W/100,desiredY=y+d.ty*H/100,anchor=opt.align==='center'?x+w/2+d.tx*W/100:desiredX;
+  const y0=desiredY+(h-blockH)/2;
+  head={x:opt.align==='center'?anchor-bw/2:anchor,y:y0,w:bw,h:blockH};
+  if(size*base<33)warnings.push('This headline may be hard to read on a small screen.');
+  if(head.x<-1||head.x+head.w>W+1||head.y<-1||head.y+head.h>H+1)warnings.push('Part of the headline is outside the image. Reduce the size or move it inward.');
+  group(()=>{
+   setFont(size);g.textAlign=opt.align||'left';g.textBaseline='alphabetic';
+   if(d.shadow)shadow(size*.026,size*.068,'#0008');
+   lines.forEach((line,i)=>{
+    const baseline=y0+size*(base+lead*i);
+    if(+d.outline>0){g.strokeStyle=readable(c);g.lineWidth=+d.outline*size*.015;g.strokeText(line,anchor,baseline)}
+    g.fillStyle=opt.tone?.(i,lines)||c;
+    g.fillText(line,anchor,baseline)
+   })
+  })
+ }
+ function dotGrid(x,y,cols,rows,pitch,col){for(let r=0;r<rows;r++)for(let j=0;j<cols;j++)circle(x+j*pitch,y+r*pitch,2.6,col)}
+ function heartburst(x,y,r,col,n=13){
+  const pts=[];for(let j=0;j<n*2;j++){const k=j%2?.76:1,angle=tau*j/(n*2);pts.push([x+Math.cos(angle)*r*k,y+Math.sin(angle)*r*k])}path(pts,col)
+ }
+ function cover(){
+  const bg=grad(0,0,W*.42,H,[[0,'#151d37'],[1,'#080c18']]);
+  if(wide){
+   const l=.434*W,edge=.555*W;
+   image(l,0,W-l,H);opacity(dim*.19,()=>box(l,0,W-l,H,ink));
+   path([[0,0],[edge,0],[l,H],[0,H]],bg);
+   path([[edge,0],[edge+13,0],[l+13,H],[l,H]],a);
+   opacity(.19,()=>dotGrid(l-112,H-99,6,5,18,a));
+   tag(label,.048*W,.139*H,.387*W,56,a,readable(a),7);
+   heading(.046*W,label?.24*H:.08*H,.393*W,label?.64*H:.84*H,{tone:(i,lines)=>i===Math.floor(lines.length/2)&&lines.length>1?a:c});
+  }else{
+   const top=tall?.55*H:.5*H,tilt=.064*H;
+   image(0,0,W,top+tilt);opacity(dim*.19,()=>box(0,0,W,top+tilt,ink));
+   path([[0,top+tilt],[W,top],[W,H],[0,H]],bg);
+   path([[0,top+tilt-10],[W,top-10],[W,top],[0,top+tilt]],a);
+   tag(label,.05*W,66,.74*W,53,a,readable(a),7);
+   heading(.05*W,top+tilt+H*.015,.9*W,H-top-tilt-.07*H,{align:'center',tone:(i,lines)=>i===Math.floor(lines.length/2)&&lines.length>1?a:c});
+  }
+ }
+ function learn(){
+  box(0,0,W,H,'#f3f6f0');
+  const px=wide?.494*W:.057*W,py=wide?.091*H:.062*H,pw=wide?.461*W:.886*W,ph=wide?.794*H:.437*H;
+  dotGrid(px+pw-110,py-28,6,5,20,'#173f473d');box(px+14,py+15,pw,ph,a,27);
+  group(()=>{clipRect(px,py,pw,ph,27);image(px,py,pw,ph);opacity(dim*.24,()=>box(px,py,pw,ph,ink))});
+  const tx=.056*W,ty=wide?.206*H:.598*H;
+  box(tx,ty-13,30,26,a,6);path([[tx+12,ty-6],[tx+12,ty+6],[tx+21,ty]],readable(a));
+  small(label,tx+44,ty,wide?.36*W:.68*W,23,c);
+  heading(tx,wide?.28*H:.643*H,wide?.388*W:.888*W,wide?.51*H:.289*H,{tone:(i,ls)=>i===ls.length-1&&i>0?a:c});
+ }
+ function compare(){
+  const stacked=tall,ph=stacked?.414*H:.795*H,pw=stacked?W:W/2;
+  box(0,0,W,H,ink);image(0,0,pw,ph,secondPhoto||photo,!secondPhoto);
+  image(stacked?0:pw,stacked?ph:0,pw,ph);
+  opacity(dim*.2,()=>box(0,0,W,H,ink));
+  const x=stacked?W*.5:pw,y=stacked?ph:ph*.46;
+  if(stacked)box(0,ph-4,W,8,'#fff');else box(x-4,0,8,ph,'#fff');
+  tag('BEFORE',30,47,pw-60,46,ink,'#fff',7);
+  tag('AFTER',stacked?30:pw+30,stacked?ph+47:47,pw-60,46,a,readable(a),7);
+  trans(x,y,stacked?Math.PI/2:0,()=>{
+   circle(0,0,49,'#fff');circle(0,0,42,a);
+   path([[-19,0],[18,0]],readable(a),7);
+   path([[4,-15],[19,0],[4,15]],readable(a),7)
+  });
+  const bot=stacked?ph*2:ph;
+  box(0,bot-35,W,36,grad(0,bot-35,0,bot,[[0,'#11162500'],[1,ink]]));
+  if(label)tag(label,W/2,bot-15,.7*W,41,a,readable(a),6,'center');
+  heading(W*.047,bot+H*.022,W*.906,H-bot-.048*H,{align:'center'})
+ }
+ function podcast(){
+  box(0,0,W,H,grad(0,0,W,H,[[0,'#3d285f'],[1,'#150e29']]));
+  const cx=wide?.257*W:W*.5,cy=wide?H*.5:H*.292,r=wide?Math.min(W*.204,H*.367):Math.min(W*.365,H*.224);
+  opacity(.45,()=>{g.strokeStyle=a;g.lineWidth=2;for(let j=1;j<4;j++){g.beginPath();g.arc(cx,cy,r+j*12,0,tau);g.stroke()}});
+  group(()=>{g.beginPath();g.arc(cx,cy,r,0,tau);g.clip();image(cx-r,cy-r,2*r,2*r);opacity(dim*.32,()=>circle(cx,cy,r,'#271450'))});
+  const tx=wide?.507*W:.083*W,ty=wide?.176*H:.57*H;
+  const n=12;for(let j=0;j<n;j++){const len=6+40*Math.abs(Math.sin(.69*j)*Math.cos(.34*j));box(tx+j*8,ty-len/2,4,len,a,2)}
+  small(label,tx+114,ty,wide?W*.415-114:W*.797-114,23,a,'left',3);
+  heading(tx,wide?.25*H:.633*H,wide?.436*W:.834*W,wide?.562*H:.3*H,{max:163})
+ }
+ function spotlight(){
+  image(0,0,W,H);
+  const top=wide?.65*H:.59*H;
+  opacity(Math.min(.99,.5+.67*dim),()=>box(0,0,W,H,grad(0,0,0,H,[[0,'#11121a25'],[.29,'#11121a00'],[.65,'#10151eba'],[1,'#080c12']])));
+  if(label)tag(label,.049*W,H*.065+16,.645*W,46,a,readable(a),25);
+  box(W*.444,top-H*.022,.112*W,6,a);
+  heading(W*.058,top+H*.014,W*.884,H-top-H*.084,{align:'center',max:180})
+ }
+ function curiosity(){
+  box(0,0,W,H,a);
+  const px=wide?.726*W:W*.5,py=wide?.496*H:.285*H,pw=wide?.447*W:.78*W,ph=wide?.724*H:.414*H;
+  opacity(.15,()=>{dotGrid(px-pw/2-38,py+ph/2-74,8,7,19,ink);dotGrid(px+pw/2-114,py-ph/2-54,7,5,19,ink)});
+  trans(px,py,.066,()=>{
+   group(()=>{shadow(12,18,'#3a29195c');box(-pw/2-13,-ph/2-13,pw+26,ph+26,'#fff',13)});
+   image(-pw/2,-ph/2,pw,ph);opacity(dim*.22,()=>box(-pw/2,-ph/2,pw,ph,ink))
+  });
+  trans(px+pw*.435,py-ph*.377,.18,()=>{
+   heartburst(0,0,69,ink);small('?',0,-3,86,66,a,'center',0,900)
+  });
+  if(label)tag(label,.057*W,wide?H*.178:H*.595,wide?.37*W:.69*W,47,ink,'#fff',25);
+  heading(.053*W,wide?.256*H:.657*H,wide?.384*W:.895*W,wide?.57*H:.286*H)
+ }
+ function news(){
+  image(0,0,W,H);opacity(dim*.4,()=>box(0,0,W,H,ink));
+  const top=wide?.689*H:.645*H;
+  path([[0,top],[W,top-14],[W,H],[0,H]],'#111521');
+  box(0,H-11,W,11,a);
+  if(label){
+   const maxWidth=wide?W*.67:W*.81;
+   font('Segoe UI',29,800,1.4);const tagW=Math.min(maxWidth,g.measureText(label).width+92);
+   path([[0,top+1],[0,top-67],[tagW+20,top-67],[tagW,top+1]],a);
+   path([[tagW+11,top-2],[tagW+31,top-67],[tagW+42,top-67],[tagW+22,top-2]],a);
+   small(label,34,top-35,tagW-46,29,readable(a),'left',1.4);
+  }
+  heading(.043*W,top+.027*H,.915*W,H-top-H*.082,{max:150})
+ }
+ function elegant(){
+  box(0,0,W,H,'#f9f4eb');
+  const px=wide?.055*W:.069*W,py=wide?.096*H:.062*H,pw=wide?.443*W:.862*W,ph=wide?.808*H:.482*H;
+  group(()=>{
+   clipRect(px,py,pw,ph,[pw*.5,pw*.5,0,0]);image(px,py,pw,ph);opacity(dim*.34,()=>box(px,py,pw,ph,'#482002'))
+  });
+  const cx=wide?.73*W:.5*W,ty=wide?.259*H:.635*H;
+  small(label,cx,ty,wide?.381*W:.81*W,20,a,'center',5,600);
+  const top=ty+.065*H;box(cx-53,top-1,36,2,a);box(cx+17,top-1,36,2,a);trans(cx,top,Math.PI/4,()=>box(-5,-5,10,10,a));
+  const w=wide?.411*W:.85*W;
+  heading(cx-w*.5,top+.022*H,w,wide?.394*H:.225*H,{align:'center',max:142})
+ }
+ function graphic(){
+  const ex=W*d.ex/100,ey=H*d.ey/100,z=d.elementSize/100;
+  trans(ex,ey,0,()=>{
+   g.scale(z,z);
+   if(d.shadow)shadow(4,8,'#0007');
+   if(d.element==='arrow')trans(0,0,-.52,()=>path([[-91,-12],[28,-12],[28,-43],[97,0],[28,43],[28,12],[-91,12]],a));
+   if(d.element==='ring'){g.beginPath();g.arc(0,0,85,0,tau);g.strokeStyle=a;g.lineWidth=13;g.stroke()}
+   if(d.element==='star')heartburst(0,0,69,a,8);
+   if(d.element==='badge')tag(String(d.badge||'NEW'),0,0,245,66,a,readable(a),34,'center')
+  })
+ }
+ function stampLogo(){
+  if(!logo)return;
+  const w=logo.naturalWidth||logo.width,h=logo.naturalHeight||logo.height;
+  if(!w||!h)return;
+  const s=7.2*d.logoSize/Math.max(w,h),l=w*s,t=h*s;
+  const X=clamp(W*d.logoX/100-l/2,0,W-l),Y=clamp(H*d.logoY/100-t/2,0,H-t);
+  g.drawImage(logo,X,Y,l,t);
+  if(head&&X<head.x+head.w&&X+l>head.x&&Y<head.y+head.h&&Y+t>head.y)warnings.push('The logo may overlap the headline.')
+ }
+ try{
+  [cover,learn,compare,podcast,spotlight,curiosity,news,elegant][idx]();
+  if(d.element!=='none')graphic();
+  stampLogo()
+ }finally{g.restore()}
+ paint.lastBox=head?{x:head.x*scale,y:head.y*scale,width:head.w*scale,height:head.h*scale}:null;
+ if(paint.lastBox)boxes.set(canvas,paint.lastBox);
+ return warnings
+}
+paint.boxFor=canvas=>boxes.get(canvas)||null;
+globalThis.ThumbDesign={names,defaults,paint}
+})();
+
+function coffeeArt(){const c=document.createElement("canvas");c.width=1280;c.height=720;const g=c.getContext("2d"),pi=Math.PI;
+
+function path(s,f,l,w){const p=new Path2D(s);if(f){g.fillStyle=f;g.fill(p)}if(l){g.lineWidth=w;g.strokeStyle=l;g.stroke(p)}}
+function rect(x,y,w,h,f){g.fillStyle=f;g.fillRect(x,y,w,h)}
+function ell(x,y,a,b,f,t=0){g.beginPath();g.ellipse(x,y,a,b,t,0,pi*2);g.fillStyle=f;g.fill()}
+function grp(x,y,angle,s,draw){g.save();g.translate(x,y);g.rotate(angle);g.scale(s,s);draw();g.restore()}
+function grad(x,y,a,b,...colors){const f=g.createLinearGradient(x,y,a,b);colors.forEach((v,i)=>f.addColorStop(i/(colors.length-1),v));return f}
+function bean(x,y,r){grp(x,y,r,1,()=>{ell(1,6,22,14,'#3d100645');ell(0,0,22,14,grad(0,-14,0,11,'#b25326','#612111','#3c170e'));path('M-21 1 Q-9 -4 0 0 T21 -1',null,'#32150c',3);path('M-12 -8 Q-5 -13 3 -10',null,'#d89151',1.5)})}
+function leaf(x,y,r,z){grp(x,y,r,z,()=>{
+path('M-8 0 C 56 -68 156 -65 215 15 C145 53 87 88 -8 0',grad(15,0,184,29,'#143937','#156450','#538758'));
+path('M-8 0 Q95 -10 215 15 C145 53 87 88 -8 0','#143e38a0');
+path('M-8 0 Q95 -9 211 14',null,'#bbbc6e',2);
+for(let i=2;i<9;i++){let p=i*19;path('M'+p+' '+(p*p*.00045-3)+'q22 -11 33 '+(-Math.sin(i*.32)*33),null,'#bfd37866',1.5)}})}
+function table(t){
+ const later=t>82;rect(0,0,1280,720,later?'#594137':grad(0,0,1130,710,'#fecf85','#f4ab5c','#d26c39'));
+ if(!later)for(let k=0;k<6;k++){let x=110+k*300;path('M'+x+' -10l-420 740h258l420 -740Z','#fff1b271')}
+ path('M-10 42L1300 242L1300 307L-10 111Z',later?'#251d29':'#93442128');
+ grp(170,496,.27,1,()=>{rect(-300,-285,470,745,'#94371565');rect(-300,-300,460,745,'#ec6045');for(let x=-300;x<164;x+=55)rect(x,-300,25,745,'#fcdfb2aa');for(let y=-300;y<450;y+=55)rect(-300,y,460,25,'#fff0c4aa');
+ ell(-7,21,135,124,'#a1322477');ell(-20,-10,130,125,'#f2ceb3');ell(-20,-10,124,120,'#ffedcb');for(let i=0;i<3;i++)grp(-54+i*35,-20+i*22,.8,1,()=>{rect(-46,-57,98,126,'#c27530');rect(-49,-62,96,121,'#efa753');for(let z=0;z<4;z++)for(let j=0;j<5;j++)ell(-35+22*z,-43+22*j,4,4,'#b66323')})});
+ grp(1120,629,-.37,1,()=>{rect(-155,-214,344,460,'#71321677');rect(-166,-225,344,460,'#145963');rect(-151,-209,319,433,'#ffedc7');for(let y=-165;y<190;y+=24)rect(-124,y,268,1,'#d78e58');rect(-92,-208,2,420,'#fc855e');rect(94,-247,21,360,'#25283a');rect(97,-246,4,350,'#4e5261');path('M94 113L104 148L115 113Z','#ce8b5a');rect(93,-223,23,12,'#ffc76d')});
+ path('M1300 -20 Q1170 130 912 211',null,'#285544',8);
+ for(const q of [[944,199,-2.03,1.36],[979,184,.72,1.3],[1063,149,-1.44,1.1],[1137,105,.67,1.55],[1172,76,-.38,1.2],[1253,20,.92,1.18],[128,21,.35,1.37],[20,16,1,1.2],[12,69,.13,1.2]])leaf(...q);
+ for(const q of [[384,128,.4],[424,153,1.2],[328,199,1.8],[909,498,.6],[878,538,1.5],[827,578,2.1],[349,547,-.35],[379,591,.6],[359,605,.3],[1002,339,1.6]])bean(...q)
+}
+function cup(t){
+ const overhead=t>45&&t<82;
+ const q=t<18?0:t<=27?(t-18)/9:1;
+ grp(638,313,overhead?-.75:-.2,overhead?1.17:1,()=>{
+ g.save();g.shadowColor='#3d140d99';g.shadowBlur=22;g.shadowOffsetY=24;g.shadowOffsetX=q*38;
+ ell(0,20,198,192,'#164c52');g.restore();
+ ell(0,14,199,191,'#f8eabe');ell(0,12,193,187,grad(-139,-140,160,169,'#66c6b4','#109992','#025b62'));
+ ell(0,14,173,167,grad(-132,-162,109,123,'#066469','#1b9b94','#71cfc2'));
+ ell(13+q*20,27,138,130,'#064d56b5');
+ path('M121 -33 C232 -52 224 58 119 44',null,'#054d55',33);path('M121 -38 C223 -57 221 47 118 35',null,'#f2e3bf',28);path('M121 -43 C225 -61 215 40 117 30',null,'#fff5d5',15);
+ ell(0,0,145,145,'#f9d999');ell(-2,-7,144,144,grad(-123,-130,133,124,'#fffff5','#fff9dc','#f1c990'));
+ ell(-2,-7,132,132,'#91471b');ell(-2,-4,130,128,grad(-118,-98,100,132,'#fcc773','#c57830','#a44213'));ell(-3,-6,121,121,grad(-88,-116,72,121,'#6c2a12','#b84b12','#81310c'));
+ grp(0,-8,.25,1,()=>{for(let i=0;i<8;i++){let s=1-i*.079;for(let sign of [-1,1]){
+ g.save();g.translate(0,57-15*i);g.scale(s*sign,s);path('M0 21 C22 6 87 8 100 -58 C118 -8 48 20 0 26Z','#fff1c8');g.restore()}}
+ path('M0 -78 C-17 -109 -82 -91 1 -26 C82 -93 16 -108 0 -78Z','#fff8d8');path('M-2 -43 Q-14 14 10 101 Q-27 62 -2 -43','#fff1c8')});
+ for(let i=0;i<185;i++){let a=i*17.6,R=108+17*Math.sin(i*501.1);ell(R*Math.cos(a),R*Math.sin(a)-6,1.1+i%3*.55,1+i%3*.63,'#ffdb977e')}
+ if(q>0)ell(0,0,145,145,grad(-146,0,146,0,'#ffedbc55','#ffedbc00','rgba(68,19,6,'+(.3*q)+')'));
+ })
+}
+function scene(t){table(t);cup(t);
+ if(t>46&&t<77){for(let j=1;j<3;j++){rect(1280*j/3,0,2,720,'#ffffff88');rect(0,720*j/3,1280,2,'#ffffff88')}}
+ if(t>82){for(let i=0;i<3;i++){let x=595+i*45;path('M'+x+' 276 q'+(50*Math.cos(t+i))+' -60 0 -124 t10 -138',null,'#fffbea20',14)}}
+ if(t<46){let a=t*.83;const sx=548+Math.sin(a)*41;ell(sx,208+18*Math.cos(a),4,4,'#fffbe6');ell(sx+10,217+18*Math.cos(a),2,2,'#fffbe6')}
+}
+
+return seconds=>{scene(seconds);return c}
+}
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id),put=(id,value)=>$(id).textContent=value,click=(id,fn)=>$(id).onclick=fn;
+function el(tag,cls,value){const n=document.createElement(tag);if(cls)n.className=cls;if(value!=null)n.textContent=value;return n}
+function canvas(w,h){const c=el('canvas');c.width=w;c.height=h;return c}
+const {names,defaults,paint}=ThumbDesign,letters=['A','B','C'],view=$('design');
+const clamp=(n,a,b)=>Math.max(a,Math.min(n,b)),sizes=[[1280,720,'Landscape','16:9'],[1080,1920,'Vertical','9:16'],[1080,1080,'Square','1:1'],[1080,1350,'Portrait','4:5']];
+const time=t=>Desk.format(t).replace(/^00:/,''),brief=t=>time(t).replace(/(\.\d)00$/,'$1').replace(/(\.\d\d)0$/,'$1');
+const span=r=>brief(r.start)+' → '+brief(r.end);
+let items=[],active=0,dragging,toast,previewJob,groupKey='',themeCache='',applyToAll=true;
+const undo=[],redo=[],current=()=>items[active],value=()=>current().d;
+function say(msg){put('toast',msg);$('toast').hidden=false;clearTimeout(toast);toast=setTimeout(()=>$('toast').hidden=true,4300)}
+function snapshot(){return {active,items:items.map(item=>({...item,d:{...item.d}}))}}
+function remember(key=''){
+ if(key&&groupKey===key)return;
+ undo.push(snapshot());if(undo.length>22)undo.shift();redo.length=0;groupKey=key;historyState()
+}
+function historyState(){$('undo').disabled=!undo.length;$('redo').disabled=!redo.length}
+function restore(from,to){
+ if(!from.length)return;
+ to.push(snapshot());({active,items}=from.pop());groupKey='';sync()
+}
+click('undo',()=>restore(undo,redo));click('redo',()=>restore(redo,undo));
+document.addEventListener('keydown',e=>{
+ if(document.querySelector('dialog[open]')||['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName))return;
+ if((e.ctrlKey||e.metaKey)&&['z','y'].includes(e.key.toLowerCase())){e.preventDefault();$(e.shiftKey||e.key.toLowerCase()==='y'?'redo':'undo').click()}
+});
+document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+click('help',()=>$('guide').showModal());
+function tool(id){
+ for(const b of document.querySelectorAll('[data-tool]')){
+  const key=b.dataset.tool;b.setAttribute('aria-pressed',key===id);$(key).hidden=key!==id;
+ }
+ if(id==='templates')previews();
+ if(id==='brand')$('ink').value=value().accent;
+ $('drag').value=id==='graphics'?'element':id==='brand'?'logo':'text'
+}
+document.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>tool(b.dataset.tool));
+function side(id){for(const b of document.querySelectorAll('[data-section]')){const k=b.dataset.section;b.setAttribute('aria-pressed',k===id);$(k).hidden=k!==id}$('drag').value=id==='image'?'photo':'text'}
+document.querySelectorAll('[data-section]').forEach(b=>b.onclick=()=>side(b.dataset.section));
+const fields=['headline','label'];
+function ranges(parent,list){
+ for(const [key,title,min,max,unit='%']of list){
+  const l=el('label','field',title),i=el('input'),o=el('output');i.type='range';i.id=key;i.min=min;i.max=max;
+  i.dataset.unit=unit;o.id=key+'Out';l.append(o,i);$(parent).append(l);fields.push(key)
+ }
+}
+function input(parent,k,title,type){
+ const l=el('label','field',title),i=el(type==='select'?'select':'input');i.id=k;
+ if(type==='select')for(const font of ['Impact','Arial','Segoe UI','Georgia','Consolas'])i.add(new Option(font,font));
+ else i.type=type;
+ if(type==='checkbox'){l.className='row check field';l.prepend(i)}else l.append(i);
+ $(parent).append(l);fields.push(k)
+}
+input('typeControls','font','Typeface','select');
+ranges('typeControls',[['size','Text size',55,145]]);
+const palette=el('div','colors');palette.id='palette';$('typeControls').append(palette);
+input('palette','textColor','Text','color');input('palette','accent','Accent','color');
+ranges('typeControls',[['outline','Outline',0,10,''],['tx','Horizontal',-100,100],['ty','Vertical',-100,100]]);
+input('typeControls','shadow','Drop shadow','checkbox');
+ranges('photoControls',[['zoom','Zoom',100,260],['x','Horizontal',0,100],['y','Vertical',0,100],['brightness','Brightness',0,200],['contrast','Contrast',0,200],['saturation','Saturation',0,200],['shade','Overlay',0,100],['blur','Blur',0,20,'']]);
+input('decorOptions','badge','Badge text','text');$('badge').maxLength=15;
+ranges('decorOptions',[['elementSize','Size',50,170],['ex','Horizontal',0,100],['ey','Vertical',0,100]]);
+ranges('brandControls',[['logoSize','Logo size',5,50],['logoX','Horizontal',0,100],['logoY','Vertical',0,100]]);
+function control(k){
+ const f=$(k);if(f.type==='checkbox')f.checked=value()[k];else f.value=value()[k];if(f.type==='range')put(k+'Out',value()[k]+f.dataset.unit)
+}
+for(const k of fields){
+ const f=$(k);
+ f.oninput=()=>{
+  remember(k);value()[k]=f.type==='checkbox'?f.checked:f.type==='range'?+f.value:f.value;
+  if(k==='accent')$('ink').value=f.value;
+  if(f.type==='range')control(k);draw()
+ };
+ f.onchange=()=>groupKey='';f.onblur=()=>groupKey=''
+}
+function activate(i){active=i;groupKey='';sync()}
+function mode(d,i){
+ const preset=defaults(i);
+ for(const k of ['headline','label','element','ex','ey','badge','elementSize','logoX','logoY','logoSize','brightness','contrast','saturation','blur'])preset[k]=d[k];
+ return preset
+}
+function useTheme(i){remember();current().d=mode(value(),i);$('drag').value='text';sync()}
+names.forEach((name,i)=>{
+ const b=el('button'),c=canvas(288,162);b.append(c,el('span','',name));b.dataset.layout=i;b.onclick=()=>useTheme(i);$('themes').append(b)
+});
+function render(c,it,style=it.d){return paint(c,style,it.photo,it.logo,it.before)||[]}
+function toCanvas(it,maxw,maxh){
+ const factor=Math.min(maxw/it.w,maxh/it.h,1);
+ const c=canvas(Math.max(1,Math.round(it.w*factor)),Math.max(1,Math.round(it.h*factor)));render(c,it);return c
+}
+function previews(){
+ const it=current(),key=[it.id,it.d.headline,it.d.label,!!it.before].join('~');
+ if(themeCache===key||$('templates').hidden)return;themeCache=key;
+ Array.from($('themes').children).forEach((b,i)=>{
+ const d=defaults(i);d.headline=it.d.headline;d.label=it.d.label;
+ render(b.firstChild,{...it,logo:null},d)
+ })
+}
+function variants(){
+ $('versions').replaceChildren();
+ items.forEach((item,i)=>{const b=el('button','variant');b.setAttribute('aria-label','Edit design '+letters[i]);b.setAttribute('aria-pressed',active===i);b.append(toCanvas(item,500,280),el('b','',letters[i]));b.onclick=()=>activate(i);$('versions').append(b)})
+}
+function sizeName(it){return sizes.find(([w,h])=>it.w===w&&it.h===h)}
+function fitCanvas(){
+ const r=$('stage').getBoundingClientRect(),it=current();if(!it)return;
+ const z=Math.min((r.width-31)/it.w,(r.height-31)/it.h);view.style.width=it.w*z+'px';view.style.height=it.h*z+'px'
+}
+function draw(){
+ const it=current(),scale=Math.min(1,1664/it.w,1664/it.h);
+ const w=Math.round(it.w*scale),h=Math.round(it.h*scale);if(view.width!==w||view.height!==h){view.width=w;view.height=h}
+ const warnings=render(view,it);put('issue',warnings.join(' '));$('issue').hidden=!warnings.length;fitCanvas();
+ clearTimeout(previewJob);previewJob=setTimeout(()=>{variants();previews()},115)
+}
+new ResizeObserver(fitCanvas).observe($('stage'));
+function sync(){
+ const it=current(),d=it.d,sz=sizeName(it);
+ fields.forEach(control);$('ink').value=d.accent;
+ for(const b of $('themes').children)b.setAttribute('aria-pressed',+b.dataset.layout===d.template);
+ for(const b of $('decor').children)b.setAttribute('aria-pressed',b.dataset.el===d.element);
+ $('secondary').hidden=d.template!==2;$('templateNote').hidden=d.template===2;$('rmSecond').hidden=!it.before;
+ $('decorOptions').hidden=$('none').hidden=d.element==='none';$('badge').parentNode.hidden=d.element!=='badge';
+ $('brandControls').hidden=$('rmLogo').hidden=!it.logo;put('addLogo',it.logo?'Replace logo':'Add logo');
+ put('letter',letters[active]);put('presetName',names[d.template]);put('shapeName',sz?sz[2]+' · '+sz[3]:'Custom size');
+ put('sizeText',it.w+' × '+it.h+' px');put('mediaName',it.name);$('demo').hidden=!it.demo;
+ put('mediaNote',it.time!=null?'Frame at '+brief(it.time):'');
+ historyState();draw();clearTimeout(previewJob);variants();previews();
+}
+let photoId=0;
+function example(){
+ const pic=coffeeArt()(10);
+ items=[0,1,4].map((t,i)=>{
+ const d=defaults(t);d.headline=['FIX FLAT COFFEE PHOTOS','BETTER COFFEE PHOTOS','USE WINDOW LIGHT'][i];
+ return {id:++photoId,photo:pic,d,w:1280,h:720,logo:null,before:null,name:'Café workshop',time:10000,demo:true,range:{start:10000,end:39500}}
+ });active=0;themeCache='';sync()
+}
+click('sample',()=>{remember();example();$('raw').value=sampleScript;put('tname','Café workshop · Shorts Desk script');$('mode').value='clip';$('ideaList').replaceChildren()});
+click('reset',()=>useTheme(value().template));
+click('resetPhoto',()=>{remember();const def=defaults(value().template);for(const k of ['zoom','x','y','brightness','contrast','saturation','blur','shade'])value()[k]=def[k];sync()});
+function shareImage(){
+ const it=current();for(const s of items)if(s!==it)for(const k of ['id','photo','name','time','demo','range'])s[k]=it[k]
+}
+click('allPhoto',()=>{remember();shareImage();sync();say('All three versions now use this image.')});
+$('decor').onclick=e=>{const key=e.target.closest('button')?.dataset.el;if(key){remember();value().element=key;$('drag').value='element';sync()}};
+click('none',()=>{remember();value().element='none';sync()});
+click('rmLogo',()=>{remember();current().logo=null;sync()});
+click('paintOne',()=>{remember();value().accent=$('ink').value;sync()});
+click('allBrand',()=>{
+ remember();const c=$('ink').value;
+ for(const it of items){it.d.accent=c;if(current().logo){it.logo=current().logo;for(const k of ['logoX','logoY','logoSize'])it.d[k]=value()[k]}}
+ sync();say('Brand settings applied to all three designs.')
+});
+click('duplicate',()=>{
+ $('copies').replaceChildren();items.forEach((it,i)=>{if(i===active)return;
+ const b=el('button','','Replace '+letters[i]);b.onclick=()=>{remember();items[i]={...current(),d:{...value()}};$('copyBox').close();activate(i)};$('copies').append(b)
+ });$('copyBox').showModal()
+});
+view.onpointerdown=e=>{
+ if(e.button!==0)return;
+ const key=$('drag').value,d=value();
+ if(key==='logo'&&!current().logo){tool('brand');say('Add a logo to move it.');return}
+ if(key==='element'&&d.element==='none'){tool('graphics');say('Choose a highlight first.');return}
+ const [x,y,min,max,scale]={text:['tx','ty',-100,100,1],photo:['x','y',0,100,-1.65],logo:['logoX','logoY',0,100,1],element:['ex','ey',0,100,1]}[key];
+ const target=view.getBoundingClientRect();view.setPointerCapture(e.pointerId);
+ dragging={x,y,min,max,scale,target,left:e.clientX,top:e.clientY,oldX:d[x],oldY:d[y],saved:false}
+};
+view.onpointermove=e=>{
+ if(!dragging)return;const m=dragging,d=value(),xx=e.clientX-m.left,yy=e.clientY-m.top;
+ if(!m.saved&&Math.abs(xx)+Math.abs(yy)<2)return;
+ if(!m.saved){remember();m.saved=true}
+ d[m.x]=clamp(Math.round(m.oldX+xx*m.scale*100/m.target.width),m.min,m.max);
+ d[m.y]=clamp(Math.round(m.oldY+yy*m.scale*100/m.target.height),m.min,m.max);
+ control(m.x);control(m.y);draw()
+};
+view.onlostpointercapture=()=>dragging=null;
+click('compare',()=>{
+ $('triptych').replaceChildren();items.forEach((it,i)=>{
+ const col=el('div'),b=el('button','variant'),r=el('div','row');b.append(toCanvas(it,900,700));
+ b.style.aspectRatio=it.w/it.h<1.15?'1/1':'16/9';
+ b.setAttribute('aria-label','Select design '+letters[i]);b.setAttribute('aria-pressed',i===active);
+ b.onclick=()=>{$('compareBox').close();activate(i)};
+ const pick=el('button','bare','Edit');pick.onclick=b.onclick;
+ r.append(el('span','chip',letters[i]),el('strong','',names[it.d.template]),el('span','fill'),pick);
+ col.append(b,r);$('triptych').append(col)
+ });$('compareBox').showModal()
+});
+click('phone',()=>{$('small').replaceChildren(...items.map((it,i)=>{
+ const figure=el('div');figure.style.maxWidth='100%';const c=toCanvas(it,640,840);c.style.width='100%';c.style.display='block';figure.append(c,el('small','',letters[i]+'  ·  '+names[it.d.template]));return figure
+ }));$('mobile').showModal()});
+function dimensions(w,h){
+ if(![w,h].every(n=>Number.isInteger(n)&&n>=96&&n<=4096))return put('dimError','Use whole numbers between 96 and 4096 pixels.');
+ remember();Object.assign(current(),{w,h});$('dimensions').close();sync()
+}
+click('format',()=>{
+ const it=current();$('width').value=it.w;$('height').value=it.h;put('dimError','');$('formats').replaceChildren();
+ for(const [w,h,name,shape]of sizes){
+  const b=el('button');b.append(el('span','',name+' · '+shape),el('span','',w+' × '+h));b.setAttribute('aria-pressed',it.w===w&&it.h===h);b.onclick=()=>dimensions(w,h);$('formats').append(b)
+ }$('dimensions').showModal()
+});
+click('sizeApply',()=>dimensions(+$('width').value,+$('height').value));
+function downloadName(){put('downloadText','Download '+($('fileType').value==='png'?'PNG':'JPG'))}
+$('fileType').onchange=downloadName;
+click('export',()=>{
+ const it=current();$('final').replaceChildren(toCanvas(it,1200,720));put('finalName','Design '+letters[active]+' · '+names[it.d.template]);
+ put('finalSpec',it.w+' × '+it.h+' px');$('fileName').value='Thumbnail-'+letters[active]+'-'+it.w+'x'+it.h;put('saveError',$('issue').textContent);
+ downloadName();$('save').showModal()
+});
+click('download',async()=>{
+ const it=current(),type=$('fileType').value;
+ const base=$('fileName').value.trim().replace(/\.(?:png|jpe?g)$/i,'').replace(/[\\/:*?"<>|\u0000-\u001F]/g,'-')||'Cover';
+ const btn=$('download');btn.disabled=true;
+ try{
+  const full=canvas(it.w,it.h);render(full,it);
+  const blob=await new Promise(resolve=>full.toBlob(resolve,'image/'+type,.94));
+  if(!blob)throw Error('Choose a smaller size and try again.');
+  const a=el('a');a.href=URL.createObjectURL(blob);a.download=base+'.'+(type==='jpeg'?'jpg':'png');document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ }catch(err){put('saveError',err.message)}finally{btn.disabled=false}
+});
+
+let video=null,videoURL='',videoName='',total=0,request='',operation=0,opening=0,frame=null,at=0,limits=null,scanController=null;
+const imageTypes='.png,.jpg,.jpeg,.webp,.avif',movieTypes='.mp4,.webm,.mov,.m4v';
+function fileDialog(key){
+ request=key;const picker=$('media');picker.accept=key==='video'?movieTypes:key==='all'||key==='one'?movieTypes+','+imageTypes:imageTypes;picker.value='';picker.click()
+}
+click('open',()=>fileDialog('all'));click('pickImage',()=>fileDialog('one'));click('second',()=>fileDialog('before'));click('addLogo',()=>fileDialog('logo'));
+click('newVid',()=>fileDialog('video'));
+function install(pic,name,ms,all,range){
+ remember();const id=++photoId,firstDemo=items.every(it=>it.demo);
+ for(const it of all?items:[current()]){
+  const fresh=it.demo;
+  Object.assign(it,{id,name,photo:pic,time:ms,demo:false,range});
+  if(fresh){
+   const n=name.replace(/\.[^.]+$/,'').replace(/[-_]+/g,' ').trim();
+   if(it.d.headline===['FIX FLAT COFFEE PHOTOS','BETTER COFFEE PHOTOS','USE WINDOW LIGHT'][items.indexOf(it)])it.d.headline=n.slice(0,55).toUpperCase();
+   if(it.d.label==='PHOTO TIPS')it.d.label=''
+  }
+ }
+ if(firstDemo&&$('raw').value===sampleScript){$('raw').value='';put('tname','');$('ideaList').replaceChildren()}
+ sync()
+}
+function loadPic(file,url){
+ return new Promise((resolve,reject)=>{
+ const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(Error('Cannot open this image. Try a PNG, JPG or WebP.'));img.src=url
+ })
+}
+function loadVideo(url){
+ return new Promise((resolve,reject)=>{
+ const temp=el('video');temp.playsInline=true;temp.muted=true;temp.preload='auto';
+ const timeout=setTimeout(()=>done(false),17000);
+ function done(ok){clearTimeout(timeout);temp.onloadeddata=temp.onerror=null;ok?resolve(temp):reject(Error('Try a local H.264 MP4 or a WebM video supported by this browser.'))}
+ temp.onloadeddata=()=>done(!!temp.videoWidth);temp.onerror=()=>done(false);temp.src=url
+ })
+}
+function frameMessage(msg){if($('frames').open)put('frameError',msg);else say(msg)}
+$('media').onchange=async e=>{
+ const f=e.target.files[0],key=request;if(!f)return;
+ const url=URL.createObjectURL(f),serial=++opening;let kept=false;
+ try{
+  if(/\.(mp4|webm|mov|m4v)$/i.test(f.name)&&['one','all','video'].includes(key)){
+   const tmp=await loadVideo(url);const n=await ThumbInput.durationMs(tmp);if(serial!==opening)return;
+   if(video)video.removeAttribute('src');if(videoURL)URL.revokeObjectURL(videoURL);
+   video=tmp;videoURL=url;kept=true;total=n;videoName=f.name;
+   $('allFrames').checked=key!=='one';$('framesWork').hidden=false;put('vname',videoName+' · '+brief(total)+' · For a finished Cut Desk clip, use the full video.');
+   if(!$('frames').open)$('frames').showModal();$('highList').hidden=true;await scan({start:0,end:total})
+  }else{
+   if(!/\.(jpeg|jpg|png|webp|avif)$/i.test(f.name)||key==='video')throw Error('Choose a supported local media file.');
+   const pic=await loadPic(f,url);if(serial!==opening)return;
+   if(key==='logo'||key==='before'){
+    remember();current()[key]=pic;if(key==='logo')$('drag').value='logo';themeCache='';sync()
+   }else{install(pic,f.name,null,key==='all',null);say(key==='all'?'Image added to all three designs.':'Image replaced on design '+letters[active]+'.')}
+  }
+ }catch(err){if(serial===opening)frameMessage(err.message)}
+ finally{if(!kept)URL.revokeObjectURL(url)}
+};
+click('rmSecond',()=>{remember();current().before=null;themeCache='';sync()});
+click('openFrames',()=>{
+ put('frameError','');$('framesWork').hidden=!video;$('frames').showModal();if(video&&!frame)scan(limits||{start:0,end:total})
+});
+$('frames').onclose=()=>{operation++;scanController?.abort();clearTimeout(scrubTimer);if(!frame)$('useFrame').disabled=true};
+function ready(b){
+ for(const k of ['useFrame','scrub','goTime','back','ahead','frameTime'])$(k).disabled=!b
+}
+async function scan(r){
+ if(!video)return;
+ if(!r||r.start<0||r.end>total||r.start>=r.end)return put('frameError','Use a source range within this video, ending by '+time(total)+'.');
+ clearTimeout(scrubTimer);
+ limits=r;frame=null;const seq=++operation;scanController?.abort();scanController=new AbortController();
+ $('scrub').min=r.start;$('scrub').max=r.end-1;$('range').value=span(r);put('frameError','');put('why','Checking the picture in each sample.');put('frameTitle','Scanning frames…');
+ $('samples').replaceChildren();$('still').replaceChildren();$('highList').hidden=true;ready(false);put('frameCount','Sampling…');
+ try{
+  const samples=await ThumbInput.frames(video,r.start,r.end,{count:10,signal:scanController.signal,onProgress:p=>{if(seq===operation)put('frameCount','Sampling · '+Math.round(p*100)+'%')}});
+  if(seq!==operation)return;
+  const best=samples.reduce((a,b)=>b.score>a.score?b:a);
+  for(const s of samples){
+   const b=el('button','sample'),box=el('div');b.dataset.time=s.time;box.append(s.thumb);b.append(box,el('span','',brief(s.time)));b.title=s.reason;
+   if(s===best)b.append(el('b','','Top pick'));
+   b.onclick=()=>selectFrame(s.time,s===best?'Top pick':'Selected frame',s.reason);$('samples').append(b)
+  }
+  put('frameCount',samples.length+' frames');await selectFrame(best.time,'Top pick',best.reason)
+ }catch(err){if(err.name!=='AbortError'&&seq===operation)put('frameError',err.message)}
+}
+async function selectFrame(t,title='Your frame',reason='Fine-tune the moment with the slider.'){
+ if(!limits||!Number.isFinite(t)||t<limits.start||t>=limits.end)return put('frameError','Choose a frame inside the scanned range, before its end.');
+ clearTimeout(scrubTimer);const seq=++operation;$('useFrame').disabled=true;put('frameError','');
+ try{
+  const fresh=await ThumbInput.capture(video,t);if(seq!==operation)return;frame=fresh;at=t;
+  $('still').replaceChildren(fresh);$('frameTime').value=time(at);$('scrub').value=at;
+  for(const b of $('samples').children)b.setAttribute('aria-pressed',Number(b.dataset.time)===t);
+  put('frameTitle',title);put('why',reason);ready(true)
+ }catch(err){if(err.name!=='AbortError'&&seq===operation)put('frameError',err.message)}
+}
+click('scan',()=>{try{scan(CutData.parseRange($('range').value))}catch(e){put('frameError',e.message)}});
+$('range').onkeydown=e=>{if(e.key==='Enter')$('scan').click()};click('full',()=>scan({start:0,end:total}));
+let scrubTimer;
+$('scrub').oninput=e=>{const t=+e.target.value;$('frameTime').value=time(t);$('useFrame').disabled=true;clearTimeout(scrubTimer);scrubTimer=setTimeout(()=>selectFrame(t),80)};
+for(const [key,delta]of [['back',-100],['ahead',100]])click(key,()=>selectFrame(clamp(at+delta,limits.start,limits.end-1)));
+click('goTime',()=>{
+ let raw=$('frameTime').value.trim();const m=/^(?:(?:(\d+):)?(\d{1,2}):)?(\d+)(?:[.,](\d{1,3}))?$/.exec(raw);
+ if(!m||+m[2]>59||m[2]&&+m[3]>59)return put('frameError','Enter seconds or a time like 00:10.250.');
+ selectFrame(((Number(m[1]||0)*60+Number(m[2]||0))*60+Number(m[3]))*1000+Number((m[4]||'').padEnd(3,'0')))
+});
+$('frameTime').onkeydown=e=>{if(e.key==='Enter')$('goTime').click()};
+click('useFrame',()=>{
+ if(!frame)return;const all=$('allFrames').checked;install(frame,videoName,at,all,{...limits});$('frames').close();
+ say(all?'Frame applied to A, B and C.':'Frame applied to '+letters[active]+'.')
+});
+function openText(key){
+ request=key;const f=$('textFile');f.value='';f.accept=key==='source'?'.srt,.vtt':'.srt,.vtt,.html,.htm,.txt';f.click()
+}
+click('chooseText',()=>openText('text'));click('highlights',()=>openText('source'));
+$('textFile').onchange=async e=>{
+ const key=request,file=e.target.files[0];if(!file)return;
+ if(key==='source'){$('highList').replaceChildren();$('highList').hidden=true;put('frameError','')}
+ else{$('ideaList').replaceChildren();put('ideaError','')}
+ try{
+  const raw=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
+  if(key==='source'){
+   const picks=CutData.suggestions(raw,30);const list=$('highList');list.replaceChildren();put('frameError','');
+   list.append(el('p','','Clip Finder · Choose a highlight to scan with a 30-second target.'));
+   for(const pick of picks){
+    const b=el('button','',span(pick)+'  ·  '+pick.title);
+    b.onclick=()=>{
+     if(pick.end>total)return put('frameError','That highlight is outside this video. Open the original recording or choose a shorter range.');
+     $('raw').value=raw;$('mode').value='source';put('tname',file.name);$('ideaRange').value=span(pick);scan({start:pick.start,end:pick.end})
+    };list.append(b)
+   }list.hidden=false
+  }else{
+   const html=/\.html?$/i.test(file.name);
+   $('raw').value=html?CutData.handoff(raw).text:raw;
+   if(html||/\.txt$/i.test(file.name))$('mode').value='clip';
+   put('tname',file.name);modeChange();suggest()
+  }
+ }catch(err){put(key==='source'?'frameError':'ideaError',err instanceof TypeError?'Choose a file saved as UTF-8.':err.message)}
+};
+function modeChange(){const source=$('mode').value==='source';$('ideaRangeBox').hidden=!source;$('ideaList').replaceChildren();put('ideaError','')}
+$('mode').onchange=modeChange;
+function suggest(){
+ const list=$('ideaList');list.replaceChildren();put('ideaError','');
+ try{
+  const raw=$('raw').value,mode=$('mode').value,range=mode==='source'?CutData.parseRange($('ideaRange').value):null;
+  const result=ThumbInput.suggestions(raw,range,mode);
+  if(range&&!result.cues.length)throw Error('Choose script or clip time for untimed text.');
+  if(!result.ideas.length)throw Error('Add a few complete sentences with a clear subject.');
+  result.ideas.forEach(({headline,reason},i)=>{
+   const b=el('button','idea'),body=el('span'),h=el('strong','',headline);h.dir='auto';
+   body.append(h,el('small','',reason));b.append(el('span','','0'+(i+1)),body);
+   b.title='Apply to design '+letters[active];b.onclick=()=>{
+    remember();value().headline=String(headline).slice(0,140);$('ideas').close();side('type');sync()
+   };list.append(b)
+  })
+ }catch(err){put('ideaError',err.message)}
+}
+function ideas(){
+ if(current().range)$('ideaRange').value=span(current().range);
+ modeChange();if($('raw').value.trim())suggest();$('ideas').showModal()
+}
+click('openIdeas',ideas);click('ideasLink',ideas);click('suggest',suggest);
+$('raw').oninput=()=>{put('tname','');modeChange()};$('ideaRange').oninput=modeChange;
+click('clearText',()=>{$('raw').value='';put('tname','');modeChange();$('raw').focus()});
+$('raw').value=sampleScript;put('tname','Café workshop · Shorts Desk script');
+example()
+})();
+</script></body></html>

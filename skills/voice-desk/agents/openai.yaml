@@ -1,0 +1,4 @@
+interface:
+  display_name: "Voice Desk"
+  short_description: "Record, clean up and sync narration with a video"
+  default_prompt: "Use $voice-desk to prepare my script, time my voiceover and check the final mix before I export."

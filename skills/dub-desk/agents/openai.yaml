@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dub Desk"
+  short_description: "Record and time translated voiceovers line by line"
+  default_prompt: "Use $dub-desk to fit my translated voice takes to these video captions and prepare a synchronized dub."

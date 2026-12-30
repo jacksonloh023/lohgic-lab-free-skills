@@ -1,0 +1,4 @@
+interface:
+  display_name: "Translate Desk"
+  short_description: "Translate subtitles and export bilingual video"
+  default_prompt: "Use $translate-desk to translate my captions into Malay and export an English and Malay SRT with the original timing."

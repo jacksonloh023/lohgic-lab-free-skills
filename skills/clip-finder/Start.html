@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Clip Finder · LOHGIC LAB</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; frame-src 'self' blob:; img-src data:; media-src blob:; base-uri 'none'">
+<style>*{box-sizing:border-box}
+:root{font:15px/1.48 "Segoe UI",Arial,sans-serif;color:#1c2132;--ink:#1c2132;--line:#dededb;--accent:#c53921;--orange:#ed553a;--dim:#606578;background:#f8f7f3}
+body,h1,h2,h3,p{margin:0}body:has(dialog[open]){overflow:hidden}
+button,input,textarea,select{font:inherit;color:inherit}
+button,select,input{border:1px solid #d6d6d7;border-radius:10px;min-height:38px;background:#fff;padding:7px 14px;font-weight:600;font-size:14px}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;line-height:1.3;transition:background .14s,border-color .14s}
+button:hover{border-color:#999bad;background:#f7f7f9}button:focus-visible,textarea:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #6497ff;outline-offset:2px}
+svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round;flex:none}
+.row,.brand,.kicker,#ticks,.saveGroup{display:flex;align-items:center;gap:12px}.fill{flex:1}
+.wrap{width:min(1190px,92vw);margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}header .row{height:80px}
+.brand{font-size:24px;font-weight:750;letter-spacing:-1px;gap:11px}#logo{width:40px;height:40px;stroke:none}
+.dark,.dark:hover{background:var(--ink);color:white;border-color:var(--ink);padding:11px 17px}
+.dark:hover{background:#34394d}
+.bare,.close{background:transparent;border-color:transparent;color:var(--dim)}.close{font-size:24px;padding:1px 10px}
+.hot{background:var(--accent);color:white;border-color:var(--accent);font-size:15px;padding:13px 19px;gap:14px}.hot:hover{background:#aa331f;border-color:#aa331f}
+.doc{padding:23px 0 17px}.doc>svg{color:var(--dim)}
+#name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:17px;letter-spacing:-.25px}
+.tag,#num{font-size:12px;color:#635642;background:#ede9df;border-radius:6px;font-weight:600;padding:3px 9px}
+#map{background:#1c2132;color:white;padding:21px 28px 19px;border-radius:18px;box-shadow:0 4px 10px #00000008}
+h2{font-size:21px;letter-spacing:-.55px;line-height:1.25}
+#map h2{font-size:17px;letter-spacing:-.2px}
+#captionCount,#mapInfo{color:#c6c9d5;font-size:14px;font-weight:500}
+#bars{position:relative;margin:19px 0 9px;height:54px;background:#363b50;border-radius:8px}
+.seg{position:absolute;inset-block:0;background:var(--tone);border-radius:8px;min-height:0;overflow:hidden;border:2px solid var(--ink);padding:0;color:#1c2132;font-variant-numeric:tabular-nums}
+.seg:hover{background:var(--tone);border-color:white}
+.seg.active{border-color:#fff}
+.seg>span{position:relative;z-index:3;font-weight:700;padding:2px 8px;background:#1c2132;color:white;border-radius:5px;font-size:14px}
+#bars>svg{position:absolute;width:100%;height:100%;inset:0;pointer-events:none;opacity:.48}
+#ticks{justify-content:space-between;color:#c6c9d5;font:13px Consolas,monospace}
+.grid{display:grid;grid-template-columns:minmax(0,39fr) minmax(0,61fr);align-items:start;gap:25px;margin:24px 0 28px}
+.heading{margin-bottom:12px}#settings{padding:5px;font-size:14px;color:#505669}#num{vertical-align:middle;margin-left:4px}
+#cards{display:grid;gap:12px}
+.pick{display:flex;align-items:flex-start;justify-content:start;gap:14px;text-align:left;padding:18px 18px 17px;width:100%;background:white;border:1px solid var(--line);border-radius:15px}
+.pick[aria-pressed="true"]{background:#fff2ec;border-color:var(--orange);box-shadow:0 0 0 1px var(--orange) inset}
+.badge{display:grid;place-items:center;flex:none;width:34px;height:34px;background:var(--tone);border-radius:9px;font-weight:750;font-size:14px}
+.info{min-width:0;flex:1;display:grid;gap:6px}.info strong{font-size:18px;line-height:1.28;letter-spacing:-.35px;overflow-wrap:anywhere}.info small,.small{color:var(--dim);font-size:13.5px;font-weight:400;line-height:1.4}
+.info b{font-size:13px;line-height:1.4;letter-spacing:.1px;font-variant-numeric:tabular-nums}.pick[aria-pressed="true"] .info b{color:#ac301a}
+#suggest{margin:13px 6px}
+.detail{min-width:0;background:white;padding:22px 28px 19px;border-radius:18px;border:1px solid var(--line);box-shadow:0 7px 18px #1c213205}
+.kicker{font-size:12.5px;letter-spacing:1.3px;font-weight:750;color:#b8321d;text-transform:uppercase;gap:7px}
+.range{margin:6px 0 3px;flex-wrap:wrap;gap:7px 14px}#range{font-size:29px;font-weight:650;line-height:1.25;letter-spacing:-.8px;font-variant-numeric:tabular-nums}
+#span,#duration{background:#f1f1ee;padding:4px 10px;border-radius:7px;font-weight:700;font-size:14px}
+#quote{margin:19px 0;font-size:18px;line-height:1.53;letter-spacing:.02px;overflow-wrap:anywhere;max-height:350px;overflow:auto;white-space:pre-line}
+.feedback{padding:13px 16px 14px;background:#f6f5f1;border-radius:12px;font-size:15px}.feedback .kicker{color:#575969;margin-bottom:4px;font-size:11.5px}
+.actions{margin:20px 0 9px}.saveGroup{gap:0}.saveGroup button{border-radius:0;margin-right:-1px;padding:10px 13px}.saveGroup button:first-child{border-radius:9px 0 0 9px}.saveGroup button:last-child,.saveGroup.single button:first-child{border-top-right-radius:9px;border-bottom-right-radius:9px}
+#note{font-size:13px}footer{color:var(--dim);border-top:1px solid var(--line);font-size:13px;padding:18px 0 22px}footer span:first-child{font-weight:700;letter-spacing:1.7px}
+dialog{width:min(94vw,700px);color:inherit;border:0;border-radius:19px;padding:28px;max-height:92dvh;box-shadow:0 30px 70px #13162340}dialog::backdrop{background:#13162399;backdrop-filter:blur(3px)}
+h1{font-size:26px;letter-spacing:-.6px}dialog p{margin:8px 0 20px;color:#535869}h3{font-size:17px}
+textarea{resize:vertical;width:100%;margin:12px 0;height:clamp(160px,34vh,360px);background:#f9f9f8;padding:14px;border-radius:12px;border:1px solid var(--line);line-height:1.55}
+label{display:flex;align-items:center;gap:12px;font-weight:600}label span{white-space:nowrap;font-weight:400}
+input{width:84px;font-weight:500}.opts{justify-content:space-between;margin:0 0 12px}
+.bottom{margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+#error{color:var(--accent);margin:12px 0}
+#cut{width:min(94vw,830px)}
+#lines{height:min(48vh,520px);overflow:auto;border:1px solid var(--line);border-radius:11px;margin-top:18px;overscroll-behavior:contain}
+.line{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 13px;border-bottom:1px solid #e6e5e1}
+.line:last-child{border-bottom:none}.line.active{background:#fff2ec}.line small{font-size:13px;font-variant-numeric:tabular-nums;color:#52586a}.line div{overflow-wrap:anywhere}.line button{padding:5px 10px;min-height:32px;font-size:13px}.line button+button{margin-left:6px}
+.line .set{background:var(--ink);color:white}
+#desk{position:fixed;inset:0;padding:0;margin:0;max-width:none;max-height:none;width:100%;height:100dvh;border-radius:0}#desk[open]{display:flex;flex-direction:column}.dock{padding:9px 3%;background:#1c2132;color:white}.dock button{background:#363b50;border-color:#616478;color:white}.dock button:hover{background:#51576d}iframe{display:block;flex:1;width:100%;border:0}
+[hidden]{display:none!important}
+@media(max-width:1020px){.grid{gap:16px}.detail{padding:18px}.pick{padding:13px;gap:10px}.actions{flex-wrap:wrap}.actions .fill{display:none}.actions #go{flex:1}.info strong{font-size:16px}#range{font-size:24px}#quote{font-size:16px}}
+@media(max-width:810px){.grid{grid-template-columns:minmax(0,1fr)}#cards{display:flex;overflow-x:auto;padding:2px;scroll-snap-type:x mandatory}.pick{flex:none;max-width:315px;width:84%;scroll-snap-align:start}#map{padding:16px}#bars{height:42px}#deskLabel{display:none}#suggest{margin-bottom:0}header .row{height:70px}}
+@media(max-width:620px){.row{gap:7px}.brand{font-size:18px;gap:6px}#logo{width:32px;height:32px}button,.dark{font-size:13px;padding:8px 10px}#help{font-size:0;padding:0;min-width:26px;gap:0}#help:after{content:'?';font-size:15px}.doc{padding:15px 0}#name{font-size:14px}.doc>svg,#captionCount{display:none}#map h2{font-size:15px}#mapInfo{font-size:12px}#ticks{font-size:11px}.tag{font-size:11px;padding:3px 5px}.grid{margin:15px 0}.detail{padding:15px}.range{margin:12px 0 6px}#range{font-size:21px}.actions{align-items:stretch;flex-direction:column}.saveGroup button{flex:1}.hot{font-size:14px}footer{font-size:11px;flex-wrap:wrap}#ticks span:nth-child(even){display:none}dialog{padding:16px}.opts,.trim,.picker{flex-wrap:wrap}.trim .fill,.picker .fill{display:none}.trim label,.opts label{font-size:14px;justify-content:space-between;gap:6px}select{padding:7px;font-size:13px}.line{grid-template-columns:auto 1fr;gap:5px;padding:10px}.line div{grid-row:2;grid-column:1/-1}.line span{text-align:right}.opts label{width:100%}#lines{height:40vh}h1{font-size:22px}#editSource{white-space:nowrap}.info small{font-size:13px}}
+@media(max-width:380px){.brand{font-size:16px}.dark svg,.doc .tag{display:none}#new{font-size:12px;padding:8px}.row{gap:5px}.detail{padding:13px}.trim{font-size:13px}.trim label{width:100%}#adjust{padding:7px}#map{padding:12px}.seg>span{font-size:11px;padding:2px 4px}}
+</style></head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="edit" viewBox="0 0 24 24"><path d="M3 6h4m4 0h10M3 18h10m4 0h4M7 3v6m10 6v6M3 12h18"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM9 11h6m-6 5h6"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="shot" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 6-3v10l-6-3"/></symbol>
+</svg>
+<header><div class="wrap row">
+<div class="brand"><svg id="logo" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="80" height="80" rx="21" fill="#ed553a"/><path d="M28 18H17v12m35-12h11v12M28 62H17V50m35 12h11V50" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M33 26 Q30 24 30 28V52Q30 56 33 54L54 42Q57 40 54 38Z" fill="#fff"/></svg>Clip Finder</div>
+<span class="fill"></span><button class="bare" id="help">How to use</button><button id="new" class="dark"><svg><use href="#plus"/></svg>New transcript</button>
+</div></header>
+<main class="wrap">
+<div class="row doc">
+<svg><use href="#file"/></svg><strong id="name"></strong><span id="sampleTag" class="tag">Example</span><span class="fill"></span><button id="editSource">Edit transcript</button></div>
+<section id="map"><div class="row"><h2 id="mapName">Source timeline</h2><span id="captionCount"></span><span class="fill"></span><b id="mapInfo"></b></div>
+<div id="bars"></div><div id="ticks"></div></section>
+<div class="grid">
+<section class="left"><div class="row heading"><h2>Clip picks <span id="num"></span></h2><span class="fill"></span><button id="settings" class="bare"><svg><use href="#edit"/></svg><span id="goal"></span></button></div><div id="cards"></div>
+<p class="small" id="suggest"></p></section>
+<section class="detail">
+<div class="row"><span class="kicker" id="which"></span><span class="fill"></span><button id="adjust"><svg><use href="#edit"/></svg>Adjust clip</button></div>
+<div class="row range"><strong id="range"></strong><span id="span"></span></div>
+<div class="small" id="detailMeta"></div>
+<div id="quote" dir="auto"></div>
+<div class="feedback"><div class="kicker"><svg><use href="#shot"/></svg>Shot idea</div><div id="visual"></div></div>
+<div class="row actions"><div class="saveGroup"><button id="txt"><svg><use href="#down"/></svg>TXT</button><button id="srt">SRT</button><button id="vtt">VTT</button></div>
+<span class="fill"></span><button id="go" class="hot">Open in Shorts Desk<svg><use href="#arrow"/></svg></button></div>
+<div id="note" class="small"></div>
+</section>
+</div>
+<footer class="row"><span>LOHGIC LAB</span><span class="fill"></span>Works offline · Files stay on this device</footer>
+</main>
+<dialog id="source" aria-labelledby="sourceTitle"><form id="entry">
+<div class="row"><h1 id="sourceTitle">Your transcript</h1><span class="fill"></span><button type="button" class="close" aria-label="Close">×</button></div>
+<p>Paste your transcript or load a UTF-8 file. Include timed subtitles for precise cut points and caption exports.</p>
+<div class="row picker"><input type="file" accept=".txt,.srt,.vtt" hidden id="fileInput"><button id="upload" type="button"><svg><use href="#file"/></svg>Load TXT, SRT or VTT</button><span class="fill"></span><button id="example" class="bare" type="button">Use example</button></div>
+<textarea spellcheck="false" dir="auto" placeholder="Paste your text, timestamped notes or subtitles here…" id="raw" aria-label="Transcript"></textarea>
+<div class="row opts"><label>Target length <span><input id="target" type="number" min="1" max="600" value="30" required> sec</span></label><label>Speaking pace <span><input id="wpm" type="number" min="80" max="240" value="150" required> wpm</span></label></div>
+<div class="small">Speaking pace helps estimate the length of untimed text.</div>
+<p id="error" role="alert" hidden></p>
+<div class="row bottom"><button type="button" class="bare" id="clear">Clear text</button><span class="fill"></span><button class="hot" id="find">Find clips<svg><use href="#arrow"/></svg></button></div>
+</form></dialog>
+<dialog id="cut" aria-labelledby="cutTitle">
+<div class="row"><h1 id="cutTitle">Adjust clip</h1><span class="fill"></span><button class="close" aria-label="Close">×</button></div>
+<p>Set the first and last line. Everything in between stays in the clip.</p>
+<div class="row trim"><label>Start <select id="first"></select></label><label>End <select id="last"></select></label><span class="fill"></span><strong id="duration"></strong></div>
+<div id="lines"></div>
+<div class="row bottom"><button id="reset">Reset pick</button><span class="fill"></span><button id="apply" class="hot">Apply changes<svg><use href="#arrow"/></svg></button></div>
+</dialog>
+<dialog id="guide" aria-labelledby="guideTitle"><div class="row"><h1 id="guideTitle">How to use Clip Finder</h1><span class="fill"></span><button class="close" aria-label="Close">×</button></div>
+<h3>1. Bring the words</h3><p>Choose New transcript. Paste text, put a marker like [01:24] before each passage, or load plain SRT or WebVTT captions. Transcribe your audio or video first. This tool works with text only.</p>
+<h3>2. Review your picks</h3><p>Choose a length in seconds. Local rules look for openings, practical steps, natural endings and a good fit. Short transcripts may yield just one pick. Use Adjust clip to check nearby lines, especially qualifications and speaker changes.</p>
+<h3>3. Save the script or captions</h3><p>TXT saves the selected words. SRT and VTT use the original subtitle timing, starting at zero and keeping gaps. Check source times against your recording before cutting in your video editor.</p>
+<p>Text without timing uses an estimated reading pace. For markers, the next start is a reference only. The last passage uses your speaking pace. For East Asian scripts the count approximates reading units.</p>
+<h3>4. Continue in Shorts Desk</h3><p>Open your pick to rehearse or review captions. Use a trimmed recording for playback. For untimed text, time a real take to improve your estimated captions. Export any edits before closing. The portable HTML copy contains the original pick and its text.</p></dialog>
+<dialog id="desk" aria-label="Shorts Desk"><div class="row dock"><button id="back">← Clip Finder</button><span class="fill"></span><span id="deskLabel"></span><button id="portable"><svg><use href="#down"/></svg>Save handoff</button></div><iframe title="Shorts Desk" id="preview" sandbox="allow-scripts allow-modals allow-downloads"></iframe></dialog>
+<script>
+const deskTemplate="\u003c!doctype html>\n\u003chtml lang=\"en\">\n\u003chead>\n\u003cmeta charset=\"utf-8\">\n\u003cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n\u003cmeta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src blob:; img-src data:\">\n\u003ctitle>Shorts Desk · LOHGIC LAB\u003c/title>\n\u003cstyle>*{box-sizing:border-box}\n:root{font:16px/1.5 \"Segoe UI Variable\",\"Segoe UI\",Arial,sans-serif;color:#202038;background:#f5f5fa;--ink:#202038;--purple:#5c40da;--pale:#f0edff;--muted:#66677e;--stroke:#e2e2ec;--white:#fff}\nbody,h1,h2,p{margin:0}body{min-height:100vh}\n[hidden]{display:none!important}\n.wrap{max-width:1144px;width:92%;margin:auto}\nsvg{width:19px;height:19px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;vertical-align:middle}\ninput,button,textarea,select{font:inherit;color:inherit}\n:focus-visible{outline:3px solid #9184ed;outline-offset:2px}\nbutton,select{border:1px solid transparent;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:white;cursor:pointer;padding:10px 16px;font-size:14px;font-weight:600;transition:background .15s,border-color .15s;white-space:nowrap}\nbutton:disabled{cursor:default;opacity:.52}\nbutton:not(:disabled):active{transform:translateY(1px)}\nbutton:not(:disabled):hover{background:#efeff7}\nheader{background:white;border-bottom:1px solid var(--stroke)}\n.bar,.row,.head,h2,.identity,footer,footer span,nav,.mark{display:flex;align-items:center}\n.row,.head,footer{justify-content:space-between;gap:12px}\n.bar{height:76px;display:grid;grid-template-columns:1fr auto 1fr}\n.identity{font-size:22px;font-weight:750;letter-spacing:-.95px;gap:10px}\n.mark{width:36px;height:36px;justify-content:center;gap:3px;border-radius:11px;background:var(--purple);overflow:hidden}\n.mark i{height:12px;width:3px;transform:skew(-12deg);background:white;border-radius:4px}\n.mark i:nth-child(2){height:23px}.mark i:nth-child(3){height:18px}.mark i:nth-child(4){height:10px;background:#cafe92}\nnav{gap:2px;background:#f2f2f7;padding:4px;border-radius:12px}\nnav button{background:transparent;color:var(--muted);padding:7px 20px;font-size:14px}\nnav button[aria-pressed=true]{background:white;color:var(--purple);box-shadow:0 1px 4px #2527501c}\n.ghost{background:none;color:var(--muted);justify-self:end;padding:8px}\n.primary{background:var(--purple);color:white;box-shadow:0 2px 4px #402da118}\n.primary:not(:disabled):hover{background:#4931bf}\n.secondary,select{border-color:#dcdde9}\n.large{padding:13px 21px;gap:16px;font-size:15px}\n.link{padding:4px;background:none;color:var(--purple);font-weight:600}\n.link:not(:disabled):hover{background:var(--pale)}\n.muted{color:var(--muted)}\n.head{margin:40px 0 25px}\nh1{font-size:36px;line-height:1.16;font-weight:700;letter-spacing:-1.55px}\n.head p{margin-top:8px;font-size:16px}\np{color:var(--muted);font-size:14px;line-height:1.5}\n.grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(355px,1fr);gap:24px}\n.stack,.paper{display:flex;flex-direction:column;gap:20px}\narticle,dialog{border-radius:19px;border:1px solid var(--stroke);padding:25px 27px;background:white;box-shadow:0 2px 3px #2e266504}\nh2{gap:9px;font-size:17px;line-height:1.4;font-weight:650;letter-spacing:-.36px}\nh2 svg{color:var(--purple);width:20px;height:20px}\n.paper{flex:1;gap:0;padding-bottom:16px}\n.right{gap:14px}\n#script{border:0;font-size:19px;line-height:1.72;letter-spacing:-.25px;background:transparent;min-height:240px;width:100%;resize:vertical;flex:1;padding:0;margin:18px 0 15px;overflow-y:auto}\n#script:focus-visible{outline:none}\n.paper:focus-within{border-color:#b1a8eb;box-shadow:0 0 0 3px #eae6ff}\n.foot,.last{border-top:1px solid var(--stroke);padding-top:13px;font-size:14px;color:var(--muted)}\n.rehearse{padding-top:22px;padding-bottom:22px}\n.rehearse p{margin-top:5px}.dot{height:9px;width:9px;background:#ee674c;border-radius:100%}\n#record.timing{background:#ffefeb;color:#a33119;border-color:#f3cbbe}\n.timing .dot{border-radius:2px}\n.take{margin-top:14px;padding-top:10px;border-top:1px solid var(--stroke);font-size:14px;color:var(--muted)}\n#elapsed{font-size:22px;font-variant-numeric:tabular-nums;color:var(--ink)}\n.readout{border:0;color:white;background:radial-gradient(at 95% 0%,#403779,transparent 65%),#211f42;padding:26px 28px;--lime:#c2f39d}\n.readout strong{font-size:15px;font-weight:550;color:#eeecff}\n.readout.over{--lime:#ffc191}\n#status{font-size:12px;font-weight:650;letter-spacing:.1px;color:var(--lime);padding:5px 10px;border-radius:15px;background:#ffffff14}\n.time{display:flex;gap:12px;align-items:baseline;margin:10px 0 13px;flex-wrap:wrap}\n.time b{font-size:clamp(44px,4.1vw,64px);line-height:1.2;letter-spacing:-2.7px;font-weight:650;font-variant-numeric:tabular-nums}\n.time span{color:#c2c0dc;font-size:20px;letter-spacing:-.55px}\n#meter{width:100%;height:56px;display:block;stroke:none}\n#hint{margin-top:17px;font-size:15px;color:#f2f1ff;min-height:23px}\n.settings{padding:22px 27px 23px;flex:1}\n#custom{display:inline-flex;align-items:center;gap:4px;font-size:14px;color:var(--muted);padding:2px 8px;border-radius:7px;background:#f6f6fa}\n#target{width:54px;text-align:right;border:0;background:none;font-weight:600;color:var(--ink);padding:3px}\n#presets{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:13px 0 22px;padding-bottom:22px;border-bottom:1px solid var(--stroke)}\n#presets button{border:1px solid var(--stroke);padding:9px 5px}\n#presets button[aria-pressed=true]{border-color:var(--purple);color:var(--purple);background:var(--pale)}\n#paceLabel{font-weight:600;color:var(--purple);font-size:15px}\ninput[type=range]{accent-color:var(--purple);cursor:pointer;margin:0;display:block;width:100%}\n#pace{margin:17px 0 7px}\n.ends{color:var(--muted);font-size:13px}\nfooter{margin:26px 0 22px;color:var(--muted);font-size:13px}\nfooter span{gap:7px}\nfooter svg{width:16px;height:16px}\n.brand{font-weight:750;letter-spacing:1.2px;font-size:12px}\ndialog{max-width:500px;width:94%;padding:30px;color:var(--ink);border:0;box-shadow:0 20px 85px #24244535}\ndialog::backdrop{background:#1d183863}\ndialog p,dialog label{display:block;margin:15px 0;font-size:15px}\ndialog h2{font-size:22px}dialog input,dialog select{display:block;width:100%;padding:10px;border:1px solid #d5d5e0;border-radius:8px;margin-top:6px}\ndialog .row{margin-top:23px}#replaceMsg,#problem{color:#983d27;background:#fff1eb;border-radius:8px;padding:10px}\n#toast{position:fixed;text-align:center;max-width:90%;width:max-content;bottom:20px;left:50%;transform:translateX(-50%);background:#24223f;color:white;padding:13px 20px;border-radius:12px;font-size:15px;box-shadow:0 5px 24px #0002;z-index:5}\n\n.actions{gap:9px}\n.editing{grid-template-columns:minmax(0,1.58fr) minmax(320px,1fr);align-items:start}\n.lines{padding-bottom:13px}\n#origin{margin:5px 0 16px;overflow-wrap:anywhere}\n#problem{font-size:14px;margin:8px 0}\n#cues{overflow:auto;max-height:clamp(370px,52vh,710px);scrollbar-width:thin;scrollbar-color:#cdcadf transparent;border-top:1px solid var(--stroke)}\n.cue{display:grid;grid-template-columns:31px 1fr auto;column-gap:10px;row-gap:6px;padding:15px 6px 15px 2px;border-bottom:1px solid var(--stroke)}\n.cue:last-child{border-bottom:none}\n.cue .jump{grid-row:1/span 2;align-self:start;border-radius:8px;padding:4px 0;font-size:13px;background:#f1f1f6;color:var(--muted)}\n.cue.active .jump{background:var(--purple);color:#fff}\n.cue.invalid{background:#fff6f2}\n.cue .times{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}\n.cue input,.cue textarea{font-size:13px;border-radius:6px;padding:4px 5px;border:1px solid var(--stroke)}\n.cue input{width:112px;text-align:center;font:13px/1.4 Consolas,monospace}\n.cue textarea{grid-column:2/-1;padding:5px 9px;font-size:16px;resize:vertical;min-height:38px;height:38px;width:100%;background:#f9f9fc;field-sizing:content}\n.cue textarea:focus{background:white}\n.tools{display:flex;gap:5px}\n.tools button{padding:4px 7px;font-size:13px;font-weight:500}\n.last{margin-top:4px}\n.preview{padding-bottom:22px}\n.stage{height:clamp(310px,48vh,490px);margin:14px auto;background:#201e32;position:relative;border-radius:13px;overflow:hidden;isolation:isolate;aspect-ratio:9/16;max-width:100%}\n.scenery,#video{stroke:none;width:100%;height:100%;object-fit:contain;position:absolute;inset:0}\n.stage.film{aspect-ratio:var(--ratio,9/16);width:auto;max-width:100%;background:#151421}\n.stage.wide{width:100%;height:auto;min-height:100px}\n.stage.wide #overlay{font-size:16px;bottom:8%}\n.stage.film .scenery{display:none}\n#overlay{position:absolute;left:6%;right:6%;bottom:19%;max-height:72%;overflow:auto;font-weight:700;font-size:clamp(17px,2.45vh,23px);text-align:center;letter-spacing:-.55px;line-height:1.17;padding:7px 9px;background:#10101bda;color:white;border-radius:8px;white-space:pre-line;overflow-wrap:anywhere}\n#overlay:empty{display:none}\n.player{gap:12px}\n#play{width:40px;height:40px;color:white;border-radius:100%;padding:0 0 0 1px;background:var(--purple);flex-shrink:0}\n#seek{min-width:0}\n#position{font-variant-numeric:tabular-nums;font-size:13px}\n#videoNote{font-size:13px;margin-top:10px;overflow-wrap:anywhere}\n@media(max-width:1050px){\n  .grid{gap:16px}.stack{gap:16px}article,.settings,.readout{padding:20px}\n  .cue .tools{grid-row:3;grid-column:2/-1}\n  .cue textarea,.cue .times{grid-column:2/-1}\n}\n@media(max-width:820px){\n  .wrap{width:93%}.grid{grid-template-columns:1fr}.head{margin:28px 0 22px;flex-wrap:wrap;gap:17px}.head p{font-size:15px}\n  .bar{height:auto;min-height:70px;gap:10px}nav button{padding:7px 11px}\n  .identity{font-size:20px}.ghost span{display:none}#help:after{content:\"Help\"}#script{min-height:180px}\n  .stack{display:contents}.paper{grid-row:1}.readout{grid-row:2}.settings{grid-row:3}.rehearse{grid-row:4}\n  .readout{padding:22px}.time b{font-size:50px}.time{margin:8px 0}#meter{height:46px}#hint{margin-top:12px}\n  .editing{display:flex;flex-direction:column}.editing article{width:100%}.stage{height:280px}\n  .cue .tools{grid-row:1;grid-column:3}.cue .times{grid-column:2}.cue textarea{grid-column:2/-1}\n}\n@media(max-width:620px){\n  .wrap{width:92%}.bar{grid-template-columns:1fr auto;padding:14px 0 12px}\n  nav{grid-row:2;grid-column:1/-1}nav button{flex:1}\n  h1{font-size:30px}.head{margin:22px 0 18px;gap:14px}\n  .large{padding:10px 16px;width:100%}\n  h2{font-size:16px;gap:6px}.right{gap:6px}.link{font-size:13px}\n  article,.settings,.readout{padding:17px;border-radius:15px}\n  #script{margin:14px 0;font-size:17px;line-height:1.55;min-height:198px}.paper{padding-bottom:12px}\n  .foot,.foot button{font-size:13px}.time b{font-size:44px}.time span{font-size:17px}\n  .rehearse .row{flex-wrap:wrap}footer{flex-wrap:wrap;gap:8px;justify-content:center}\n  .actions{width:100%;gap:7px}.actions>*{flex:1;padding:10px 7px;font-size:13px}\n  .cue .tools{grid-row:3;grid-column:2/-1}.cue .times{grid-column:2/-1;gap:4px}.cue input{min-width:0;width:106px;font-size:12px}\n  .cue{grid-template-columns:26px 1fr auto;column-gap:6px;padding-right:1px}\n  .stage{height:255px}.row{gap:7px}.paper>.row:first-child{flex-wrap:wrap}.right{margin-left:auto}\n  #overlay{font-size:16px}dialog{padding:20px}\n}\n@media(max-width:375px){.cue .times{flex-wrap:wrap}.paper h2 svg{display:none}.paper h2{font-size:15px}.link{font-size:12px}.actions svg{display:none}.foot{flex-wrap:wrap}.lines{padding:13px}.actions select{max-width:72px}}\n\u003c/style>\n\u003c/head>\n\u003cbody>\n\u003csvg width=\"0\" height=\"0\" aria-hidden=\"true\" style=\"position:absolute\">\u003cdefs>\n\u003csymbol id=\"i-wave\" viewBox=\"0 0 24 24\">\u003cpath d=\"M3 10v4m4-8v12m5-16v20m5-15v10m4-7v4\"/>\u003c/symbol>\n\u003csymbol id=\"i-watch\" viewBox=\"0 0 24 24\">\u003ccircle cx=\"12\" cy=\"14\" r=\"8.5\"/>\u003cpath d=\"M10 1.5h4M12 5V2m6 5 2-2m-8 5v4l3 1\"/>\u003c/symbol>\n\u003csymbol id=\"i-cc\" viewBox=\"0 0 24 24\">\u003crect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"3\"/>\u003cpath d=\"M10 10.2a2.5 2.5 0 1 0 0 3.6m8-3.6a2.5 2.5 0 1 0 0 3.6\"/>\u003c/symbol>\n\u003csymbol id=\"i-help\" viewBox=\"0 0 24 24\">\u003ccircle cx=\"12\" cy=\"12\" r=\"9.4\"/>\u003cpath d=\"M9.5 9a2.55 2.55 0 1 1 4.1 2c-1.2 1-1.6 1.1-1.6 2.3m0 3.6v-.1\"/>\u003c/symbol>\n\u003csymbol id=\"i-save\" viewBox=\"0 0 24 24\">\u003cpath d=\"M12 3v12m5-5-5 5-5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4\"/>\u003c/symbol>\n\u003csymbol id=\"i-load\" viewBox=\"0 0 24 24\">\u003cpath d=\"M12 15V3M7 8l5-5 5 5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4\"/>\u003c/symbol>\n\u003csymbol id=\"i-arrow\" viewBox=\"0 0 24 24\">\u003cpath d=\"M4 12h16m-7-7 7 7-7 7\"/>\u003c/symbol>\n\u003csymbol id=\"i-doc\" viewBox=\"0 0 24 24\">\u003cpath d=\"M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zm0 0v6h6M8 13h8m-8 4h6\"/>\u003c/symbol>\n\u003csymbol id=\"i-video\" viewBox=\"0 0 24 24\">\u003crect x=\"2\" y=\"5\" width=\"13\" height=\"14\" rx=\"2\"/>\u003cpath d=\"m15 10 7-4v12l-7-4z\"/>\u003c/symbol>\n\u003csymbol id=\"i-check\" viewBox=\"0 0 24 24\">\u003cpath d=\"m5 12 4.5 4.5L19 7\"/>\u003c/symbol>\n\u003csymbol id=\"i-shield\" viewBox=\"0 0 24 24\">\u003cpath d=\"M12 2 3 5v6c0 5 4 9 9 11 5-2 9-6 9-11V5zM8 11l3 3 5-5\"/>\u003c/symbol>\n\u003c/defs>\u003c/svg>\n\u003cheader>\u003cdiv class=\"wrap bar\">\n  \u003cdiv class=\"identity\">\u003cdiv class=\"mark\">\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003ci>\u003c/i>\u003c/div>Shorts Desk\u003c/div>\n  \u003cnav aria-label=\"Tools\">\n    \u003cbutton id=\"timerTab\" aria-pressed=\"true\">\u003csvg>\u003cuse href=\"#i-watch\"/>\u003c/svg>Script timer\u003c/button>\n    \u003cbutton id=\"captionsTab\" aria-pressed=\"false\">\u003csvg>\u003cuse href=\"#i-cc\"/>\u003c/svg>Captions\u003c/button>\n  \u003c/nav>\n  \u003cbutton id=\"help\" class=\"ghost\">\u003csvg>\u003cuse href=\"#i-help\"/>\u003c/svg>\u003cspan>How to use\u003c/span>\u003c/button>\n\u003c/div>\u003c/header>\n\u003cmain class=\"wrap\">\n\u003csection id=\"timer\">\n  \u003cdiv class=\"head\">\n    \u003cdiv>\u003ch1>Script timer\u003c/h1>\u003cp>See how long your voiceover takes and fit it to your video.\u003c/p>\u003c/div>\n    \u003cbutton class=\"primary large\" id=\"make\">Create captions \u003csvg>\u003cuse href=\"#i-arrow\"/>\u003c/svg>\u003c/button>\n  \u003c/div>\n  \u003cdiv class=\"grid\">\n   \u003cdiv class=\"stack\">\n    \u003carticle class=\"paper\">\n      \u003cdiv class=\"row\">\u003ch2>\u003csvg>\u003cuse href=\"#i-doc\"/>\u003c/svg>\u003clabel for=\"script\">Voiceover script\u003c/label>\u003c/h2>\n       \u003cdiv class=\"row right\">\u003cbutton class=\"link\" id=\"example\">Load example\u003c/button>\u003cbutton class=\"link muted\" id=\"clear\">Clear\u003c/button>\u003c/div>\n      \u003c/div>\n      \u003ctextarea id=\"script\" dir=\"auto\" aria-describedby=\"counts\" placeholder=\"Type or paste the words you plan to say…\">\u003c/textarea>\n      \u003cdiv class=\"row foot\">\u003cspan id=\"counts\">\u003c/span>\u003cbutton class=\"link\" id=\"saveTxt\">\u003csvg>\u003cuse href=\"#i-save\"/>\u003c/svg>Save TXT\u003c/button>\u003c/div>\n    \u003c/article>\n    \u003carticle class=\"rehearse\">\n      \u003cdiv class=\"row\">\u003cdiv>\u003ch2>\u003csvg>\u003cuse href=\"#i-watch\"/>\u003c/svg>Rehearse aloud\u003c/h2>\u003cp id=\"rehearseNote\">Time a real take. Your microphone stays off.\u003c/p>\u003c/div>\n        \u003cbutton id=\"record\" class=\"secondary\">\u003cspan class=\"dot\">\u003c/span>\u003cspan id=\"recLabel\">Start timer\u003c/span>\u003c/button>\n      \u003c/div>\n      \u003cdiv class=\"row take\" hidden id=\"take\">\u003cstrong id=\"elapsed\">0:00.0\u003c/strong>\u003cspan id=\"speed\">\u003c/span>\u003cbutton id=\"reset\" class=\"link\">Reset\u003c/button>\u003c/div>\n    \u003c/article>\n   \u003c/div>\n   \u003cdiv class=\"stack\">\n    \u003carticle class=\"readout\">\n      \u003cdiv class=\"row\">\u003cstrong id=\"estimateLabel\">Estimated read\u003c/strong>\u003cspan id=\"status\">\u003c/span>\u003c/div>\n      \u003cdiv class=\"time\">\u003cb id=\"duration\">0:00.0\u003c/b>\u003cspan id=\"targetTime\">\u003c/span>\u003c/div>\n      \u003csvg id=\"meter\" viewBox=\"0 0 400 60\" preserveAspectRatio=\"none\" aria-hidden=\"true\">\u003c/svg>\n      \u003cdiv id=\"hint\" aria-live=\"polite\">\u003c/div>\n    \u003c/article>\n    \u003carticle class=\"settings\">\n      \u003cdiv class=\"row\">\u003ch2>Target length\u003c/h2>\u003clabel id=\"custom\">\u003cinput type=\"number\" min=\"1\" step=\"1\" value=\"30\" id=\"target\" aria-label=\"Target seconds\"> sec\u003c/label>\u003c/div>\n      \u003cdiv id=\"presets\">\u003cbutton>15s\u003c/button>\u003cbutton>30s\u003c/button>\u003cbutton>45s\u003c/button>\u003cbutton>60s\u003c/button>\u003c/div>\n      \u003cdiv class=\"row\">\u003ch2>\u003clabel for=\"pace\">Speaking pace\u003c/label>\u003c/h2>\u003coutput for=\"pace\" id=\"paceLabel\">\u003c/output>\u003c/div>\n      \u003cinput type=\"range\" id=\"pace\" min=\"80\" max=\"240\" step=\"1\" value=\"150\">\n      \u003cdiv class=\"row ends\">\u003cspan>Relaxed\u003c/span>\u003cspan>Fast\u003c/span>\u003c/div>\n    \u003c/article>\n   \u003c/div>\n  \u003c/div>\n\u003c/section>\n\u003csection id=\"captions\" hidden>\n  \u003cdiv class=\"head\">\n    \u003cdiv>\u003ch1>Caption editor\u003c/h1>\u003cp>Check each line against your video and export subtitles.\u003c/p>\u003c/div>\n    \u003cdiv class=\"row actions\">\u003cbutton id=\"import\" class=\"secondary\">\u003csvg>\u003cuse href=\"#i-load\"/>\u003c/svg>Import\u003c/button>\n      \u003cinput hidden type=\"file\" id=\"subFile\" accept=\".srt,.vtt\">\n      \u003cselect id=\"fileType\" aria-label=\"Subtitle format\">\u003coption value=\"srt\">SRT\u003c/option>\u003coption value=\"vtt\">VTT\u003c/option>\u003c/select>\n      \u003cbutton id=\"export\" class=\"primary\">\u003csvg>\u003cuse href=\"#i-save\"/>\u003c/svg>Export\u003c/button>\u003c/div>\n  \u003c/div>\n  \u003cdiv class=\"grid editing\">\n    \u003carticle class=\"lines\">\n      \u003cdiv class=\"row\">\u003ch2>\u003csvg>\u003cuse href=\"#i-cc\"/>\u003c/svg>\u003cspan id=\"num\">Captions\u003c/span>\u003c/h2>\u003cbutton class=\"link\" id=\"rebuild\">From script\u003c/button>\u003c/div>\n      \u003cp id=\"origin\">\u003c/p>\n      \u003cdiv id=\"problem\" role=\"status\" hidden>\u003c/div>\n      \u003cdiv id=\"cues\">\u003c/div>\n      \u003cdiv class=\"row last\">\u003cbutton id=\"add\" class=\"link\">+ Add caption\u003c/button>\u003cbutton id=\"undo\" class=\"link muted\" disabled>Undo edit\u003c/button>\u003c/div>\n    \u003c/article>\n    \u003carticle class=\"preview\">\n      \u003cdiv class=\"row\">\u003ch2>Preview\u003c/h2>\u003cbutton class=\"link\" id=\"media\">\u003csvg>\u003cuse href=\"#i-video\"/>\u003c/svg>\u003cspan id=\"mediaTitle\">Add video\u003c/span>\u003c/button>\n       \u003cinput hidden type=\"file\" id=\"mediaFile\" accept=\"video/*,audio/*\">\u003c/div>\n      \u003cdiv class=\"stage\" id=\"stage\">\n        \u003csvg class=\"scenery\" aria-hidden=\"true\" viewBox=\"0 0 270 480\" preserveAspectRatio=\"xMidYMid slice\">\n        \u003cdefs>\u003clinearGradient id=\"sky\" x2=\"0\" y2=\"1\">\u003cstop stop-color=\"#6561b9\"/>\u003cstop offset=\".45\" stop-color=\"#e8bacb\"/>\u003cstop offset=\".7\" stop-color=\"#ffcf90\"/>\u003c/linearGradient>\u003c/defs>\n        \u003cpath fill=\"url(#sky)\" d=\"M0 0h270v480H0z\"/>\n        \u003cg fill=\"#fff2d3\">\u003ccircle cx=\"159\" cy=\"183\" r=\"51\"/>\u003cpath d=\"M55 65l2 8 7 2-7 1-2 8-2-8-7-1 7-2zm163 27 1 5 6 2-6 1-1 6-2-6-5-1 5-2z\"/>\u003ccircle cx=\"83\" cy=\"103\" r=\"2.3\"/>\u003ccircle cx=\"140\" cy=\"43\" r=\"1.6\"/>\u003c/g>\n        \u003cpath d=\"M0 192q39-23 88 3t103 6 79-36v315H0\" fill=\"#ad80ac\"/>\n        \u003cpath d=\"M0 210q46-4 101 16t169-13v267H0\" fill=\"#8764a4\"/>\n        \u003cpath d=\"M0 249q60 15 157-8t113-8v247H0\" fill=\"#5d4b8e\"/>\n        \u003cpath d=\"M0 248q55-8 154 23t116-14v223H0\" fill=\"#3c3773\"/>\n        \u003cpath d=\"M0 344q35-46 130-29t140-28v193H0\" fill=\"#25274f\"/>\n        \u003cpath d=\"M0 346q70 16 154-5t116 5v134H0\" fill=\"#161836\"/>\n        \u003c/svg>\n        \u003cvideo id=\"video\" playsinline hidden>\u003c/video>\u003cdiv id=\"overlay\" dir=\"auto\">\u003c/div>\n      \u003c/div>\n      \u003cdiv class=\"row player\">\u003cbutton id=\"play\" aria-label=\"Play preview\">▶\u003c/button>\u003cinput type=\"range\" min=\"0\" max=\"1\" value=\"0\" step=\"1\" id=\"seek\" aria-label=\"Preview position\">\u003cspan id=\"position\">0:00\u003c/span>\u003c/div>\n      \u003cp id=\"videoNote\">Play the captions here or add a local video or audio file to check the timing.\u003c/p>\n    \u003c/article>\n  \u003c/div>\n\u003c/section>\n\u003cfooter>\u003cspan class=\"brand\">LOHGIC LAB\u003c/span>\u003cspan>\u003csvg>\u003cuse href=\"#i-shield\"/>\u003c/svg>Works offline · Files stay on this device\u003c/span>\u003c/footer>\n\u003c/main>\n\u003cdialog id=\"guide\">\u003ch2>How to use Shorts Desk\u003c/h2>\n\u003cp>\u003cb>1. Check your script.\u003c/b> Replace the example with your spoken words. Set a target in seconds and choose a reading pace. For languages without spaces, estimates can be rough.\u003c/p>\n\u003cp>\u003cb>2. Read it aloud.\u003c/b> Start and stop the timer for a more accurate duration. This measures elapsed time only. Changing the script or pace resets the take.\u003c/p>\n\u003cp>\u003cb>3. Create or import.\u003c/b> Create captions from the script, or go to Captions to import a plain-text SRT or WebVTT file. Edits in the caption editor leave your script unchanged.\u003c/p>\n\u003cp>\u003cb>4. Check and export.\u003c/b> Generated timings are estimates. Add a local video or audio track to check them. Select a line number to jump there. Edit times in hours, minutes, seconds and milliseconds. For example, 00:00:02.500 is two and a half seconds.\u003c/p>\n\u003cp>Export saves plain subtitle text and times. It leaves out styling and position. The player previews files, without transcribing or rendering video. Save your text and subtitles before closing the page.\u003c/p>\n\u003cform method=\"dialog\">\u003cbutton class=\"primary\">Got it\u003c/button>\u003c/form>\u003c/dialog>\n\u003cdialog id=\"builder\">\n\u003cform id=\"builderForm\">\u003ch2>Create captions\u003c/h2>\u003cp id=\"basis\">\u003c/p>\n\u003clabel>Spoken duration in seconds\u003cinput id=\"seconds\" type=\"number\" min=\"0.001\" required step=\"0.001\">\u003c/label>\n\u003clabel>Words per caption, up to\u003cselect id=\"group\">\u003coption>2\u003c/option>\u003coption>3\u003c/option>\u003coption>4\u003c/option>\u003coption selected>5\u003c/option>\u003coption>6\u003c/option>\u003coption>7\u003c/option>\u003coption>8\u003c/option>\u003coption>10\u003c/option>\u003c/select>\u003c/label>\n\u003cp>We'll distribute the words across this duration. Check the estimates against your recording.\u003c/p>\n\u003cp id=\"replaceMsg\" hidden>Creating a new set replaces the current captions. Save any edits first.\u003c/p>\n\u003cdiv class=\"row\">\u003cbutton type=\"button\" class=\"secondary\" id=\"cancelMake\">Cancel\u003c/button>\u003cbutton type=\"submit\" class=\"primary\" id=\"generate\">Create captions\u003c/button>\u003c/div>\u003c/form>\n\u003c/dialog>\n\u003cdiv role=\"status\" id=\"toast\" hidden>\u003c/div>\n\u003cscript>(() => {\n  'use strict';\n  const clean = text => String(text ?? '').replace(/\\r\\n?/g, '\\n');\n  // A word is one space-delimited spoken unit. For unspaced CJK text,\n  // count individual Han, kana and Hangul characters as an approximation.\n  const words = /[\\p{sc=Han}\\p{sc=Hiragana}\\p{sc=Katakana}\\p{sc=Hangul}]\\p{M}*|[^\\s\\p{sc=Han}\\p{sc=Hiragana}\\p{sc=Katakana}\\p{sc=Hangul}]+/gu;\n  function* units(text) {\n    for (const match of text.matchAll(words)) {\n      if (/[\\p{L}\\p{N}]/u.test(match[0])) yield match;\n    }\n  }\n\n  function count(text) {\n    let n = 0;\n    for (const _ of units(clean(text))) n++;\n    return n;\n  }\n\n  function make(text, seconds, wordsPerCue = 5) {\n    const src = clean(text).trim();\n    const tokens = [...units(src)];\n    if (!tokens.length) return [];\n    const total = Math.round(Number(seconds) * 1000);\n    const size = Number(wordsPerCue);\n    if (!Number.isSafeInteger(total) || total \u003c 1) throw Error('Enter a positive duration in seconds.');\n    if (!Number.isSafeInteger(size) || size \u003c 1) throw Error('Use a whole number of words per caption.');\n\n    // Slice at source offsets so punctuation and unspaced scripts survive.\n    const stops = tokens.map((word, i) => {\n      const end = word.index + word[0].length;\n      const next = tokens[i + 1]?.index ?? src.length;\n      const gap = src.slice(end, next);\n      const open = gap.search(/[“‘「『（【]/u);\n      const cut = open \u003c 0 || !tokens[i + 1] ? next : end + open;\n      const tail = src.slice(word.index, cut).trim();\n      const strong = /[.!?…。！？][”’\"'»」』)）\\]]*$/.test(tail) || gap.includes('\\n');\n      const soft = /[,;:、，；：—][”’\"'»」』)）\\]]*$/.test(tail);\n      return { cut, strong, soft };\n    });\n    const parts = [];\n    let from = 0, first = 0, weight = 0;\n    const carry = /^(?:the|a|an|my|your|their|its|our|his|her|these|those|and|or|but|to|of|in|into|on|with|for|at|from|by|if|when|than|as|this|that)$/i;\n    function beforeLink(i,n) {\n      if (size\u003c4 || n\u003cMath.floor(size/2) || n>=size || i+1>=tokens.length || !carry.test(tokens[i+1][0])) return false;\n      // Move a trailing connector and its article into the following phrase.\n      const limit=i+size-n;\n      if (limit>=tokens.length-1) return false;\n      for (let j=i+1;j\u003c=limit;j++) {\n        if (stops[j].strong || stops[j].soft) return false;\n        if (!carry.test(tokens[j][0]) && !((j===limit) && stops[j+1]?.strong)) return false;\n      }\n      return true;\n    }\n    stops.forEach(({ cut, strong, soft }, i) => {\n      const n = i + 1 - first;\n      const last = i === stops.length - 1;\n      // If the next word would sit alone, move one word into that cue.\n      const balance = size >= 3 && n === size - 1 && (i + 3 === stops.length || stops[i + 2]?.strong) && !stops[i + 1]?.strong && !carry.test(tokens[i][0]);\n      if (!last && !strong && !(soft && n >= size / 2) && n \u003c size && !balance && !beforeLink(i,n)) return;\n      weight += n + (strong ? 0.55 : soft ? 0.25 : 0);\n      parts.push({ text: src.slice(from, cut).trim().replace(/\\s+/g, ' '), weight });\n      from = cut;\n      first = i + 1;\n    });\n    if (total \u003c parts.length) throw Error('Allow at least one millisecond per caption.');\n    let end = 0;\n    return parts.map((part, i) => {\n      const start = end;\n      const latest = total - (parts.length - 1 - i);\n      end = Math.min(latest, Math.max(start + 1, Math.round(total * (part.weight / weight))));\n      return { start, end, text: part.text };\n    });\n  }\n\n  const pad = (n, length = 2) => String(n).padStart(length, '0');\n  function format(ms) {\n    if (!Number.isSafeInteger(ms) || ms \u003c 0) return '';\n    return pad(Math.floor(ms / 3600000)) + ':' + pad(Math.floor(ms / 60000) % 60) + ':' +\n      pad(Math.floor(ms / 1000) % 60) + '.' + pad(ms % 1000, 3);\n  }\n\n  function toMs(time) {\n    const m = /^(?:(\\d{2,}):)?([0-5]\\d):([0-5]\\d)[.,](\\d{3})$/.exec(String(time).trim());\n    if (!m) return NaN;\n    const ms = Number(m[1] || 0) * 3600000 + Number(m[2]) * 60000 + Number(m[3]) * 1000 + Number(m[4]);\n    return Number.isSafeInteger(ms) ? ms : NaN;\n  }\n\n  function validate(cues) {\n    if (!Array.isArray(cues) || !cues.length) return [{ index: 0, message: 'Add at least one caption.' }];\n    const issues = [];\n    let latestEnd = 0;\n    for (let index = 0; index \u003c cues.length; index++) {\n      const add = message => issues.push({ index, message });\n      const { start, end, text } = cues[index] ?? {};\n      if (typeof text !== 'string' || !text.trim()) add('Enter some caption text.');\n      else if (text.includes('\\0') || /\\n[ \\t]*\\n/.test(clean(text).trim())) add('Remove blank lines and null characters inside the caption.');\n      if (![start, end].every(t => Number.isSafeInteger(t) && t >= 0)) {\n        add('Use a valid time like 00:00:02.500.');\n        continue;\n      }\n      if (end \u003c= start) add('End time must be after start time.');\n      if (start \u003c latestEnd) add('This caption overlaps or comes before an earlier caption.');\n      latestEnd = Math.max(latestEnd, end);\n    }\n    return issues;\n  }\n\n  // Keep captions as plain text. Never interpret subtitle markup as HTML.\n  const decode = s => s.replace(/&(?:amp|lt|gt|nbsp);/g, entity =>\n    ({ '&amp;': '&', '&lt;': '\u003c', '&gt;': '>', '&nbsp;': '\\u00a0' })[entity]);\n  const encode = s => s.replace(/&/g, '&amp;').replace(/\u003c/g, '&lt;').replace(/>/g, '&gt;');\n  function parse(text) {\n    const src = clean(text).trim();\n    const vtt = /^WEBVTT(?:[ \\t]|\\n|$)/.test(src);\n    const blocks = src.split(/\\n[ \\t]*\\n(?:[ \\t]*\\n)*/);\n    const cues = [];\n    for (let i = 0; i \u003c blocks.length; i++) {\n      const block = blocks[i].trim();\n      if (vtt && !i) {\n        if (block.includes('-->')) throw Error('Add a blank line after the WEBVTT header.');\n        continue;\n      }\n      if (vtt && /^(?:NOTE|STYLE|REGION)(?:\\s|$)/.test(block)) continue;\n      const lines = block.split('\\n');\n      if (!lines[0].includes('-->') && (vtt || /^\\d+$/.test(lines[0].trim()))) lines.shift();\n      const timing = /^(\\S+)[ \\t]+-->[ \\t]+(\\S+)(.*)$/.exec(lines.shift()?.trim() || '');\n      const start = toMs(timing?.[1]), end = toMs(timing?.[2]);\n      const settings = timing?.[3].trim();\n      if (!Number.isFinite(start) || !Number.isFinite(end) ||\n          (settings && (!vtt || !settings.split(/\\s+/).every(s => /^(?:align|line|position|size|vertical|region):\\S+$/.test(s))))) {\n        throw Error('Invalid timestamp in block ' + (i + 1) + '. Use 00:00:01.000 --> 00:00:03.000.');\n      }\n      if (lines.some(line => line.includes('-->'))) throw Error('Check for a missing blank line between captions in block ' + (i + 1) + '.');\n      const body = lines.join('\\n').trim();\n      if (!body || body.includes('\\0')) throw Error('Missing or invalid caption text in block ' + (i + 1) + '.');\n      cues.push({ start, end, text: decode(body) });\n    }\n    if (!cues.length) throw Error('No captions found. Choose an SRT or WebVTT file.');\n    return cues;\n  }\n\n  function exportText(cues, type) {\n    const issue = validate(cues)[0];\n    if (issue) throw Error('Caption ' + (issue.index + 1) + ' — ' + issue.message);\n    if (type !== 'srt' && type !== 'vtt') throw Error('Choose SRT or WebVTT.');\n    const srt = type === 'srt';\n    const stamp = ms => srt ? format(ms).replace('.', ',') : format(ms);\n    return (srt ? '' : 'WEBVTT\\n\\n') + cues.map(({ start, end, text }, index) =>\n      (srt ? (index + 1) + '\\n' : '') + stamp(start) + ' --> ' + stamp(end) + '\\n' +\n      encode(clean(text).trim())).join('\\n\\n') + '\\n';\n  }\n\n  globalThis.Desk = { count, make, format, toMs, validate, parse, exportText };\n})();\n\u003c/script>\n\u003cscript>'use strict';\nconst $=id=>document.getElementById(id), on=(id,event,fn)=>$(id).addEventListener(event,fn);\nconst sample=\"Want a better product photo? Start with a window.\\n\\nPlace your product beside it, then turn off the room lights. Hold up some white paper on the shadow side. Look how it softens the dark areas.\\n\\nNow take two shots, one with the paper and one without. Compare the shadows. Which one shows the texture better?\";\nconst script=$('script'),target=$('target'),pace=$('pace');\nlet notice;\nfunction say(msg){\n  clearTimeout(notice);$('toast').textContent=msg;$('toast').hidden=false;\n  notice=setTimeout(()=>$('toast').hidden=true,4300);\n}\nfunction download(content,file,mime='text/plain'){\n  const a=document.createElement('a');\n  a.href=URL.createObjectURL(new Blob([content],{type:mime+';charset=utf-8'}));\n  a.download=file;document.body.append(a);a.click();a.remove();\n  setTimeout(()=>URL.revokeObjectURL(a.href),30000);\n}\nfunction clock(seconds,decimals=1){\n  const val=Number(seconds.toFixed(decimals));\n  return Math.floor(val/60)+':'+(val%60).toFixed(decimals).padStart(decimals?4:2,'0');\n}\nlet duration=0,take=null,started=null,interval=null;\nfunction meter(fill,over){\n  const n=75,wave=$('meter');\n  if(!wave.childElementCount){\n    for(let i=0;i\u003cn;i++){\n      const h=6+49*Math.abs(Math.cos(.25*i+.4)*Math.sin(4.18*i+.5))**.68;\n      const rect=document.createElementNS('http://www.w3.org/2000/svg','rect');\n      Object.entries({width:3.2,x:1+i*5.33,y:(60-h)/2,height:h,rx:1.6}).forEach(([k,v])=>rect.setAttribute(k,v));\n      wave.append(rect);\n    }\n  }\n  Array.from(wave.children).forEach((bar,i)=>bar.setAttribute('fill',over?(i/n\u003cfill?'#aaa4ff':'#ffb386'):(i/n\u003cfill?'#bcb5ff':'#514d76')));\n}\nfunction refresh(){\n const n=Desk.count(script.value),goal=Number(target.value),valid=goal>0&&target.validity.valid&&Number.isSafeInteger(goal*1000);\n const byTime=take!==null;\n duration=byTime?take/1000:n*60/+pace.value;\n const over=valid&&duration>goal,rate=byTime?n*60/duration:+pace.value;\n const cap=Math.floor(goal*rate/60+0.000001);\n const diff=Math.abs(goal-duration),left=diff.toFixed(1)+'s '+(over?'over':'left');\n const approx=/[\\p{sc=Han}\\p{sc=Hiragana}\\p{sc=Katakana}\\p{sc=Hangul}]/u.test(script.value);\n $('counts').textContent=n+' '+(approx?'units':n===1?'word':'words')+(valid?' · '+cap+(approx?' unit':' word')+' budget':'');\n $('paceLabel').textContent=pace.value+(approx?' units/min':' wpm');\n $('duration').textContent=clock(duration);\n $('estimateLabel').textContent=byTime?'Timed read':'Estimated read';\n $('status').textContent=!valid?'Check target':!n?'Ready':over?'Over target':diff\u003c.05?'On target':'Within target';\n $('status').parentElement.parentElement.classList.toggle('over',over);\n $('targetTime').textContent=valid?'/ '+clock(goal,0):'';\n $('hint').textContent=!valid?'Enter a positive whole number of seconds.':!n?'Paste a script to see your read time.':\n  over?left+' · Trim about '+Math.max(1,n-cap)+(approx?' units':n-cap===1?' word':' words')+'.':\n  diff\u003c.05?'Right on time. Check the pauses aloud.':left+' · '+(byTime?'Based on your rehearsal.':approx?'Check the timing aloud.':'Room for a pause or a visual.');\n meter(valid?(over?goal/duration:duration/goal):0,over);\n document.querySelectorAll('#presets button').forEach(b=>b.setAttribute('aria-pressed',valid&&parseInt(b.textContent)===goal));\n $('make').disabled=!n||started!==null;\n $('record').disabled=!n;\n $('saveTxt').disabled=!script.value.trim();\n $('clear').disabled=!script.value;\n $('example').disabled=script.value===sample;\n $('rebuild').disabled=!n;\n $('recLabel').textContent=started!==null?'Stop timer':byTime?'New take':'Start timer';\n $('record').classList.toggle('timing',started!==null);\n $('rehearseNote').textContent=started!==null?'Read aloud, then stop the timer.':byTime?'Your take sets the caption duration.':'Time a real take. Your microphone stays off.';\n $('take').hidden=started===null&&!byTime;\n $('reset').hidden=started!==null;\n $('speed').textContent=byTime?Math.round(rate)+(approx?' units/min':' wpm')+' measured':'';\n}\nfunction resetTake(){\n clearInterval(interval);started=null;take=null;refresh();\n}\nfunction elapsed(){\n const value=Math.max(1,Math.round(performance.now()-started));\n $('elapsed').textContent=clock(value/1000);return value;\n}\non('record','click',()=>{\n if(started===null){started=performance.now();take=null;elapsed();interval=setInterval(elapsed,50)}\n else {take=elapsed();clearInterval(interval);started=null}\n refresh();\n});\non('reset','click',resetTake);\non('script','input',resetTake);on('pace','input',resetTake);\non('target','input',refresh);\non('presets','click',e=>{if(e.target.tagName==='BUTTON'){target.value=parseInt(e.target.textContent);refresh()}});\nfunction replaceScript(text){\n if(script.value.trim()&&script.value!==sample&&!confirm('Replace your current script? Save it as TXT first if you want to keep it.'))return;\n script.value=text;script.scrollTop=0;resetTake();script.focus();\n}\non('clear','click',()=>replaceScript(''));\non('example','click',()=>replaceScript(sample));\non('saveTxt','click',()=>download(script.value,'voiceover.txt'));\non('help','click',()=>$('guide').showModal());\nfunction switchTool(editor){\n if(editor&&started!==null){say('Stop your rehearsal timer first.');return}\n pausePreview();\n $('timer').hidden=editor;$('captions').hidden=!editor;\n $('timerTab').setAttribute('aria-pressed',!editor);$('captionsTab').setAttribute('aria-pressed',editor);\n window.scrollTo(0,0);if(editor){fitRows();check()}\n}\non('timerTab','click',()=>switchTool(false));\non('captionsTab','click',()=>{if(!visited&&Desk.count(script.value)&&started===null)loadSet(Desk.make(script.value,duration,5),'Estimated from script',script.value);switchTool(true)});\nfunction offer(){\n if(!Desk.count(script.value))return;\n pausePreview();\n $('seconds').value=Number(duration.toFixed(3));$('replaceMsg').hidden=!cues.length;\n $('basis').textContent=take===null?'Starting with your estimated read. Change it if your recording has a different length.':'Starting with your timed rehearsal.';\n $('builder').showModal();\n}\non('make','click',offer);on('rebuild','click',offer);on('cancelMake','click',()=>$('builder').close());\non('builderForm','submit',e=>{\n e.preventDefault();let draft;\n try{draft=Desk.make(script.value,+$('seconds').value,+$('group').value)}\n catch(err){$('basis').textContent=err.message;return}\n $('builder').close();loadSet(draft,'Estimated from script',script.value);switchTool(true);\n});\nscript.value=sample;refresh();\n\nlet cues=[],historyStack=[],origin='',basisText=null,visited=false;\nconst list=$('cues'),video=$('video'),seek=$('seek');\nlet now=0,playing=false,animation=0,mediaURL='',reference=0,maxTime=1,active=-1;\nfunction markTime(ms){\n now=Math.max(0,Math.min(maxTime,Math.round(ms)||0));seek.value=now;\n $('position').textContent=clock(Math.floor(now/1000),0);\n const index=cues.findIndex(c=>c.start\u003c=now&&c.end>now);\n if(index!==active){\n  list.children[active]?.classList.remove('active');list.children[index]?.classList.add('active');active=index;\n }\n $('overlay').textContent=cues[index]?.text||'';\n}\nfunction jump(ms){\n if(!Number.isFinite(ms))return;\n markTime(ms);reference=performance.now()-now;\n if(mediaURL&&video.readyState>=1)video.currentTime=now/1000;\n}\nfunction pausePreview(){\n playing=false;cancelAnimationFrame(animation);video.pause();$('play').textContent='▶';$('play').setAttribute('aria-label','Play preview');\n}\nfunction frame(){\n if(!playing)return;\n markTime(mediaURL?video.currentTime*1000:performance.now()-reference);\n if(now>=maxTime||mediaURL&&video.ended){pausePreview();return}\n animation=requestAnimationFrame(frame);\n}\non('play','click',async()=>{\n if(playing){pausePreview();return}\n if(now>=maxTime)jump(0);\n reference=performance.now()-now;playing=true;$('play').textContent='Ⅱ';$('play').setAttribute('aria-label','Pause preview');\n try{if(mediaURL)await video.play();frame()}catch{pausePreview();say('Could not play this file. Try another local recording.')}\n});\non('seek','input',()=>jump(Number(seek.value)));\non('video','ended',()=>{pausePreview();markTime(maxTime)});\nfunction forgetMedia(){\n pausePreview();const old=mediaURL;mediaURL='';\n video.removeAttribute('src');video.load();if(old)URL.revokeObjectURL(old);\n video.hidden=true;$('stage').classList.remove('film','wide');$('mediaTitle').textContent='Add video';\n $('videoNote').textContent='Play the captions here or add a local video or audio file to check the timing.';\n check();jump(0);\n}\non('media','click',()=>mediaURL?forgetMedia():$('mediaFile').click());\non('mediaFile','change',()=>{\n const file=$('mediaFile').files[0];$('mediaFile').value='';if(!file)return;\n pausePreview();mediaURL=URL.createObjectURL(file);video.src=mediaURL;\n $('mediaTitle').textContent='Remove media';$('videoNote').textContent=file.name;\n});\non('video','error',()=>{if(mediaURL){forgetMedia();say('This file could not play. Try a different audio or video format.')}});\non('video','loadedmetadata',()=>{\n if(!mediaURL)return;\n const film=!!video.videoWidth;video.hidden=!film;$('stage').classList.toggle('film',film);\n if(film){\n  $('stage').classList.toggle('wide',video.videoWidth>=video.videoHeight);\n  $('stage').style.setProperty('--ratio',video.videoWidth+'/'+video.videoHeight);\n }\n check();jump(0);\n});\nfunction check(){\n const issues=Desk.validate(cues);\n let last=0;for(const c of cues)if(Number.isFinite(c.end))last=Math.max(last,c.end);\n const attached=mediaURL&&Number.isFinite(video.duration)&&video.duration>0;\n maxTime=Math.max(1,attached?Math.round(video.duration*1000):last);\n seek.max=maxTime;markTime(now);\n $('num').textContent=cues.length+' caption'+(cues.length===1?'':'s');\n $('origin').textContent=cues.length?(basisText!==null&&basisText!==script.value?'Your script changed. Use “From script” to replace these captions.':origin+' · '+clock(last/1000)+' total'):'Import a subtitle file, add a line or create captions from your script.';\n const invalid=new Set(issues.map(i=>i.index));\n for(let i=0;i\u003clist.children.length;i++)list.children[i].classList.toggle('invalid',invalid.has(i));\n let warning='';\n if(issues.length&&cues.length)warning='Caption '+(issues[0].index+1)+' — '+issues[0].message;\n else if(attached&&last>maxTime)warning='Captions run past the end of your media by '+((last-maxTime)/1000).toFixed(2)+'s.';\n else if(cues.some(c=>c.end-c.start\u003c500))warning='Some lines show for under half a second. Check readability.';\n $('problem').textContent=warning;$('problem').hidden=!warning;\n $('undo').disabled=!historyStack.length;$('export').disabled=!!issues.length;$('play').disabled=!attached&&!last;\n}\nfunction remember(){\n historyStack.push(cues.map(c=>({...c})));\n if(historyStack.length>35)historyStack.shift();\n $('undo').disabled=false;\n}\nfunction fitOne(area){if(area.offsetWidth){area.style.height='auto';area.style.height=(area.scrollHeight+3)+'px'}}\nfunction fitRows(){list.querySelectorAll('textarea').forEach(fitOne)}\nwindow.addEventListener('resize',fitRows);\nfunction showLines(){\n active=-1;list.replaceChildren();\n const fragment=document.createDocumentFragment();\n cues.forEach((c,i)=>{\n  const row=document.createElement('div');row.className='cue';\n  row.innerHTML='\u003cbutton class=\"jump\" title=\"Go to caption\">\u003c/button>\u003cdiv class=\"times\">\u003cinput spellcheck=\"false\" class=\"start\">\u003cspan>→\u003c/span>\u003cinput spellcheck=\"false\" class=\"end\">\u003c/div>\u003cdiv class=\"tools\">\u003cbutton class=\"link split\">Split\u003c/button>\u003cbutton class=\"link join\">Merge next\u003c/button>\u003cbutton class=\"link muted remove\">Delete\u003c/button>\u003c/div>\u003ctextarea rows=\"1\" dir=\"auto\">\u003c/textarea>';\n  const find=s=>row.querySelector(s);\n  find('.jump').textContent=i+1;find('.jump').setAttribute('aria-label','Go to caption '+(i+1));\n  find('.jump').onclick=()=>{pausePreview();jump(c.start)};\n  for(const key of ['start','end','text']){\n   const field=find(key==='text'?'textarea':'.'+key);\n   field.setAttribute('aria-label','Caption '+(i+1)+' '+key);\n   field.value=key==='text'?c.text:Desk.format(c[key]);\n   let first=true;\n   field.onfocus=()=>{first=true;pausePreview();jump(c.start)};\n   field.oninput=()=>{\n    if(first){remember();first=false}\n    c[key]=key==='text'?field.value:Desk.toMs(field.value);\n    if(key==='text')fitOne(field);\n    else if(key==='start')jump(c.start);\n    check();\n   };\n   field.onblur=()=>{if(key!=='text'&&Number.isFinite(c[key]))field.value=Desk.format(c[key])};\n  }\n  find('.remove').onclick=()=>{pausePreview();remember();cues.splice(i,1);showLines()};\n  find('.join').disabled=i===cues.length-1;\n  find('.join').onclick=()=>{\n   pausePreview();const next=cues[i+1];remember();\n   cues.splice(i,2,{start:c.start,end:Math.max(c.end,next.end),text:c.text.trim()+' '+next.text.trim()});\n   showLines();jump(c.start);\n  };\n  find('.split').onclick=()=>{\n   pausePreview();const field=find('textarea'),s=c.text;\n   let j=field.selectionStart;\n   if(!j||j>=s.length){\n    const spaces=Array.from(s.matchAll(/\\s+/g),m=>m.index).filter(j=>s.slice(0,j).trim()&&s.slice(j).trim());\n    j=spaces.sort((a,b)=>Math.abs(a-s.length/2)-Math.abs(b-s.length/2))[0];\n   }\n   if(!j||!s.slice(0,j).trim()||!s.slice(j).trim()||/[\\ud800-\\udbff]/.test(s[j-1]))return say('Place the cursor between two words to split this caption.');\n   if(!Number.isFinite(c.end-c.start)||c.end-c.start\u003c2)return say('Check the caption times before splitting.');\n   const mid=Math.min(c.end-1,c.start+Math.max(1,Math.round((c.end-c.start)*j/s.length)));\n   remember();cues.splice(i,1,{start:c.start,end:mid,text:s.slice(0,j).trim()},{start:mid,end:c.end,text:s.slice(j).trim()});\n   showLines();jump(mid);\n  };\n  fragment.append(row);\n });\n list.append(fragment);fitRows();check();\n}\nfunction loadSet(items,source,scriptSource=null){\n visited=true;pausePreview();cues=items;origin=source;basisText=scriptSource;historyStack=[];\n showLines();list.scrollTop=0;jump(0);\n}\non('add','click',()=>{\n visited=true;pausePreview();remember();const start=cues.at(-1)?.end||0;\n if(!cues.length){origin='Manual timing';basisText=null}\n cues.push({text:'',start,end:start+2000});showLines();list.lastElementChild.querySelector('textarea').focus();\n});\non('undo','click',()=>{if(historyStack.length){pausePreview();cues=historyStack.pop();showLines()}});\non('import','click',()=>$('subFile').click());\non('subFile','change',async()=>{\n const file=$('subFile').files[0];$('subFile').value='';if(!file)return;\n try {\n  const next=Desk.parse(new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer()));\n  if(cues.length&&!confirm('Replace these captions with the imported file? Export first if you want to keep them.'))return;\n  loadSet(next,'Imported '+file.name);\n  $('fileType').value=/\\.vtt$/i.test(file.name)?'vtt':'srt';\n } catch(err){say(err instanceof TypeError?'Use an SRT or VTT file saved in UTF-8.':err.message)}\n});\non('export','click',()=>{\n const type=$('fileType').value;\n try{download(Desk.exportText(cues,type),'captions.'+type,type==='vtt'?'text/vtt':'application/x-subrip')}catch(err){say(err.message)}\n});\ncheck();\n\u003c/script>\n\u003c/body>\u003c/html>\n";
+const sampleText="WEBVTT\n\n00:00:00.000 --> 00:00:03.800\nWelcome to the workshop. Today we're taking photos in a café.\n\n00:00:04.000 --> 00:00:07.300\nAll you need is your phone and a coffee cup.\n\n00:00:10.000 --> 00:00:13.700\nWhy do your coffee photos look flat?\n\n00:00:13.800 --> 00:00:18.400\nIf the light comes from behind you, the shadows disappear.\n\n00:00:18.600 --> 00:00:23.300\nMove the cup next to a window and turn off the ceiling lights.\n\n00:00:23.500 --> 00:00:27.800\nNow put the window to your left and take the shot again.\n\n00:00:28.000 --> 00:00:33.000\nLook at the foam. Shadows along the bubbles bring out its texture.\n\n00:00:33.200 --> 00:00:39.500\nCompare the two photos side by side and keep the one where you can see those details.\n\n00:00:40.100 --> 00:00:44.400\nI'll move the tray out of the way for this next shot.\n\n00:00:47.000 --> 00:00:50.500\nHere's a trick for sharper overhead shots.\n\n00:00:50.700 --> 00:00:55.700\nTurn on the grid in your camera settings and place the cup on a table.\n\n00:00:56.000 --> 00:00:59.800\nHold your phone above the cup with both hands.\n\n00:01:00.000 --> 00:01:05.300\nLine up a grid line with the table edge to keep the frame straight.\n\n00:01:05.500 --> 00:01:10.400\nThen set a short timer so tapping the shutter won't shake the phone.\n\n00:01:10.600 --> 00:01:16.600\nZoom in on the lettering after the shot. You should see crisp edges around each letter.\n\n00:01:17.200 --> 00:01:21.700\nWe've got a minute left, so let's take one question from the room.\n\n00:01:24.000 --> 00:01:27.700\nHow do you photograph steam from a hot drink?\n\n00:01:28.000 --> 00:01:32.700\nStart with a dark background so the steam stands out.\n\n00:01:33.000 --> 00:01:37.100\nSet the cup between your camera and a bright window.\n\n00:01:37.400 --> 00:01:42.200\nMove a little to the side until the light catches the steam.\n\n00:01:42.400 --> 00:01:47.600\nTap the rim to focus and take a burst as the steam curls upwards.\n\n00:01:48.000 --> 00:01:53.300\nPick a frame where the curl stands clear of the cup and the background.\n\n00:01:55.600 --> 00:01:59.700\nThanks for joining the workshop. I'll see you at the next session.\n";
+(() => {
+  'use strict';
+  const clean = text => String(text ?? '').replace(/\r\n?/g, '\n');
+  // A word is one space-delimited spoken unit. For unspaced CJK text,
+  // count individual Han, kana and Hangul characters as an approximation.
+  const words = /[\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}\p{sc=Hangul}]\p{M}*|[^\s\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}\p{sc=Hangul}]+/gu;
+  function* units(text) {
+    for (const match of text.matchAll(words)) {
+      if (/[\p{L}\p{N}]/u.test(match[0])) yield match;
+    }
+  }
+
+  function count(text) {
+    let n = 0;
+    for (const _ of units(clean(text))) n++;
+    return n;
+  }
+
+  function make(text, seconds, wordsPerCue = 5) {
+    const src = clean(text).trim();
+    const tokens = [...units(src)];
+    if (!tokens.length) return [];
+    const total = Math.round(Number(seconds) * 1000);
+    const size = Number(wordsPerCue);
+    if (!Number.isSafeInteger(total) || total < 1) throw Error('Enter a positive duration in seconds.');
+    if (!Number.isSafeInteger(size) || size < 1) throw Error('Use a whole number of words per caption.');
+
+    // Slice at source offsets so punctuation and unspaced scripts survive.
+    const stops = tokens.map((word, i) => {
+      const end = word.index + word[0].length;
+      const next = tokens[i + 1]?.index ?? src.length;
+      const gap = src.slice(end, next);
+      const open = gap.search(/[“‘「『（【]/u);
+      const cut = open < 0 || !tokens[i + 1] ? next : end + open;
+      const tail = src.slice(word.index, cut).trim();
+      const strong = /[.!?…。！？][”’"'»」』)）\]]*$/.test(tail) || gap.includes('\n');
+      const soft = /[,;:、，；：—][”’"'»」』)）\]]*$/.test(tail);
+      return { cut, strong, soft };
+    });
+    const parts = [];
+    let from = 0, first = 0, weight = 0;
+    const carry = /^(?:the|a|an|my|your|their|its|our|his|her|these|those|and|or|but|to|of|in|into|on|with|for|at|from|by|if|when|than|as|this|that)$/i;
+    function beforeLink(i,n) {
+      if (size<4 || n<Math.floor(size/2) || n>=size || i+1>=tokens.length || !carry.test(tokens[i+1][0])) return false;
+      // Move a trailing connector and its article into the following phrase.
+      const limit=i+size-n;
+      if (limit>=tokens.length-1) return false;
+      for (let j=i+1;j<=limit;j++) {
+        if (stops[j].strong || stops[j].soft) return false;
+        if (!carry.test(tokens[j][0]) && !((j===limit) && stops[j+1]?.strong)) return false;
+      }
+      return true;
+    }
+    stops.forEach(({ cut, strong, soft }, i) => {
+      const n = i + 1 - first;
+      const last = i === stops.length - 1;
+      // If the next word would sit alone, move one word into that cue.
+      const balance = size >= 3 && n === size - 1 && (i + 3 === stops.length || stops[i + 2]?.strong) && !stops[i + 1]?.strong && !carry.test(tokens[i][0]);
+      if (!last && !strong && !(soft && n >= size / 2) && n < size && !balance && !beforeLink(i,n)) return;
+      weight += n + (strong ? 0.55 : soft ? 0.25 : 0);
+      parts.push({ text: src.slice(from, cut).trim().replace(/\s+/g, ' '), weight });
+      from = cut;
+      first = i + 1;
+    });
+    if (total < parts.length) throw Error('Allow at least one millisecond per caption.');
+    let end = 0;
+    return parts.map((part, i) => {
+      const start = end;
+      const latest = total - (parts.length - 1 - i);
+      end = Math.min(latest, Math.max(start + 1, Math.round(total * (part.weight / weight))));
+      return { start, end, text: part.text };
+    });
+  }
+
+  const pad = (n, length = 2) => String(n).padStart(length, '0');
+  function format(ms) {
+    if (!Number.isSafeInteger(ms) || ms < 0) return '';
+    return pad(Math.floor(ms / 3600000)) + ':' + pad(Math.floor(ms / 60000) % 60) + ':' +
+      pad(Math.floor(ms / 1000) % 60) + '.' + pad(ms % 1000, 3);
+  }
+
+  function toMs(time) {
+    const m = /^(?:(\d{2,}):)?([0-5]\d):([0-5]\d)[.,](\d{3})$/.exec(String(time).trim());
+    if (!m) return NaN;
+    const ms = Number(m[1] || 0) * 3600000 + Number(m[2]) * 60000 + Number(m[3]) * 1000 + Number(m[4]);
+    return Number.isSafeInteger(ms) ? ms : NaN;
+  }
+
+  function validate(cues) {
+    if (!Array.isArray(cues) || !cues.length) return [{ index: 0, message: 'Add at least one caption.' }];
+    const issues = [];
+    let latestEnd = 0;
+    for (let index = 0; index < cues.length; index++) {
+      const add = message => issues.push({ index, message });
+      const { start, end, text } = cues[index] ?? {};
+      if (typeof text !== 'string' || !text.trim()) add('Enter some caption text.');
+      else if (text.includes('\0') || /\n[ \t]*\n/.test(clean(text).trim())) add('Remove blank lines and null characters inside the caption.');
+      if (![start, end].every(t => Number.isSafeInteger(t) && t >= 0)) {
+        add('Use a valid time like 00:00:02.500.');
+        continue;
+      }
+      if (end <= start) add('End time must be after start time.');
+      if (start < latestEnd) add('This caption overlaps or comes before an earlier caption.');
+      latestEnd = Math.max(latestEnd, end);
+    }
+    return issues;
+  }
+
+  // Keep captions as plain text. Never interpret subtitle markup as HTML.
+  const decode = s => s.replace(/&(?:amp|lt|gt|nbsp);/g, entity =>
+    ({ '&amp;': '&', '&lt;': '<', '&gt;': '>', '&nbsp;': '\u00a0' })[entity]);
+  const encode = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  function parse(text) {
+    const src = clean(text).trim();
+    const vtt = /^WEBVTT(?:[ \t]|\n|$)/.test(src);
+    const blocks = src.split(/\n[ \t]*\n(?:[ \t]*\n)*/);
+    const cues = [];
+    for (let i = 0; i < blocks.length; i++) {
+      const block = blocks[i].trim();
+      if (vtt && !i) {
+        if (block.includes('-->')) throw Error('Add a blank line after the WEBVTT header.');
+        continue;
+      }
+      if (vtt && /^(?:NOTE|STYLE|REGION)(?:\s|$)/.test(block)) continue;
+      const lines = block.split('\n');
+      if (!lines[0].includes('-->') && (vtt || /^\d+$/.test(lines[0].trim()))) lines.shift();
+      const timing = /^(\S+)[ \t]+-->[ \t]+(\S+)(.*)$/.exec(lines.shift()?.trim() || '');
+      const start = toMs(timing?.[1]), end = toMs(timing?.[2]);
+      const settings = timing?.[3].trim();
+      if (!Number.isFinite(start) || !Number.isFinite(end) ||
+          (settings && (!vtt || !settings.split(/\s+/).every(s => /^(?:align|line|position|size|vertical|region):\S+$/.test(s))))) {
+        throw Error('Invalid timestamp in block ' + (i + 1) + '. Use 00:00:01.000 --> 00:00:03.000.');
+      }
+      if (lines.some(line => line.includes('-->'))) throw Error('Check for a missing blank line between captions in block ' + (i + 1) + '.');
+      const body = lines.join('\n').trim();
+      if (!body || body.includes('\0')) throw Error('Missing or invalid caption text in block ' + (i + 1) + '.');
+      cues.push({ start, end, text: decode(body) });
+    }
+    if (!cues.length) throw Error('No captions found. Choose an SRT or WebVTT file.');
+    return cues;
+  }
+
+  function exportText(cues, type) {
+    const issue = validate(cues)[0];
+    if (issue) throw Error('Caption ' + (issue.index + 1) + ' — ' + issue.message);
+    if (type !== 'srt' && type !== 'vtt') throw Error('Choose SRT or WebVTT.');
+    const srt = type === 'srt';
+    const stamp = ms => srt ? format(ms).replace('.', ',') : format(ms);
+    return (srt ? '' : 'WEBVTT\n\n') + cues.map(({ start, end, text }, index) =>
+      (srt ? (index + 1) + '\n' : '') + stamp(start) + ' --> ' + stamp(end) + '\n' +
+      encode(clean(text).trim())).join('\n\n') + '\n';
+  }
+
+  globalThis.Desk = { count, make, format, toMs, validate, parse, exportText };
+})();
+
+;
+(() => {
+  'use strict';
+  const { count, parse: parseSubtitles, validate } = globalThis.Desk;
+  const meta = new WeakMap();
+  const question = /[?？؟]/u;
+  const openQuestion = /[?？؟][”’"'»」』】)）\]]*$/u;
+  const closed = /[.!?…।。！？؟][”’"'»」』】)）\]]*$/u;
+  const unfinished = /[,;:—，、：；\-…]$|\b(?:the|that|than|and|or|if|in|but|because|unless|as|to|by|of|with|without|until|before|while|so|when|whether|here’s|here's)$/iu;
+  const qualifies = /^(?:[a-zÀ-ž ]{1,22}:\s*)?["“'‘(\- ]*(?:(?:but|except|unless|however|although|otherwise|whereas|provided|only|instead|yet|until|despite|including|especially|assuming|even if|as long as|for example|for instance|in fact|in other words|that said|the catch|the exception|the caveat|one exception|one caveat|and only|(?:this|it|that) (?:only|works only|doesn|won|does not|will not)|if (?:not|so)|beware|avoid|never|don['’]t|do not|actually|to clarify|subject to|which|because)\b|但是|然而|可是|除非|只有|否则|否則|不過|不过|ただし|しかし|하지만|다만)/iu;
+  const intro = /^(?:hey (?:guys|folks|everyone)|welcome (?:to|back)|thanks? for (?:joining|watching|listening)|thank you for (?:watching|listening|joining)|please subscribe|like and subscribe|hit (?:the|that) (?:like|subscribe)|before we (?:begin|start)|in (?:this|today['’]s) (?:episode|video)|see you next|let['’]s get started)\b/iu;
+  const weakStart = /^(?:and|so|then|next|also|this|it|that|these|they|he|she|we just|the second|the third|secondly|lastly|finally|in conclusion|in short|as [iw]e? (?:said|mentioned))\b/iu;
+  const action = /\b(?:start|stop|change|choose|adjust|check|keep|try|hold|set|move|turn|open|record|test|place|write|remove|add|save|compare|use|switch|make|cut|put|show|create|look|measure|replace|tap|click|find|listen|pick|select|read|take|print|ask|watch|install|press|drag|drop|paste|share|build|bring|avoid)\b|选择|選擇|按下|點擊|点击|打开|打開|設定|设置|試試|试试|調整|调整|检查|檢查|開始|开始|使う|を押|클릭/iu;
+  const hook = /^(?:(?:how|why|what|when|where|want|ever|which|most|try|stop|imagine|before|here['’]s|the (?:best|trick|easiest|fastest|biggest)|did you|have you|can you|if you|a common)\b|如何|为什么|為什麼|怎麼|怎么|想要|なぜ|どう|왜)/iu;
+  const payoff = /\b(?:result|instead|now|finally|because|so that|means|works|difference|that['’]s|notice|watch|compare|better|improve|before and after|you['’]ll|you (?:get|can|should|will)|saves?|solves?)\b|所以|因此|比较|比較|结果|結果|这样|這樣|すると|따라서/iu;
+  const number = /\p{N}/u;
+  const trim = value => value.replace(/\s+/gu, ' ').trim();
+  const meaningful = s => /[\p{L}\p{N}]/u.test(s);
+
+  function parseMarkers(lines) {
+    const units = [];
+    for (let i=0;i<lines.length;i++) {
+      const line=lines[i].trim();
+      if (!line) continue;
+      const m = /^(\[)?(\d+):(\d{2})(?::(\d{2}))?(?:[.,](\d{1,3}))?(\])?(.*)$/u.exec(line);
+      if (!m) {
+        if (!units.length || /^\[?\d+:\d/u.test(line)) throw Error('Check the timestamp on line '+(i+1)+'. Use [00:12] or 0:12 followed by the text.');
+        units.at(-1).text += (units.at(-1).text?'\n':'') + line;
+        continue;
+      }
+      const [_,open,a,b,c,fraction='',close,suffix] = m;
+      const body=suffix.replace(/^\s*(?:[-–—:]\s+)?/u,'').trim();
+      const ms=((c==null?0:+a)*3600+(c==null?+a:+b)*60+Number(c??b))*1000 + Number(fraction.padEnd(3,'0'));
+      if (!!open!==!!close || !close&&suffix&&!/^(?:[\s–—-]|:\s)/u.test(suffix) || +b>59 || +c>59 || !Number.isSafeInteger(ms))
+        throw Error('Invalid timestamp on line '+(i+1)+'. Check the brackets, minutes and seconds.');
+      if (units.length) {
+        const prev=units.at(-1);
+        if (!prev.text) throw Error('Add the missing text before line '+(i+1)+'.');
+        if (ms<=prev.start) throw Error('Timestamps must increase. Check line '+(i+1)+'.');
+        // A boundary is the next supplied start, not a measured speech end.
+        prev.end=ms;
+      }
+      units.push({start:ms,end:null,text:body});
+    }
+    if (!units.at(-1)?.text) throw Error('Add the transcript after the last timestamp.');
+    return units;
+  }
+
+  function parsePlain(raw) {
+    const units=[];
+    let gap='';
+    const stop=/[.!?…。！？؟।]+[”’"'»」』】)）\]]*(?=\s|$|[\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}\p{sc=Hangul}「『“‘])/gu;
+    for(const row of raw.split('\n')) {
+      let left=0;
+      function emit(end) {
+        const part=row.slice(left,end),text=part.trim();
+        if(!text){gap+=part;left=end;return}
+        gap+=part.slice(0,part.indexOf(text));
+        const u={text,start:null,end:null};
+        meta.set(u,{gap,paragraph:/\n[ \t]*\n/u.test(gap)});
+        units.push(u);
+        gap=part.slice(part.trimEnd().length);
+        left=end;
+      }
+      for(const m of row.matchAll(stop)) {
+        const end=m.index+m[0].length;
+        if(m[0]==='.' && /\b(?:Mr|Mrs|Ms|Dr|Prof|Sr|Jr|St|vs|e\.g|i\.e|[A-Z])\.$/u.test(row.slice(Math.max(0,end-8),end)) && row.slice(end).trim()) continue;
+        emit(end);
+      }
+      emit(row.length);gap+='\n';
+    }
+    return units;
+  }
+
+  function parse(rawString) {
+    const raw=String(rawString??'').replace(/\r\n?/g,'\n').trim();
+    if(!raw)throw Error('Paste a transcript or choose a TXT, SRT or WebVTT file.');
+    if(raw.includes('\0'))throw Error('Use a UTF-8 text file, not audio or video.');
+    let kind,units;
+    const stamp=/^[ \t]*\[?\d+:\d/mu;
+    const timing=/^[ \t]*(?:\S+[ \t]*-->|\d+:\d{2}(?::\d{2})?(?:[.,]\d+)?[ \t]*[-–—=]+>?[ \t]*\d+:\d{2})/mu;
+    if(/^WEBVTT(?:\s|$)/u.test(raw)||timing.test(raw)){
+      kind='timed';units=parseSubtitles(raw);
+      const issue=validate(units)[0];
+      if(issue)throw Error('Caption '+(issue.index+1)+' — '+issue.message);
+    }else if(stamp.test(raw)){
+      kind='markers';units=parseMarkers(raw.split('\n'));
+    }else{
+      kind='plain';units=parsePlain(raw);
+    }
+    if(!units.some(u=>meaningful(u.text)))throw Error('Add some spoken words to the transcript.');
+    return {kind,units};
+  }
+
+  function check(doc,wpm) {
+    if(!Array.isArray(doc?.units)||!doc.units.length)throw Error('Load a transcript first.');
+    if(!Number.isFinite(+wpm)||+wpm<=0)throw Error('Choose a positive speaking rate.');
+  }
+  function titleFor(raw) {
+    const line=trim(raw).replace(/^(?:speaker\s+\d+|host|guest|presenter):\s*/iu,'');
+    const sentence=line.match(/^.*?(?:[?？。！!؟]|\.(?=[”’"'»」』】)）\]]*(?:\s|$)))[”’"'»」』】)）\]]*/u)?.[0]||line;
+    const head=Array.from(sentence);
+    if(head.length<=58)return sentence;
+    const prefix=head.slice(0,55).join('');
+    const at=prefix.lastIndexOf(' ');
+    return (at>25?prefix.slice(0,at):prefix).replace(/[,;:—–-]+$/,'')+'…';
+  }
+  function visualFor(text){
+    if(/\b(?:grid|overhead|top[- ]down)\b/iu.test(text)&&/\b(?:shots?|camera|photos?|frame)\b/iu.test(text))return 'Overlay a grid on the shot and zoom in to check the alignment.';
+    if(/\b(?:dark background|backlit|backlight|backlighting)\b/iu.test(text))return 'Show how the subject stands out as you change the lighting or background.';
+    if(/\b(?:light|lights|lighting|shadows?|photo|camera|window|lens|exposure|flash)\b|拍照|光线|光線|照片/iu.test(text))return 'Show the setup, then compare the two shots side by side.';
+    if(/\b(?:audio|sound|microphones?|mic|echo|noise|volume|speaker|reverb)\b/iu.test(text))return 'Show the recording setup and pair the sound change with a waveform.';
+    if(/\b(?:click|tap|browser|button|screen|cursor|file|settings|app|menu|download|export|captions?|paste)\b|点击|點擊|按鈕|按钮/iu.test(text))return 'Use a screen recording and highlight the control as it is mentioned.';
+    if(/\b(?:steps?|first|second|third|lastly|finally)\b|步骤|首先|最后|最後/iu.test(text))return 'Reveal each step as a numbered label alongside the demonstration.';
+    if(number.test(text))return 'Put the exact figure on screen with its unit and any conditions.';
+    if(question.test(text))return 'Open on the question, then cut to the example as the answer begins.';
+    if(action.test(text))return 'Cut from the starting point to a close-up of the action, then show the result.';
+    return 'Keep the speaker in view and highlight a short phrase from the excerpt.';
+  }
+  function reasonFor(text) {
+    const lead=titleFor(text);
+    if(question.test(lead)&&action.test(text))return 'A question leads into a practical step.';
+    if(question.test(lead))return 'The opening question gives the viewer a reason to listen.';
+    if(action.test(text)&&number.test(text))return 'Includes an action and a specific figure to show on screen.';
+    if(action.test(text)&&payoff.test(text))return 'Combines a practical step with an outcome or explanation.';
+    if(action.test(text))return 'A practical action gives the viewer something to try.';
+    if(number.test(text))return 'Includes a concrete figure worth checking against the recording.';
+    return 'A continuous excerpt. Check the surrounding context before cutting.';
+  }
+
+  function span(head,tail,words,wpm) {
+    if(tail.end!==null)return (tail.end-head.start)/1000;
+    if(head.start===null)return words*60/wpm;
+    // The last marker gives us a known elapsed span but no end.
+    return (tail.start-head.start)/1000+count(tail.text)*60/wpm;
+  }
+
+  function clip(doc,first,last,wpm=150) {
+    check(doc,wpm);
+    if(!Number.isInteger(first)||!Number.isInteger(last)||first<0||last<first||last>=doc.units.length)throw Error('Choose a valid first and last line in source order.');
+    const units=doc.units.slice(first,last+1);
+    const start=units[0].start,end=units.at(-1).end;
+    const text=units.map((u,k)=>(k===0?'':doc.kind==='plain'?meta.get(u)?.gap??' ':'\n')+u.text).join('');
+    const words=count(text);
+    const seconds=Math.round(span(units[0],units.at(-1),words,wpm)*1000)/1000;
+    const cues=doc.kind==='timed'?units.map(u=>({text:u.text,start:u.start-start,end:u.end-start})):[];
+    return {first,last,text,start,end,seconds,words,reason:reasonFor(text),title:titleFor(text),visual:visualFor(text),cues};
+  }
+
+  function recommend(doc,targetSeconds,wpm=150) {
+    check(doc,wpm);const target=+targetSeconds;
+    if(!Number.isFinite(target)||target<=0)throw Error('Choose a positive target length.');
+    const us=doc.units,n=us.length;
+    const features=us.map((u,i)=>{
+      const text=trim(u.text),prev=us[i-1];
+      const gap=prev&&prev.end!==null?(u.start-prev.end)/1000:0;
+      return {words:count(text),ask:question.test(text),open:openQuestion.test(text),strong:hook.test(text),step:action.test(text),fact:number.test(text),result:payoff.test(text),closed:closed.test(text),dependent:qualifies.test(text),weak:weakStart.test(text),filler:intro.test(text),gap,paragraph:meta.get(u)?.paragraph||false};
+    });
+    const punctuated=features.filter(f=>f.closed).length>=n*.15;
+    // Cues can split a single sentence. Join its fragments and keep an
+    // exception with the statement it qualifies, even if it exceeds target.
+    const cuts=[0];
+    for(let i=1;i<n;i++) {
+      const f=features[i],prev=features[i-1];
+      if(f.dependent||unfinished.test(us[i-1].text)||!f.words||!prev.words)continue;
+      if(prev.open&&!f.ask&&!f.paragraph&&f.gap<3&&!f.filler)continue;
+      if(doc.kind==='timed'&&punctuated&&!prev.closed&&f.gap<1.25)continue;
+      cuts.push(i);
+    }
+    cuts.push(n);
+    const prefix=[0],actions=[0],facts=[0],results=[0],fillers=[0],silences=[0];
+    for(const f of features){
+      prefix.push(prefix.at(-1)+f.words);actions.push(actions.at(-1)+f.step);facts.push(facts.at(-1)+f.fact);
+      results.push(results.at(-1)+f.result);fillers.push(fillers.at(-1)+f.filler);silences.push(silences.at(-1)+f.gap);
+    }
+    const chosen=[],seen=new Set();
+    const duration=(i,j)=>span(us[i],us[j-1],prefix[j]-prefix[i],wpm);
+    function consider(i,j,best) {
+      const head=features[i],tail=features[j-1],next=features[j];
+      const words=prefix[j]-prefix[i],seconds=duration(i,j);
+      if(!words||seconds<=0||chosen.length&&(seconds<Math.min(7,target*.38)||words<Math.min(8,target*wpm/150)))return best;
+      const ratio=seconds/target;
+      const fit=8-Math.max(0,.85-ratio)*14-Math.max(0,ratio-1)*16;
+      const score=fit+(head.ask?2.6:head.strong?1.7:head.step?1:0)+(head.paragraph||head.gap>=1?1:0)
+        -(head.weak?1.4:0)-(head.dependent?3:0)-(head.filler?4:0)
+        +(tail.closed?1:0)+(next?.paragraph||next?.gap>=1||!next?1:0)-(tail.open?2:0)
+        +(actions[j]>actions[i]?1.5:0)+(facts[j]>facts[i]?1.2:0)+(results[j]>results[i]?1.5:0)
+        -Math.min(6,(fillers[j]-fillers[i])*2.5)-Math.min(8,(silences[j]-silences[i+1])*.36)
+        -(next?.dependent?3:0)-(next?.weak?1.6:0);
+      if((best&&score<=best.score)||(chosen.length&&score<3))return best;
+      return {score,i,j};
+    }
+    // Keep scans bounded for long input. Downsample candidate ends only
+    // when dozens of very short unpunctuated cues fit the target.
+    for(let pick=0;pick<3;pick++){
+      let best=null;
+      for(let a=0;a<cuts.length-1;a++){
+        const i=cuts[a];
+        if(chosen.some(c=>i>=c.first&&i<=c.last))continue;
+        const firstLine=trim(us[i].text).toLowerCase();
+        if(seen.has(firstLine)&&firstLine.length>15)continue;
+        let end=n;
+        for(const c of chosen)if(c.first>i)end=Math.min(end,c.first);
+        let lo=a+1,hi=cuts.length;
+        while(lo<hi){
+          const mid=(lo+hi)>>1,j=cuts[mid];
+          if(j<=end&&duration(i,j)<=target*1.32)lo=mid+1;else hi=mid;
+        }
+        const last=Math.max(a+1,lo-1);
+        const step=Math.max(1,Math.floor((last-a)/45));
+        for(let b=last;b>a;b-=step){
+          const j=cuts[b];
+          if(j<=end)best=consider(i,j,best);
+        }
+      }
+      if(!best)break;
+      const c=clip(doc,best.i,best.j-1,wpm);
+      chosen.push(c);seen.add(trim(us[best.i].text).toLowerCase());
+    }
+    return chosen;
+  }
+  globalThis.Finder={parse,clip,recommend};
+})();
+
+;
+// deskTemplate is the unmodified offline Shorts Desk 1.0.0 document.
+function makeHandoff(clip, targetSeconds = 30, wpm = 150) {
+  const data = JSON.stringify({
+    text: clip.text,
+    subtitles: (clip.cues || []).map(({ start, end, text }) => ({ start, end, text })),
+    targetSeconds: Number(targetSeconds),
+    wpm: Number(wpm)
+  }).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+
+  // This function runs inside the new document, after its own app initializes.
+  function preloadClip(data) {
+    'use strict';
+    // A sandboxed srcdoc cannot submit forms. Keep the native field checks
+    // and dispatch the existing local handler without navigating anywhere.
+    if (window !== window.top) {
+      on('generate', 'click', event => {
+        event.preventDefault();
+        const form = $('builderForm');
+        if (form.reportValidity()) form.dispatchEvent(new Event('submit', { cancelable: true }));
+      });
+      $('guide').querySelector('button').addEventListener('click', event => {
+        event.preventDefault();
+        $('guide').close();
+      });
+    }
+    script.value = data.text;
+    target.value = data.targetSeconds;
+    pace.value = data.wpm;
+    refresh();
+    if (!data.subtitles.length) return;
+
+    const source = script.value;
+    loadSet(data.subtitles, 'Clip Finder', source);
+    const note = document.querySelector('#timer .head p');
+    const button = $('make');
+    const defaultNote = note.textContent;
+    const defaultLabel = button.firstChild.nodeValue;
+    const span = data.subtitles.at(-1).end / 1000;
+    note.textContent = 'Clip Finder · ' + span + 's of timed captions. The read estimate is for a new take.';
+    button.firstChild.nodeValue = 'Review captions ';
+    const review = () => switchTool(true);
+    button.removeEventListener('click', offer);
+    button.addEventListener('click', review);
+
+    // Preserve the source captions in the editor even after a script change.
+    // Only an explicit rebuild in Shorts Desk should overwrite them.
+    const changes = [[script, 'input'], [$('clear'), 'click'], [$('example'), 'click'], [$('record'), 'click']];
+    function restoreBuilder() {
+      if (script.value === source && started === null && take === null) return;
+      note.textContent = defaultNote;
+      button.firstChild.nodeValue = defaultLabel;
+      button.removeEventListener('click', review);
+      button.addEventListener('click', offer);
+      for (const [node, event] of changes) node.removeEventListener(event, restoreBuilder);
+    }
+    for (const [node, event] of changes) node.addEventListener(event, restoreBuilder);
+  }
+
+  const end = deskTemplate.lastIndexOf('</body>');
+  if (end < 0) throw Error('Shorts Desk could not open. Save the clip as TXT or subtitles instead.');
+  // Concatenate rather than passing user text as a replacement string.
+  return deskTemplate.slice(0, end) + '<script>(' + preloadClip.toString() + ')(' + data +
+    ');<\/script>' + deskTemplate.slice(end);
+}
+
+;
+(()=>{
+'use strict';
+const $=s=>document.getElementById(s),click=(s,f)=>$(s).onclick=f;
+const write=(s,v)=>$(s).textContent=v;
+function el(tag,cls,v){const e=document.createElement(tag);e.className=cls;if(v!==undefined)e.textContent=v;return e}
+const colors=['#ff7455','#ffc761','#81d8c5'],num=i=>String(i+1).padStart(2,'0');
+let doc,sourceText,filename,target=30,wpm=150,clips,original,active=0,first,last,editName,handoff;
+const timed=()=>doc.kind==='timed',plain=()=>doc.kind==='plain';
+const time=ms=>Desk.format(ms).replace(/^00:/,'').replace(/(\.\d)0{1,2}$/,'$1').replace(/(\.\d\d)0$/,'$1');
+const stamp=ms=>time(ms).replace(/\.0$/,'');
+const secs=c=>(c.end===null?'≈ ':'')+(c.seconds<.1?c.seconds:c.seconds.toFixed(1))+'s';
+const unitName=()=>timed()?'cue':plain()?'line':'marker';
+const units=c=>unitName()+(c.first===c.last?' '+(c.first+1):'s '+(c.first+1)+'–'+(c.last+1));
+const range=c=>timed()?time(c.start)+' → '+time(c.end):plain()?'Line'+(c.first===c.last?' '+(c.first+1):'s '+(c.first+1)+'–'+(c.last+1)):'From '+stamp(c.start);
+function load(raw,name,goal,rate){
+ const d=Finder.parse(raw),arr=Finder.recommend(d,goal,rate);
+ if(!arr.length)throw Error('No readable passages found. Add more spoken text.');
+ doc=d;sourceText=raw;filename=name;target=goal;wpm=rate;clips=arr;original=arr.slice();active=0;handoff=null;
+ write('name',name);$('sampleTag').hidden=raw!==sampleText;write('goal',goal+'s target');
+ write('num',arr.length);write('suggest',arr.length<3?'Only '+(arr.length===1?'one pick fits':'two picks fit')+' this transcript. Try a shorter target to look for more.':'Check the surrounding lines before cutting. Select Adjust clip to see the full transcript.');
+ render();
+}
+function render(){
+ const n=doc.units.length,limit=timed()?doc.units[n-1].end:n;
+ write('mapName',timed()?'Source timeline':'Transcript map');
+ write('captionCount',n+' '+unitName()+(n===1?'':'s'));
+ write('mapInfo',timed()?stamp(limit)+' total':plain()?'Untimed text':'Start markers');
+ const bars=$('bars'),ticks=$('ticks');bars.replaceChildren();ticks.replaceChildren();
+ for(let i=0,k=Math.min(4,timed()?4:n-1);i<=k;i++){
+  const f=k?i/k:0;
+  ticks.append(el('span','',timed()?stamp(i===k?limit:Math.round(limit*f/1000)*1000):'#'+(1+Math.round(f*(n-1)))));
+ }
+ const cards=$('cards');cards.replaceChildren();
+ clips.forEach((c,i)=>{
+  const select=()=>{active=i;render();cards.children[i].focus({preventScroll:true});if(innerWidth<=810){cards.children[i].scrollIntoView({block:'nearest',inline:'nearest'})}};
+  const a=timed()?c.start:c.first,b=timed()?c.end:c.last+1;
+  const bar=el('button','seg'+(i===active?' active':''));
+  bar.style.setProperty('--tone',colors[i]);bar.style.left=(100*a/limit)+'%';bar.style.width=(100*(b-a)/limit)+'%';
+  bar.setAttribute('aria-label','Select clip '+(i+1));bar.title=c.title;
+  bar.append(el('span','',num(i)));bar.onclick=select;bars.append(bar);
+  const btn=el('button','pick');btn.style.setProperty('--tone',colors[i]);btn.setAttribute('aria-pressed',i===active);btn.onclick=select;
+  const info=el('span','info'),name=el('strong','',c.title);name.dir='auto';
+  info.append(el('b','',range(c)+'   ·   '+secs(c)),name,el('small','',c.reason));
+  btn.append(el('span','badge',num(i)),info);cards.append(btn);
+ });
+ bars.append(bars.children[active]);
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 1000 50');svg.setAttribute('preserveAspectRatio','none');svg.style.zIndex='2';
+ // Each stroke marks a real boundary or a subdivision of a transcript unit.
+ const marks=[];for(let j=0;j<Math.min(n,500);j++){
+ const i=Math.floor(j*n/Math.min(n,500));const u=doc.units[i],x=timed()?u.start:i,end=timed()?u.end:i+1;
+ const m=Math.min(150,Math.floor(230*(end-x)/limit));
+ for(let k=0;k<m;k++){
+  const h=4+15*Math.abs(Math.sin(k*.81+i*8.2)*Math.cos(i*.8+k*3.4));
+  marks.push('M'+((x+(k+.5)*(end-x)/m)/limit*1000).toFixed(1)+' '+(25-h).toFixed(1)+'v'+(2*h).toFixed(1));
+ }}
+ const path=document.createElementNS(svg.namespaceURI,'path');path.setAttribute('d',marks.join(''));path.setAttribute('stroke','#fff');path.setAttribute('stroke-width',2.2);path.setAttribute('stroke-linecap','round');svg.append(path);bars.append(svg);
+ const c=clips[active],changed=c.first!==original[active].first||c.last!==original[active].last;
+ write('which','Clip '+num(active)+(changed?'  /  Adjusted':active===0?'  /  Top pick':'  /  Selected'));
+ write('range',range(c));write('span',secs(c)+(c.seconds>target?' · over target':''));
+ const words=c.words+(/[\p{sc=Han}\p{sc=Hangul}\p{sc=Hiragana}\p{sc=Katakana}]/u.test(c.text)?' reading units':c.words===1?' word':' words');
+ write('detailMeta',words+'   ·   '+(timed()?'Source '+units(c)+'   ·   Original wording':plain()?'Estimated at '+wpm+' wpm':c.end!==null?'Next marker at '+stamp(c.end)+' · End unconfirmed':'End unknown · Last passage estimated at '+wpm+' wpm'));
+ write('quote',c.text.replace(/\s+/gu,' '));$('quote').scrollTop=0;write('visual',c.visual);
+ $('srt').hidden=$('vtt').hidden=!timed();$('txt').parentElement.classList.toggle('single',!timed());
+ write('note',timed()?'Captions start at zero and keep the original pauses.':'Use Shorts Desk to time your read and create new captions.');
+}
+function showSource(fresh){
+ editName=fresh?'Pasted transcript':filename;$('raw').value=fresh?'':sourceText;
+ $('target').value=target;$('wpm').value=wpm;$('error').hidden=true;
+ write('sourceTitle',fresh?'New transcript':'Edit transcript');$('source').showModal();$('raw').focus();$('raw').scrollTop=0;
+}
+click('new',()=>showSource(true));click('editSource',()=>showSource(false));click('settings',()=>{showSource(false);$('target').select()});
+click('help',()=>$('guide').showModal());document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+const sampleName='Café photography workshop.vtt';
+click('example',()=>{$('raw').value=sampleText;editName=sampleName;$('target').value=30;$('wpm').value=150;$('error').hidden=true;$('raw').scrollTop=0});
+click('clear',()=>{$('raw').value='';editName='Pasted transcript';$('raw').focus();$('error').hidden=true});
+$('raw').oninput=()=>{editName='Edited transcript';$('error').hidden=true};
+$('raw').onpaste=()=>{editName='Pasted transcript'};
+click('upload',()=>$('fileInput').click());
+function error(s){write('error',s);$('error').hidden=false}
+$('fileInput').onchange=async()=>{
+ const file=$('fileInput').files[0];$('fileInput').value='';if(!file)return;
+ try {
+  if(!/\.(txt|vtt|srt)$/i.test(file.name))throw Error('Choose a TXT, VTT or SRT file.');
+  const raw=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
+  if(/\0/u.test(raw))throw Error('Choose a UTF-8 text file.');
+  $('raw').value=raw;editName=file.name;$('error').hidden=true;$('raw').scrollTop=0;
+ }catch(e){error(e instanceof TypeError?'Save your text as UTF-8 and try again.':e.message)}
+};
+$('entry').onsubmit=e=>{
+ e.preventDefault();try{load($('raw').value,editName,+$('target').value,+$('wpm').value);$('source').close();window.scrollTo(0,0);$('cards').scrollLeft=0}catch(err){error(err.message)}
+};
+function trim(goTo=null){
+ $('first').value=first;$('last').value=last;
+ const list=$('lines');Array.from(list.children).forEach((row,i)=>{
+  row.classList.toggle('active',i>=first&&i<=last);
+  row.querySelector('.start').classList.toggle('set',i===first);row.querySelector('.end').classList.toggle('set',i===last);
+ });
+ const c=Finder.clip(doc,first,last,wpm);write('duration',secs(c));$('apply').disabled=!c.words;
+ if(goTo!==null)list.scrollTop=Math.max(0,list.children[goTo].offsetTop-list.offsetTop-65);
+}
+function setStart(i,scroll=false){first=i;last=Math.max(last,i);trim(scroll?i:null)}
+function setEnd(i,scroll=false){last=i;first=Math.min(first,i);trim(scroll?i:null)}
+click('adjust',()=>{
+ const c=clips[active];first=c.first;last=c.last;
+ const list=$('lines');list.replaceChildren();$('first').replaceChildren();$('last').replaceChildren();
+ const f=document.createDocumentFragment();
+ doc.units.forEach((u,i)=>{
+  const idx='#'+(i+1);
+  for(const key of ['first','last'])$(key).add(new Option(idx+(plain()?'':' · '+stamp(key==='last'&&timed()?u.end:u.start)),i));
+  const row=el('div','line'),btns=el('span',''),a=el('button','start','Start'),b=el('button','end','End');
+  a.onclick=()=>setStart(i);b.onclick=()=>setEnd(i);a.setAttribute('aria-label','Start at '+idx);b.setAttribute('aria-label','End at '+idx);
+  btns.append(a,b);const body=el('div','',u.text);body.dir='auto';
+  row.append(el('small','',plain()?idx:stamp(u.start)),body,btns);f.append(row);
+ });list.append(f);$('cut').showModal();trim(first)
+});
+$('first').onchange=()=>setStart(+$('first').value,true);$('last').onchange=()=>setEnd(+$('last').value,true);
+click('reset',()=>{first=original[active].first;last=original[active].last;trim(first)});
+click('apply',()=>{clips[active]=Finder.clip(doc,first,last,wpm);$('cut').close();render()});
+function download(data,ext,type='text/plain'){
+ const url=URL.createObjectURL(new Blob([data],{type:type+';charset=utf-8'})),a=el('a','');a.href=url;a.download='clip-'+num(active)+(ext==='html'?'-shorts-desk':'')+'.'+ext;
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+click('txt',()=>download(clips[active].text,'txt'));
+for(const ext of ['srt','vtt'])click(ext,()=>download(Desk.exportText(clips[active].cues,ext),ext,ext==='srt'?'application/x-subrip':'text/vtt'));
+click('go',()=>{
+ const c=clips[active];handoff=makeHandoff(c,target,wpm);
+ write('deskLabel','Clip '+num(active)+'  ·  '+(timed()?secs(c)+' source timing':'Time your read'));
+ $('desk').showModal();const frame=$('preview').cloneNode(false);frame.srcdoc=handoff;$('preview').replaceWith(frame);
+});
+click('portable',()=>download(handoff,'html','text/html'));
+$('portable').title='Save this original clip in a standalone copy of Shorts Desk. Export later edits inside Shorts Desk.';
+function back(){if(confirm('Return to Clip Finder? Export any Shorts Desk edits before leaving.'))$('desk').close()}
+click('back',back);$('desk').oncancel=e=>{e.preventDefault();back()};$('desk').onclose=()=>{$('preview').removeAttribute('srcdoc');handoff=null};
+load(sampleText,sampleName,30,150);
+})();
+
+</script></body></html>

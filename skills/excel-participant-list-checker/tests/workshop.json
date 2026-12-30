@@ -1,0 +1,6 @@
+{
+    "event": "University workshop",
+    "required": ["name"],
+    "id_pattern": "digits:3",
+    "threshold": 80
+}
