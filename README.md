@@ -30,6 +30,8 @@ Some workflows need Python, local files or microphone access. Transcribe Desk do
 | [Transcribe Desk](skills/transcribe-desk/SKILL.md) | Create a transcript and review timed captions. | 1.0.1 | [ZIP](downloads/Transcribe-Desk-Free-1.0.1.zip?raw=true) | [Agensi](https://agensi.io/skills/transcribe-desk-audio-video-to-text-and-subtitles) |
 | [Translate Desk](skills/translate-desk/SKILL.md) | Prepare translated or bilingual subtitles. | 1.0.0 | [ZIP](downloads/Translate-Desk-Free-1.0.0.zip?raw=true) | [Agensi](https://agensi.io/skills/translate-desk-multilingual-bilingual-video-subtitles) |
 | [Voice Desk](skills/voice-desk/SKILL.md) | Record a voiceover and mix it with the original video. | 1.0.0 | [ZIP](downloads/Voice-Desk-Free-1.0.0.zip?raw=true) | [Agensi](https://agensi.io/skills/voice-desk-voiceover-recorder-video-mixer) |
+| [Stale Example Finder](skills/stale-example-finder/SKILL.md) | Find outdated Python imports and keyword arguments in documentation. | 1.0.0 | [ZIP](downloads/stale-example-finder-1.0.0.zip?raw=true) | [Agensi](https://agensi.io/skills/stale-example-finder) |
+| [Question Bank Repair](skills/question-bank-repair/SKILL.md) | Inspect Moodle GIFT quiz formatting and review repairs alongside the original answer keys. | 1.0.0 | [ZIP](downloads/question-bank-repair-1.0.0.zip?raw=true) | [Agensi](https://agensi.io/skills/question-bank-repair) |
 
 ## Verify your download
 

@@ -1,0 +1,3 @@
+{
+  "gift": "// Science practice\n::Ice::Which state is ice? {\n=Solid#Correct\n~Gas\n~Liquid\n\n::Light::Is light a wave? {TRUE}\n\n::Planet::Choose one planet. {=Mars =Venus ~Moon}\n\n::Capital::Capital of Malaysia? {=Kuala Lumpur}"
+}

@@ -1,0 +1,36 @@
+{
+  "changes": [
+    {
+      "old": "atlas.core.fetch",
+      "new": "atlas.data.fetch",
+      "before": [
+        "region",
+        "limit"
+      ],
+      "after": [
+        "area",
+        "limit"
+      ],
+      "rename": {
+        "region": "area"
+      },
+      "required": [
+        "area"
+      ]
+    }
+  ],
+  "documents": [
+    {
+      "file": "quickstart.md",
+      "text": "## First request\n```python\nfrom atlas.core import fetch\nitems = fetch(region='Perak', limit=3)\n```\n"
+    },
+    {
+      "file": "other.py",
+      "text": "from archive import fetch\nfetch(region='Perak')\n"
+    },
+    {
+      "file": "batch.py",
+      "text": "import atlas.core as svc\nsvc.fetch(**options)\n"
+    }
+  ]
+}
