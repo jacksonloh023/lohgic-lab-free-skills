@@ -32,6 +32,7 @@ Some workflows need Python, local files or microphone access. Transcribe Desk do
 | [Voice Desk](skills/voice-desk/SKILL.md) | Record a voiceover and mix it with the original video. | 1.0.0 | [ZIP](downloads/Voice-Desk-Free-1.0.0.zip?raw=true) | [Agensi](https://agensi.io/skills/voice-desk-voiceover-recorder-video-mixer) |
 | [Stale Example Finder](skills/stale-example-finder/SKILL.md) | Find outdated Python imports and keyword arguments in documentation. | 1.0.0 | [ZIP](downloads/stale-example-finder-1.0.0.zip?raw=true) | [Agensi](https://agensi.io/skills/stale-example-finder) |
 | [Question Bank Repair](skills/question-bank-repair/SKILL.md) | Inspect Moodle GIFT quiz formatting and review repairs alongside the original answer keys. | 1.0.0 | [ZIP](downloads/question-bank-repair-1.0.0.zip?raw=true) | [Agensi](https://agensi.io/skills/question-bank-repair) |
+| [Freshness Threshold Tuner](skills/freshness-threshold-tuner/SKILL.md) | Compare weekday delivery deadlines against fixed times and count false alarms on held-out dates. | 1.0.0 | [ZIP](downloads/freshness-threshold-tuner-1.0.0.zip?raw=true) | [Agensi](https://agensi.io/skills/freshness-threshold-tuner) |
 
 ## Verify your download
 
