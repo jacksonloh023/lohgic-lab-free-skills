@@ -33,6 +33,8 @@ Some workflows need Python, local files or microphone access. Transcribe Desk do
 | [Stale Example Finder](skills/stale-example-finder/SKILL.md) | Find outdated Python imports and keyword arguments in documentation. | 1.0.0 | [ZIP](downloads/stale-example-finder-1.0.0.zip?raw=true) | [Agensi](https://agensi.io/skills/stale-example-finder) |
 | [Question Bank Repair](skills/question-bank-repair/SKILL.md) | Inspect Moodle GIFT quiz formatting and review repairs alongside the original answer keys. | 1.0.0 | [ZIP](downloads/question-bank-repair-1.0.0.zip?raw=true) | [Agensi](https://agensi.io/skills/question-bank-repair) |
 | [Freshness Threshold Tuner](skills/freshness-threshold-tuner/SKILL.md) | Compare weekday delivery deadlines against fixed times and count false alarms on held-out dates. | 1.0.0 | [ZIP](downloads/freshness-threshold-tuner-1.0.0.zip?raw=true) | [Agensi](https://agensi.io/skills/freshness-threshold-tuner) |
+| [Close Folder Check](skills/close-folder-check/SKILL.md) | Check a monthly file index for missing, stale or duplicate reports and group follow-ups by owner. | 1.0.0 | [ZIP](downloads/close-folder-check-1.0.0.zip?raw=true) | [Agensi](https://agensi.io/skills/close-folder-check) |
+| [Campaign Tag Reconciler](skills/campaign-tag-reconciler/SKILL.md) | Match traffic to approved campaign spellings and separate visits that still need a decision. | 1.0.0 | [ZIP](downloads/campaign-tag-reconciler-1.0.0.zip?raw=true) | [Agensi](https://agensi.io/skills/campaign-tag-reconciler) |
 
 ## Verify your download
 

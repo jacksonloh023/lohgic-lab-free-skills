@@ -1,0 +1,40 @@
+{
+  "period": "2027-01",
+  "checklist": [
+    {
+      "key": "BANK",
+      "owner": "Cash"
+    },
+    {
+      "key": "AP",
+      "owner": "Payables"
+    },
+    {
+      "key": "STOCK",
+      "owner": "Inventory"
+    },
+    {
+      "key": "GL",
+      "owner": "Control"
+    }
+  ],
+  "files": [
+    {
+      "key": "BANK",
+      "filename": "Bank_2027-01.csv"
+    },
+    {
+      "key": "BANK",
+      "filename": "Bank_2027-01_v2.csv"
+    },
+    {
+      "key": "AP",
+      "filename": "AP_2026-12.csv"
+    },
+    {
+      "key": "GL",
+      "filename": "GL_2027_01.csv"
+    }
+  ]
+}
+

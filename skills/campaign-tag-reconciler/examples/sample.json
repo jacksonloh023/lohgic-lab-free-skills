@@ -1,0 +1,656 @@
+{
+  "register": [
+    {
+      "offer": "Tea-Apr",
+      "source": "weekly",
+      "medium": "email",
+      "campaign": "Spring"
+    },
+    {
+      "offer": "Tea-Apr",
+      "source": "weekly",
+      "medium": "email",
+      "campaign": "spring"
+    },
+    {
+      "offer": "Starter-A",
+      "source": "weekly",
+      "medium": "email",
+      "campaign": "Starter"
+    },
+    {
+      "offer": "Starter-B",
+      "source": "weekly",
+      "medium": "email",
+      "campaign": "starter"
+    },
+    {
+      "offer": "May-A",
+      "source": "weekly",
+      "medium": "email",
+      "campaign": "Members"
+    },
+    {
+      "offer": "May-B",
+      "source": "weekly",
+      "medium": "email",
+      "campaign": "Members"
+    },
+    {
+      "offer": "Outdoor",
+      "source": "weekly",
+      "medium": "email",
+      "campaign": "Open-Day"
+    },
+    {
+      "offer": "Item-01",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-01"
+    },
+    {
+      "offer": "Item-02",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-02"
+    },
+    {
+      "offer": "Item-03",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-03"
+    },
+    {
+      "offer": "Item-04",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-04"
+    },
+    {
+      "offer": "Item-05",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-05"
+    },
+    {
+      "offer": "Item-06",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-06"
+    },
+    {
+      "offer": "Item-07",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-07"
+    },
+    {
+      "offer": "Item-08",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-08"
+    },
+    {
+      "offer": "Item-09",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-09"
+    },
+    {
+      "offer": "Item-10",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-10"
+    },
+    {
+      "offer": "Item-11",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-11"
+    },
+    {
+      "offer": "Item-12",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-12"
+    },
+    {
+      "offer": "Item-13",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-13"
+    },
+    {
+      "offer": "Item-14",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-14"
+    },
+    {
+      "offer": "Item-15",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-15"
+    },
+    {
+      "offer": "Item-16",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-16"
+    },
+    {
+      "offer": "Item-17",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-17"
+    },
+    {
+      "offer": "Item-18",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-18"
+    },
+    {
+      "offer": "Item-19",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-19"
+    },
+    {
+      "offer": "Item-20",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-20"
+    },
+    {
+      "offer": "Item-21",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-21"
+    },
+    {
+      "offer": "Item-22",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-22"
+    },
+    {
+      "offer": "Item-23",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-23"
+    },
+    {
+      "offer": "Item-24",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-24"
+    },
+    {
+      "offer": "Item-25",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-25"
+    },
+    {
+      "offer": "Item-26",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-26"
+    },
+    {
+      "offer": "Item-27",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-27"
+    },
+    {
+      "offer": "Item-28",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-28"
+    },
+    {
+      "offer": "Item-29",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-29"
+    },
+    {
+      "offer": "Item-30",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-30"
+    },
+    {
+      "offer": "Item-31",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-31"
+    },
+    {
+      "offer": "Item-32",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-32"
+    },
+    {
+      "offer": "Item-33",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-33"
+    },
+    {
+      "offer": "Item-34",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-34"
+    },
+    {
+      "offer": "Item-35",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-35"
+    },
+    {
+      "offer": "Item-36",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-36"
+    },
+    {
+      "offer": "Item-37",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-37"
+    },
+    {
+      "offer": "Item-38",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-38"
+    },
+    {
+      "offer": "Item-39",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-39"
+    },
+    {
+      "offer": "Item-40",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-40"
+    },
+    {
+      "offer": "Item-41",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-41"
+    },
+    {
+      "offer": "Item-42",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-42"
+    },
+    {
+      "offer": "Item-43",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-43"
+    }
+  ],
+  "traffic": [
+    {
+      "row": "R001",
+      "source": "weekly",
+      "medium": "email",
+      "campaign": "Spring",
+      "visits": 42
+    },
+    {
+      "row": "R002",
+      "source": "weekly",
+      "medium": "email",
+      "campaign": "spring",
+      "visits": 18
+    },
+    {
+      "row": "R003",
+      "source": "weekly",
+      "medium": "email",
+      "campaign": "Starter",
+      "visits": 13
+    },
+    {
+      "row": "R004",
+      "source": "weekly",
+      "medium": "email",
+      "campaign": "starter",
+      "visits": 9
+    },
+    {
+      "row": "R005",
+      "source": "weekly",
+      "medium": "email",
+      "campaign": "Members",
+      "visits": 12
+    },
+    {
+      "row": "R006",
+      "source": "weekly",
+      "medium": "email",
+      "campaign": "Open_day",
+      "visits": 8
+    },
+    {
+      "row": "R007",
+      "source": "weekly",
+      "medium": "email",
+      "campaign": "April",
+      "visits": 4
+    },
+    {
+      "row": "R008",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-01",
+      "visits": 2
+    },
+    {
+      "row": "R009",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-02",
+      "visits": 3
+    },
+    {
+      "row": "R010",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-03",
+      "visits": 4
+    },
+    {
+      "row": "R011",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-04",
+      "visits": 5
+    },
+    {
+      "row": "R012",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-05",
+      "visits": 1
+    },
+    {
+      "row": "R013",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-06",
+      "visits": 2
+    },
+    {
+      "row": "R014",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-07",
+      "visits": 3
+    },
+    {
+      "row": "R015",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-08",
+      "visits": 4
+    },
+    {
+      "row": "R016",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-09",
+      "visits": 5
+    },
+    {
+      "row": "R017",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-10",
+      "visits": 1
+    },
+    {
+      "row": "R018",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-11",
+      "visits": 2
+    },
+    {
+      "row": "R019",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-12",
+      "visits": 3
+    },
+    {
+      "row": "R020",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-13",
+      "visits": 4
+    },
+    {
+      "row": "R021",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-14",
+      "visits": 5
+    },
+    {
+      "row": "R022",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-15",
+      "visits": 1
+    },
+    {
+      "row": "R023",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-16",
+      "visits": 2
+    },
+    {
+      "row": "R024",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-17",
+      "visits": 3
+    },
+    {
+      "row": "R025",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-18",
+      "visits": 4
+    },
+    {
+      "row": "R026",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-19",
+      "visits": 5
+    },
+    {
+      "row": "R027",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-20",
+      "visits": 1
+    },
+    {
+      "row": "R028",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-21",
+      "visits": 2
+    },
+    {
+      "row": "R029",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-22",
+      "visits": 3
+    },
+    {
+      "row": "R030",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-23",
+      "visits": 4
+    },
+    {
+      "row": "R031",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-24",
+      "visits": 5
+    },
+    {
+      "row": "R032",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-25",
+      "visits": 1
+    },
+    {
+      "row": "R033",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-26",
+      "visits": 2
+    },
+    {
+      "row": "R034",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-27",
+      "visits": 3
+    },
+    {
+      "row": "R035",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-28",
+      "visits": 4
+    },
+    {
+      "row": "R036",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-29",
+      "visits": 5
+    },
+    {
+      "row": "R037",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-30",
+      "visits": 1
+    },
+    {
+      "row": "R038",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-31",
+      "visits": 2
+    },
+    {
+      "row": "R039",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-32",
+      "visits": 3
+    },
+    {
+      "row": "R040",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-33",
+      "visits": 4
+    },
+    {
+      "row": "R041",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-34",
+      "visits": 5
+    },
+    {
+      "row": "R042",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-35",
+      "visits": 1
+    },
+    {
+      "row": "R043",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-36",
+      "visits": 2
+    },
+    {
+      "row": "R044",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-37",
+      "visits": 3
+    },
+    {
+      "row": "R045",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-38",
+      "visits": 4
+    },
+    {
+      "row": "R046",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-39",
+      "visits": 5
+    },
+    {
+      "row": "R047",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-40",
+      "visits": 1
+    },
+    {
+      "row": "R048",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-41",
+      "visits": 2
+    },
+    {
+      "row": "R049",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-42",
+      "visits": 3
+    },
+    {
+      "row": "R050",
+      "source": "digest",
+      "medium": "email",
+      "campaign": "edition-43",
+      "visits": 4
+    }
+  ]
+}
